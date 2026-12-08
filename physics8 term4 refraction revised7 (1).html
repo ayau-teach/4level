@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="kk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>Физика 8 · 4-тоқсан</title>
+<style>
+:root{--bg:#f4f7fb;--sf:#fff;--tx:#1b2433;--mu:#5b667a;--bd:#d8e0ec;--ac:#3b6cf6;--A:#1faa6b;--B:#2f80ed;--C:#8e44ec;--S:#f2994a;--ok:#1faa6b;--no:#e5484d;--fs:16px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1624;--sf:#1a2336;--tx:#e8edf7;--mu:#9aa6bd;--bd:#2c3853;--ac:#7c9cff}}
+:root[data-theme="dark"]{--bg:#0f1624;--sf:#1a2336;--tx:#e8edf7;--mu:#9aa6bd;--bd:#2c3853;--ac:#7c9cff}
+:root[data-hc="1"]{--bg:#000;--sf:#000;--tx:#ffff00;--mu:#fff;--bd:#ffff00;--ac:#00ffff;--A:#00ff66;--B:#00ccff;--C:#ff80ff;--S:#ffa500;--ok:#00ff66;--no:#ff5c5c}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:var(--fs)/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:var(--sf);border-bottom:2px solid var(--bd)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:30}
+h1{font-size:1.1em;margin:0;flex:1;min-width:140px}
+button{font:inherit;color:var(--tx);background:var(--sf);border:2px solid var(--bd);border-radius:10px;padding:6px 10px;cursor:pointer;transition:transform .15s,border-color .15s}
+button:hover{transform:translateY(-2px);border-color:var(--ac)}button:focus-visible{outline:3px solid var(--ac)}
+.lang button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+:root[data-hc="1"] .lang button.on{color:#000}
+.wrap{display:flex;min-height:calc(100% - 60px)}
+aside{width:290px;max-height:calc(100vh - 60px);position:sticky;top:60px;flex:none;padding:14px;border-right:2px solid var(--bd);background:var(--sf);overflow:auto}
+main{flex:1;padding:16px;max-width:900px;margin:0 auto;min-width:0}
+.tp{display:block;width:100%;text-align:left;margin-bottom:8px;padding:10px}
+.tp.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--sf))}
+.tp small{display:block;color:var(--mu)}
+#menu{display:none}
+.bar{height:12px;border-radius:8px;background:var(--bd);overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--A),var(--B),var(--C));transition:width .6s}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chip{width:30px;height:30px;padding:0;border-radius:50%;font-size:.7em;font-weight:700}
+.st-done{background:var(--ok)!important;color:#fff;border-color:var(--ok)}.st-prog{background:#f5c542!important;color:#000}
+.goal{background:color-mix(in srgb,var(--ac) 10%,var(--sf));border-left:5px solid var(--ac);padding:10px 12px;border-radius:8px;margin-bottom:12px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button.on{background:var(--S);color:#000;border-color:var(--S)}
+.card{background:var(--sf);border:2px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:16px;animation:pop .5s both}
+.card:nth-child(2){animation-delay:.1s}.card:nth-child(3){animation-delay:.2s}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+.mq{font-size:.85em;color:var(--mu);margin:4px 0}.xr{display:flex;gap:6px;align-items:center;margin:6px 0}.xr span{flex:1}select{font:inherit;padding:6px;border-radius:8px;border:2px solid var(--bd);background:var(--sf);color:var(--tx);max-width:55%}.badge{display:inline-block;color:#fff;border-radius:20px;padding:2px 12px;font-weight:700;font-size:.85em}
+:root[data-hc="1"] .badge{color:#000}
+.em{font-size:2.6em;display:inline-block;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(6deg)}}
+.q{font-size:1.1em;margin:8px 0}
+.sen .q{font-size:1.35em}.sen .opt{font-size:1.2em;padding:16px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px}
+.opt.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,var(--sf))}
+.opt.good{background:var(--ok);color:#fff;border-color:var(--ok);animation:pulse .5s}
+.opt.bad{background:var(--no);color:#fff;border-color:var(--no);animation:shake .4s}
+:root[data-hc="1"] .opt.good,:root[data-hc="1"] .opt.bad{color:#000}
+@keyframes pulse{50%{transform:scale(1.04)}}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.ex{margin-top:10px;padding:10px;border-radius:10px;border:2px dashed var(--bd)}
+.go{background:var(--ac);color:#fff;border-color:var(--ac);margin-top:8px}
+:root[data-hc="1"] .go{color:#000}
+.simbox{background:color-mix(in srgb,var(--ac) 8%,var(--sf));border:2px solid var(--bd);border-radius:12px;padding:8px;margin:8px 0}.simbox svg{max-height:230px}.simbox .ro{font-weight:700;margin-top:4px}.num{font:inherit;padding:8px;border-radius:10px;border:2px solid var(--bd);width:110px;background:var(--sf);color:var(--tx)}
+.conf{position:fixed;top:-30px;font-size:26px;pointer-events:none;z-index:99;animation:fall 1.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+.robot{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));font-size:2.2em;background:var(--sf);border:2px solid var(--bd);border-radius:50%;width:64px;height:64px;display:grid;place-items:center;z-index:25;cursor:pointer;animation:bob 3s infinite}
+#bub{position:fixed;right:84px;bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--sf);border:2px solid var(--ac);border-radius:14px;padding:8px 12px;max-width:300px;white-space:pre-line;font-size:.92em;cursor:pointer;z-index:25;display:none}
+@media (max-width:760px){aside{position:fixed;inset:0 25% 0 0;z-index:40;transform:translateX(-105%);transition:transform .3s;width:auto;padding-top:60px}aside.open{transform:none}#menu{display:inline-block}}
+@media print{header,aside,.robot,#bub,.tabs,.go,.conf{display:none!important}body{background:#fff;color:#000}.card{break-inside:avoid;animation:none}.wrap{display:block}}
+
+/* ===== v3: красочный детский стиль ===== */
+:root:not([data-hc="1"]) body{font-family:"Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif;background-color:var(--bg);background-image:radial-gradient(circle at 20px 20px,color-mix(in srgb,var(--S) 28%,transparent) 3px,transparent 4px),radial-gradient(circle at 60px 50px,color-mix(in srgb,var(--B) 24%,transparent) 3px,transparent 4px),linear-gradient(135deg,color-mix(in srgb,var(--A) 14%,var(--bg)),color-mix(in srgb,var(--B) 16%,var(--bg)) 50%,color-mix(in srgb,var(--C) 14%,var(--bg)));background-size:80px 80px,80px 80px,auto;background-attachment:fixed}
+:root:not([data-hc="1"]) header{background:linear-gradient(90deg,color-mix(in srgb,var(--A) 30%,var(--sf)),color-mix(in srgb,var(--B) 30%,var(--sf)),color-mix(in srgb,var(--C) 30%,var(--sf)));border-bottom:4px solid var(--S);border-radius:0 0 22px 22px}
+:root:not([data-hc="1"]) h1{font-size:1.3em;font-weight:900}
+:root:not([data-hc="1"]) button{border-radius:16px;border-width:3px;font-weight:700}
+:root:not([data-hc="1"]) aside{background:color-mix(in srgb,var(--sf) 88%,var(--B));border-right:4px dotted var(--B)}
+:root:not([data-hc="1"]) .tp{border-left:8px solid var(--B);border-radius:16px}
+:root:not([data-hc="1"]) .tp:nth-of-type(4n+1){border-left-color:var(--A)}
+:root:not([data-hc="1"]) .tp:nth-of-type(4n+2){border-left-color:var(--B)}
+:root:not([data-hc="1"]) .tp:nth-of-type(4n+3){border-left-color:var(--C)}
+:root:not([data-hc="1"]) .tp:nth-of-type(4n){border-left-color:var(--S)}
+:root:not([data-hc="1"]) .goal{background:color-mix(in srgb,var(--B) 14%,var(--sf));border:3px solid var(--B);border-left-width:10px;border-radius:20px;box-shadow:0 4px 0 color-mix(in srgb,var(--B) 40%,transparent)}
+:root:not([data-hc="1"]) .goal[style]{background:color-mix(in srgb,#ffd84d 30%,var(--sf));border-color:var(--S);border-style:dashed;transform:rotate(-.6deg)}
+:root:not([data-hc="1"]) .card{border-radius:26px;border-width:4px;box-shadow:0 6px 0 color-mix(in srgb,var(--bd) 90%,transparent)}
+.card[data-lv="A"]{border-color:var(--A)!important;background:color-mix(in srgb,var(--A) 7%,var(--sf))!important}
+.card[data-lv="B"]{border-color:var(--B)!important;background:color-mix(in srgb,var(--B) 7%,var(--sf))!important}
+.card[data-lv="C"]{border-color:var(--C)!important;background:color-mix(in srgb,var(--C) 7%,var(--sf))!important}
+.card[data-lv="S"]{border-color:var(--S)!important;background:color-mix(in srgb,var(--S) 9%,var(--sf))!important}
+.badge{font-size:1em;padding:4px 16px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.card[data-lv="A"] .badge::before{content:"🌱 "}.card[data-lv="B"] .badge::before{content:"🚀 "}.card[data-lv="C"] .badge::before{content:"🏆 "}.card[data-lv="S"] .badge::before{content:"⭐ "}
+.em{font-size:3em;filter:drop-shadow(0 4px 3px rgba(0,0,0,.18))}
+:root:not([data-hc="1"]) .opt{border-radius:18px;border-width:3px;padding:12px 14px;font-weight:700}
+:root:not([data-hc="1"]) .opt:hover{background:color-mix(in srgb,var(--S) 22%,var(--sf));border-color:var(--S)}
+:root:not([data-hc="1"]) .go{border-radius:999px;padding:10px 22px;font-size:1.05em;font-weight:900;background:linear-gradient(90deg,var(--B),var(--C));box-shadow:0 5px 0 rgba(0,0,0,.22)}
+:root:not([data-hc="1"]) .go:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.tabs button{border-radius:999px!important;padding:8px 18px}
+.bar{height:20px;border-radius:999px;border:3px solid var(--bd)}
+.bar i{border-radius:999px;background:linear-gradient(90deg,var(--A),var(--S),var(--C))}
+.chip{box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.num,select{border-radius:14px;border-width:3px}
+.simbox{border-radius:20px;border:3px dashed var(--B)}
+.ex{border-radius:16px;border-color:var(--S);background:color-mix(in srgb,var(--S) 12%,var(--sf))}
+.robot{width:74px;height:74px;font-size:2.6em;border:4px solid var(--S);background:radial-gradient(circle,#fff6c9,var(--sf));box-shadow:0 0 0 5px color-mix(in srgb,var(--B) 35%,transparent),0 6px 14px rgba(0,0,0,.25)}
+#bub{border-width:4px;border-color:var(--S);border-radius:22px;box-shadow:0 6px 16px rgba(0,0,0,.25);line-height:1.5}
+@media print{body{background:#fff!important}.card,.goal{box-shadow:none!important;transform:none!important}}
+
+.ds{margin:14px 0 4px;border:3px solid var(--B);border-radius:14px;padding:6px 10px;background:color-mix(in srgb,var(--B) 6%,var(--sf));overflow-x:auto}
+.ds table{width:100%;border-collapse:collapse;font-size:.92em;margin:6px 0}
+.ds th,.ds td{border:1px solid var(--bd);padding:5px 8px;text-align:left;vertical-align:top}
+.ds th:last-child,.ds td:last-child{width:58px;text-align:center}
+.ds th{background:color-mix(in srgb,var(--B) 16%,var(--sf))}
+@media print{.ds{break-inside:avoid}.ds:not([open])>table{display:table}}
+
+.student-info{display:flex;gap:12px;flex-wrap:wrap;padding:12px 16px;background:var(--sf);border-bottom:2px solid var(--bd)}
+.student-info label{display:flex;flex-direction:column;gap:4px;flex:1;min-width:160px;font-weight:700;font-size:.9em}
+.student-info input{font:inherit;padding:8px 10px;border:2px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);min-width:0}
+.score-total{margin:0 0 12px;padding:8px 12px;border:2px solid var(--bd);border-radius:12px;font-weight:900;text-align:right;background:var(--sf)}
+.lock-overlay{display:none;position:fixed;inset:0;z-index:1000;background:rgba(10,16,28,.97);backdrop-filter:blur(14px);align-items:center;justify-content:center;padding:20px}
+.lock-overlay.show{display:flex}
+.lock-card{width:min(420px,100%);background:var(--sf);color:var(--tx);border:3px solid var(--ac);border-radius:20px;padding:22px;box-shadow:0 16px 50px #0006;text-align:center}
+.lock-card h2{margin-top:0}.lock-card input{width:100%;font:inherit;padding:12px;border:2px solid var(--bd);border-radius:10px;margin:8px 0;background:var(--bg);color:var(--tx);text-align:center;letter-spacing:.2em}.lock-card button{background:var(--ac);color:white;border-color:var(--ac);width:100%;padding:10px}.lock-card #lockError{color:var(--no);min-height:1.5em}
+@media(max-width:600px){.student-info label{min-width:100%}}
+
+.gs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.gm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.gm>div{display:flex;flex-direction:column;gap:8px}
+.chp{border-radius:14px;padding:10px 12px;font-weight:700;text-align:left}.chp small,.slot small{display:block;font-weight:400;color:var(--mu);font-size:.75em}
+.chp:disabled,.chp.used{opacity:.35}.chp.sel{border-color:var(--A);background:color-mix(in srgb,var(--A) 22%,var(--sf))}
+
+.eclipse-sim{border:3px solid var(--B);border-radius:18px;padding:10px;background:color-mix(in srgb,var(--B) 7%,var(--sf));margin:10px 0}
+.eclipse-sim svg{display:block;width:100%;height:auto;max-height:390px}
+.eclipse-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.eclipse-controls label{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:.9em}
+.eclipse-controls select{max-width:100%;width:100%}
+.eclipse-result{padding:10px;border-radius:12px;background:var(--sf);border:2px dashed var(--S);margin-top:8px;min-height:44px;font-weight:800}
+@media(max-width:520px){.eclipse-controls{grid-template-columns:1fr}}
+.slot{min-width:120px;min-height:58px;border:3px dashed var(--A);border-radius:14px;padding:6px 10px;background:var(--sf);font-weight:700}.slot.fl{border-style:solid;background:color-mix(in srgb,var(--A) 16%,var(--sf))}
+.chp.c0{border-color:#2f80ed;background:color-mix(in srgb,#2f80ed 18%,var(--sf))}.chp.c1{border-color:#f2994a;background:color-mix(in srgb,#f2994a 20%,var(--sf))}
+.refraction-match .chp{min-height:112px}.refraction-match .ray-card{display:block;width:100%;text-align:center}.refraction-match .ray-card svg{display:block;width:100%;height:78px;margin:0 auto 4px}.refraction-match .ray-card small{display:block;color:var(--mu);font-size:.78em}.slot.good,.chp.good{background:var(--ok)!important;color:#fff;border-color:var(--ok)}.slot.bad,.chp.bad{background:var(--no)!important;color:#fff;border-color:var(--no)}.good small,.bad small{color:#fff}
+.card[data-lv="A"]{animation:none!important}.card[data-lv="A"] .simbox{display:none}
+#ach{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.ach{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:3px solid var(--bd);font-size:1.15em;opacity:.35;filter:grayscale(1)}.ach.on{opacity:1;filter:none;border-color:var(--S);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+
+.shm svg,.ecm svg{display:block;width:100%;height:auto}.ecm svg.ect{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.ecm,.shm{border:3px solid var(--B);border-radius:18px;padding:8px;background:color-mix(in srgb,var(--B) 7%,var(--sf));margin:8px 0}
+.ecb{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.ecb button{padding:8px 12px;min-height:40px}
+.ecr{padding:10px;border-radius:12px;background:var(--sf);border:2px dashed var(--S);margin-top:6px;font-size:.95em}
+.shm input[type=range]{width:100%;min-height:32px}.shm label{display:block;font-weight:700;font-size:.9em;margin:4px 0}
+.shf{padding:8px 10px;border-radius:12px;background:var(--sf);border:2px dashed var(--S);margin-top:6px;font-weight:700}
+.ecn{font-size:.8em;color:var(--mu);margin-top:4px}
+.lens-intro{background:var(--sf);border:2px dashed var(--bd);border-radius:14px;padding:10px;margin:8px 0}.lens-intro .li-row{display:flex;gap:8px}.lens-intro figure{flex:1;margin:0;text-align:center}.lens-intro svg{width:100%;height:auto;max-height:110px;background:color-mix(in srgb,#fff 70%,transparent);border-radius:10px}.lens-intro figcaption{font-size:.78em;font-weight:700;margin-top:2px}.lens-intro p{font-size:.85em;margin:6px 0 0}.refraction-match .ray-card small,.refraction-match .rl{display:block;font-size:.8em;line-height:1.25;margin-top:2px}.refraction-match .rl{font-weight:700}
+.lsim{border:3px solid var(--B);border-radius:18px;padding:8px;background:color-mix(in srgb,var(--B) 7%,var(--sf));margin:8px 0}.lsim svg{display:block;width:100%;height:auto;border-radius:10px}.lsim .ecb button.lsd{opacity:.6}.l10l{display:block;font-weight:800;margin:8px 0;font-size:.95em}.l10l input[type=range]{width:100%;display:block;margin-top:4px}.lcalc{padding:10px;border-radius:12px;background:var(--sf);border:2px solid var(--A);margin-top:8px;line-height:2.1}.lcalc input{width:84px;font:inherit;padding:5px;border-radius:8px;border:2px solid var(--bd);background:var(--sf);color:var(--tx)}.lsim .ecr{min-height:44px}
+.lscr{overflow-x:auto;margin:8px 0}.ltb{border-collapse:collapse;width:100%;font-size:.85em}.ltb th,.ltb td{border:1px solid var(--bd);padding:4px 6px;text-align:center;white-space:nowrap}.ltb th{background:color-mix(in srgb,var(--B) 14%,var(--sf))}.ltb .hl{background:color-mix(in srgb,var(--ok) 28%,var(--sf));font-weight:800}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-label="menu">☰</button>
+<h1 id="ttl"></h1>
+<span class="lang"><button data-l="kk">ҚАЗ</button> <button data-l="ru">РУС</button> <button data-l="en">ENG</button></span>
+<button id="bTheme">🌙</button><button id="bHc">👁️</button><button id="bFs">A+</button><button id="bPr">🖨️</button>
+</header>
+<section id="studentInfo" class="student-info">
+  <label><span id="labSurname">Тегі / Фамилия</span><input id="studentSurname" type="text" autocomplete="family-name" placeholder="Фамилия"></label>
+  <label><span id="labName">Аты / Имя</span><input id="studentName" type="text" autocomplete="given-name" placeholder="Имя"></label>
+  <label><span id="labClass">Сыныбы / Класс</span><input id="studentClass" type="text" placeholder="8А"></label>
+</section>
+<div class="wrap">
+<aside id="side"><div id="topics"></div><hr><b id="pt"></b><div class="bar"><i id="pb"></i></div><div id="ps"></div><div class="chips" id="chips"></div><p id="xp"></p><div id="ach"></div></aside>
+<main id="main"></main>
+</div>
+<div class="robot" id="rb">🤖</div><div id="bub"></div>
+<div id="teacherLock" class="lock-overlay" aria-modal="true" role="dialog" aria-labelledby="lockTitle">
+  <div class="lock-card"><h2 id="lockTitle">🔒 Мұғалімнің рұқсаты қажет</h2><p id="lockText">Бет жабылғаннан кейін жұмысты жалғастыру үшін мұғалім кодын енгіз.</p><input id="teacherPin" type="password" inputmode="numeric" autocomplete="off" placeholder="Мұғалім коды"><button id="unlockBtn" type="button">Ашу / Открыть</button><p id="lockError" role="alert"></p></div>
+</div>
+<script>
+var UI={
+kk:{t:"Физика 8 · 4-тоқсан",tp:"Тақырыптар",main:"Негізгі (A·B·C)",sen:"ЕБҚ",chk:"Тексеру",again:"Қайта",ok:"Дұрыс! 🎉",no:"Қате, түсіндірмені оқы 💡",ex:"Түсіндірме:",goal:"Оқу мақсаты:",pr:"Менің прогресім",d:"Орындалды",p:"Процесте",n:"Бастамаған",xp:"Ұпай",hi:["Сәлем! Мен Физик-робот 🤖 Бірге шешейік!","Маған бассаң, шпаргалка көрсетемін 📝","Тақырыпты сол жақтан таңда","Қателесу – үйренудің бір жолы!"],lv:{A:"A деңгей",B:"B деңгей",C:"C деңгей",S:"ЕБҚ"}},
+ru:{t:"Физика 8 · 4 четверть",tp:"Темы",main:"Основные (A·B·C)",sen:"ООП",chk:"Проверить",again:"Заново",ok:"Верно! 🎉",no:"Неверно, прочитай объяснение 💡",ex:"Объяснение:",goal:"Цель обучения:",pr:"Мой прогресс",d:"Выполнено",p:"В процессе",n:"Не начато",xp:"Очки",hi:["Привет! Я Физик-робот 🤖 Решаем вместе!","Нажми на меня — покажу шпаргалку 📝","Выбери тему слева","Ошибка — это тоже шаг к знаниям!"],lv:{A:"Уровень A",B:"Уровень B",C:"Уровень C",S:"ООП"}},
+en:{t:"Physics 8 · Term 4",tp:"Topics",main:"Main (A·B·C)",sen:"SEN",chk:"Check",again:"Retry",ok:"Correct! 🎉",no:"Not quite, read the explanation 💡",ex:"Explanation:",goal:"Learning objective:",pr:"My progress",d:"Done",p:"In progress",n:"Not started",xp:"Points",hi:["Hi! I am Physics Robot 🤖 Let’s solve together!","Tap me for a cheat sheet 📝","Pick a topic on the left","Mistakes help us learn!"],lv:{A:"Level A",B:"Level B",C:"Level C",S:"SEN"}}};
+var UN={cm:["см","см","cm"],m:["м","м","m"],deg:["°","°","°"],dp:["дптр","дптр","D"],pc:["%","%","%"],c8:["·10⁸ м/с","·10⁸ м/с","·10⁸ m/s"],x:["есе","раз","×"]};
+var TP=[
+["🌑","8.5.1.1","Жарықтың түзу сызықты таралуы","Прямолинейное распространение света","Rectilinear propagation of light","8.5.1.1"],
+["🪞","8.5.1.2 · 8.5.1.3 · 8.5.1.4","Жарықтың шағылуы. Жазық айна","Отражение света. Плоское зеркало","Reflection. Plane mirror"],
+["🥄","8.5.1.5","Сфералық айналар","Сферические зеркала","Spherical mirrors"],
+["🥤","8.5.1.6 · 8.5.1.7","Жарықтың сынуы","Преломление света","Refraction of light"],
+["💎","8.5.1.8","Толық ішкі шағылу","Полное внутреннее отражение","Total internal reflection"],
+["🧪","8.5.1.9 · 8.5.1.10","№10 З/Ж: шынының сыну көрсеткіші","Лаб. №10: показатель преломления стекла","Lab 10: refractive index of glass"],
+["🔍","8.5.1.11 · 8.5.1.12 · 8.5.1.13","Линзалар және жұқа линза формуласы","Линзы и формула тонкой линзы","Lenses and thin lens formula"],
+["🔬","8.5.1.14","№11 З/Ж: линзаның фокусы мен оптикалық күші","Лаб. №11: фокус и оптическая сила линзы","Lab 11: focal length and power"],
+["👓","8.5.1.15","Көз – оптикалық жүйе","Глаз как оптическая система","The eye as an optical system"],
+["📷","8.5.1.16","Оптикалық аспаптар","Оптические приборы","Optical instruments"]
+].map(function(a){return {em:a[0],c:a[1],n:{kk:a[2],ru:a[3],en:a[4]}};});
+var OB={
+"8.5.1.1":["Күннің және Айдың тұтылуын графикалық бейнелеу","Графически изображать солнечные и лунные затмения"],
+"8.5.1.2":["түсу және шағылу бұрыштарының тәуелділігін эксперимент арқылы анықтау","Экспериментально определять зависимость угла отражения от угла падения"],
+"8.5.1.3":["айналық және шашыранды шағылудың мысалдарын келтіру және түсіндіру","Приводить и объяснять примеры зеркального и диффузного отражения"],
+"8.5.1.4":["жазық айнада дененің кескінін алу және оны сипаттау","Строить и описывать изображение предмета в плоском зеркале"],
+"8.5.1.5":["сфералық айнада сәуленің жолын салу және кескінді сипаттау","Строить ход лучей в сферическом зеркале и описывать изображение"],
+"8.5.1.6":["жазық параллель пластинада сәуленің жолын салу","Строить ход луча в плоскопараллельной пластине"],
+"8.5.1.7":["жарықтың сыну заңын пайдаланып есептер шығару","Решать задачи с помощью закона преломления света"],
+"8.5.1.8":["толық ішкі шағылу құбылысын тәжірибеге сүйеніп түсіндіру","Объяснять явление полного внутреннего отражения на основе опыта"],
+"8.5.1.9":["экспериментте шынының сыну көрсеткішін анықтау","Определять показатель преломления стекла в эксперименте"],
+"8.5.1.10":["анықталған мәнді кестелік мәнмен салыстыру","Сравнивать найденное значение с табличным"],
+"8.5.1.11":["жұқа линза формуласын есептер шығаруда қолдану","Применять формулу тонкой линзы при решении задач"],
+"8.5.1.12":["линзаның сызықтық ұлғаю формуласын қолдану","Применять формулу линейного увеличения линзы"],
+"8.5.1.13":["жұқа линзада сәуленің жолын салу және кескінді сипаттау","Строить ход лучей в тонкой линзе и описывать изображение"],
+"8.5.1.14":["линзаның фокустық қашықтығы мен оптикалық күшін анықтау","Определять фокусное расстояние и оптическую силу линзы"],
+"8.5.1.15":["көздің алыстан және жақыннан көргіштігін түзетуді сипаттау","Описывать коррекцию дальнозоркости и близорукости"],
+"8.5.1.16":["қарапайым оптикалық құралдарды (перископ, обскура камерасы) құрастыру","Конструировать простые оптические приборы (перископ, камера-обскура)"]};
+var GL=OB;
+var OT=[["53",["8.5.1.1"]],["54–55",["8.5.1.2","8.5.1.3","8.5.1.4"]],["56–57",["8.5.1.5"]],["58",["8.5.1.6","8.5.1.7"]],["59",["8.5.1.8"]],["60",["8.5.1.9","8.5.1.10"]],["61–62",["8.5.1.11","8.5.1.12","8.5.1.13"]],["63",["8.5.1.14"]],["64–65",["8.5.1.15"]],["66",["8.5.1.16"]]];
+function OBJ(t,li){var o=OT[t],L=[["Сабақ №","Урок №","Lesson "][li-1]];var h='<small>📚 8.4 А · '+L+o[0]+'</small><br><b>🎯 '+["Оқу мақсаттары:","Цели обучения:","Learning objectives:"][li-1]+'</b><ul style="margin:6px 0 0 20px;padding:0">';o[1].forEach(function(c){h+='<li><b>'+c+'</b> – '+OB[c][li==1?0:1]+'</li>';});return h+'</ul>';}
+var FN=[["Күн тұтылғанда Айдың көлеңкесі Жерге диаметрі небәрі шамамен 270 км дақ болып түседі.","При солнечном затмении тень Луны на Земле — пятно диаметром всего ~270 км."],["Жедел жәрдем машинасындағы «АМБУЛАНС» жазуы айна кескіндес жазылған, сондықтан жүргізуші оны айнадан дұрыс оқиды.","Надпись «АМБУЛАНС» на машине скорой написана зеркально, чтобы водитель видел её в зеркале правильно."],["Дөңес айналар кең аумақты көруге мүмкіндік береді, сондықтан олар көліктердің бүйір айналарында қолданылады.","Выпуклые зеркала позволяют видеть более широкую область, поэтому их используют в боковых зеркалах автомобилей."],["Стақандағы суға салынған қарындаш сынған сияқты көрінеді — бұл жарықтың сынуы.","Карандаш в стакане воды кажется «сломанным» — это преломление света."],["Оптикалық талшық интернетті жарық сигналдарымен жеткізеді: жарық талшықтың ішінде толық ішкі шағылу арқылы жүреді.","Оптоволокно передаёт интернет за счёт полного внутреннего отражения."],["Шыны үшін n ≈ 1,5; су үшін n ≈ 1,33; алмас үшін n ≈ 2,42.","Для стекла n ≈ 1,5; для воды n ≈ 1,33; для алмаза n ≈ 2,42."],["Көзілдірік линзасының күші диоптрмен өлшенеді: 1 дптр = 1 м⁻¹.","Сила очковых линз измеряется в диоптриях: 1 дптр = 1 м⁻¹."],["Күн сәулесін линзамен жинап, фокус аралығын өлшеуге болады.","Фокусное расстояние можно найти, собрав солнечный свет линзой на экране."],["Көздің торлы қабығында кескін төңкерілген, ми оны түзетеді.","На сетчатке изображение перевёрнутое, мозг «переворачивает» его обратно."],["Обскура камерасы — фотоаппараттың алғашқы түрі, оны бұрын суретшілер қолданған.","Камера-обскура — предок фотоаппарата, ею пользовались художники."]];
+function FUN(t,li){return '<div class="goal" style="border-left-color:var(--S)"><b>💡 '+["Қызықты факт","Интересно","Fun fact"][li-1]+':</b> '+FN[t][li==1?0:1]+'</div>';}
+var CT=["🤖 Шпаргалка:","🤖 Шпаргалка:","🤖 Cheat sheet:"];
+var CSR=[["Жарық біртекті ортада түзу сызықпен таралады|Көлеңке: ұқсас үшбұрыштар H/h = L/l","Свет в однородной среде идёт по прямой|Тень: подобные треугольники H/h = L/l"],["α = γ|Түскен және шағылған сәулелер арасы = 2α|Кескін жалған, айна артында, d = f","α = γ|Угол между лучами = 2α|Изображение мнимое, d = f"],["1/F = 1/d + 1/f|Γ = f/d|F = R/2","1/F = 1/d + 1/f|Γ = f/d|F = R/2"],["n = sinα / sinβ|n = c / v|Тығыз ортада сәуле нормальға жақындайды","n = sinα / sinβ|n = c / v|В более плотной среде луч ближе к нормали"],["sinα₀ = 1/n|α > α₀ → толық шағылу|Тығыз ортадан аз тығыз ортаға","sinα₀ = 1/n|α > α₀ → полное отражение|Из плотной среды в менее плотную"],["n = sinα / sinβ|Қателік ε = Δn/n·100%|Бірнеше рет өлшеп, орташасын ал","n = sinα / sinβ|Погрешность ε = Δn/n·100%|Несколько измерений — среднее"],["D = 1/F (дптр)|1/F = 1/d + 1/f|Γ = f/d = H/h","D = 1/F (дптр)|1/F = 1/d + 1/f|Γ = f/d = H/h"],["D = 1/F|d = f = 2F → H = h|Жүйе: D = D₁ + D₂","D = 1/F|d = f = 2F → H = h|Система: D = D₁ + D₂"],["Жақыннан көргіштік: шашыратқыш, D = −1/dₐ (dₐ – алыс нүкте)|Алыстан көргіштік: жинағыш, D = 1/d₀ − 1/dₐ (dₐ – жақын нүкте)|d₀ = 25 см – қалыпты көру қашықтығы","Миопия: рассеивающая, D = −1/dₐ (dₐ — дальняя точка)|Дальнозоркость: собирающая, D = 1/d₀ − 1/dₐ (dₐ — ближняя точка)|d₀ = 25 см — расстояние наилучшего зрения"],["Перископ: 2 айна 45°|Обскура: H/h = L/l|Проектор: Γ = f/d","Перископ: 2 зеркала 45°|Обскура: H/h = L/l|Проектор: Γ = f/d"]];
+var CS=CSR.map(function(a){return [a[0],a[1],a[1]];});
+var TK=[],SC={};
+function mk(top,lvl,code,em,sc,k,r,e,ans,tol,fm,un){var o=[top,lvl,code,em],id=top+lvl;SC[id]=sc;[k,r,e||r].forEach(function(x,i){o.push(ans==null?[x[0],x[1],x[2],x[3]]:[x[0],null,ans,x[1],tol,UN[un][i]]);});o[9]={f:fm,u:un};TK.push(o);}
+function CH(top,lvl,code,em,sc,idx,k,r){mk(top,lvl,code,em,sc,[k[0],k[1],idx,k[2]],[r[0],r[1],idx,r[2]]);}
+function NU(top,lvl,code,em,sc,ans,tol,un,fm,k,r,e){mk(top,lvl,code,em,sc,k,r,e,ans,tol,fm,un);}
+/* ===== анимациялық сызбалар ===== */
+var SW=function(b){return '<svg viewBox="0 0 300 175" width="100%">'+b+'</svg>';};
+function ln(a,b,c,d,col,an,w){return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+col+'" stroke-width="'+(w||2.5)+'"'+(an?' stroke-dasharray="7 5"><animate attributeName="stroke-dashoffset" values="24;0" dur="1.1s" repeatCount="indefinite"/></line>':'/>');}
+function tx(x,y,s,c){return '<text x="'+x+'" y="'+y+'" font-size="11" text-anchor="middle" fill="'+(c||'var(--tx)')+'">'+s+'</text>';}
+function ar(x,y,h,c,d){return '<line x1="'+x+'" y1="'+y+'" x2="'+x+'" y2="'+(y-h)+'" stroke="'+c+'" stroke-width="4"'+(d?' stroke-dasharray="4 3"':'')+'/><polygon points="'+(x-5)+','+(y-h+(h>0?9:-9))+' '+(x+5)+','+(y-h+(h>0?9:-9))+' '+x+','+(y-h)+'" fill="'+c+'"/>';}
+
+function SHB(){return '<div class="shm"></div>';}
+function SH(k){return function(){var xo=30+200/k,h=Math.min(14,60/k),H=h*k,s='<circle cx="30" cy="90" r="9" fill="#f5c542"><animate attributeName="r" values="9;12;9" dur="1.6s" repeatCount="indefinite"/></circle><rect x="'+(xo-3)+'" y="'+(90-h)+'" width="6" height="'+2*h+'" fill="#8e44ec"/>'+ln(230,20,230,160,'var(--tx)',0,3)+'<rect x="226" y="'+(90-H)+'" width="8" height="'+2*H+'" fill="#000" opacity=".75"><animate attributeName="opacity" values=".35;.85;.35" dur="1.6s" repeatCount="indefinite"/></rect>'+ln(30,90,230,90-H,'#f2994a',1,1.8)+ln(30,90,230,90+H,'#f2994a',1,1.8);return SW(s+tx(xo,172,'d')+tx(230,172,'L'));};}
+function RR(a,r,sa,sb,sn,hideBeta){return function(){var A=a*Math.PI/180,sb=r?Math.sin(A)/r:2,tir=sb>=1,B=Math.asin(Math.min(sb,1)),L=85,s='';
+if(r)s+='<rect x="0" y="'+(r<1?0:90)+'" width="300" height="'+(r<1?90:85)+'" fill="#2f80ed" opacity=".2"/>';
+s+=ln(0,90,300,90,'var(--tx)',0,r?2:5)+ln(150,10,150,170,'var(--mu)',1,1.3)+ln(150-L*Math.sin(A),90-L*Math.cos(A),150,90,'#e5484d',1);
+s+=tir?ln(150,90,150+L*Math.sin(A),90-L*Math.cos(A),'#e5484d',1):ln(150,90,150+L*Math.sin(B),90+L*Math.cos(B),'#1faa6b',1);
+return SW(s+tx(150,8,'N')+(sa<0?'':tx(105,70,'α='+(sa===0?'?':a+'°'),'#e5484d'))+(tir||hideBeta?'':tx(205,120,'β='+(sb===0?'?':Math.round(B*180/Math.PI)+'°'),'#1faa6b'))+(r?tx(255,25,r<1?'n↓':'n='+(sn===0?'?':r)):''));};}
+function OP(k,d,f){return function(){var v=1/(1/f-1/d),M=k=="M",xe=M?232:150,u=Math.min(105/Math.max(d,Math.abs(v),2*f),9),ho=26,xo=xe-d*u,xi=M?xe-v*u:xe+v*u,yi=Math.max(6,Math.min(170,90+ho*v/d)),vir=v<0,s=ln(10,90,290,90,'var(--mu)',0,1.2);
+s+=M?'<path d="M'+xe+' 20 Q'+(xe-26)+' 90 '+xe+' 160" fill="none" stroke="var(--B)" stroke-width="5"/>':(f<0?'<path d="M140 20 Q152 90 140 160 L160 160 Q148 90 160 20Z" fill="#2f80ed" opacity=".3" stroke="var(--B)" stroke-width="2"/>':'<path d="M150 20 Q165 90 150 160 Q135 90 150 20Z" fill="#2f80ed" opacity=".3" stroke="var(--B)" stroke-width="2"/>');
+var fx=M?xe-f*u:xe+f*u;s+=tx(fx,106,'F')+(M?'':tx(xe-f*u,106,'F'))+ar(xo,90,ho,'#e5484d')+ar(Math.max(6,Math.min(294,xi)),90,90-yi,'#1faa6b',vir);
+var X=Math.max(6,Math.min(294,xi));s+=ln(xo,90-ho,xe,90-ho,'#f2994a',1,1.8)+ln(xe,90-ho,X,yi,'#f2994a',1,1.8)+ln(xo,90-ho,xe,90,'#8e44ec',1,1.8)+ln(xe,90,X,yi,'#8e44ec',1,1.8);return SW(s);};}
+function EY(kind){return function(){var fx={n:232,m:208,h:268}[kind],s='<ellipse cx="190" cy="90" rx="62" ry="52" fill="#fff" stroke="var(--tx)" stroke-width="3"/><path d="M232 55 Q250 90 232 125" fill="none" stroke="#e5484d" stroke-width="5"/><path d="M160 58 Q172 90 160 122 Q148 90 160 58Z" fill="#2f80ed" opacity=".4" stroke="var(--B)"/>';
+[[70,75],[110,105]].forEach(function(p){s+=ln(10,p[0],160,p[1],'#f2994a',1,2)+ln(160,p[1],fx,90,'#f2994a',1,2);});return SW(s+tx(240,150,kind=='n'?'✓':kind=='m'?'F < retina':'F > retina'));};}
+function PS(){return function(){return SW('<rect x="125" y="25" width="50" height="125" fill="none" stroke="var(--tx)" stroke-width="3"/>'+ln(130,45,170,25,'var(--B)',0,5)+ln(130,130,170,150,'var(--B)',0,5)+ln(20,35,150,35,'#e5484d',1,2.5)+ln(150,35,150,140,'#e5484d',1,2.5)+ln(150,140,285,140,'#e5484d',1,2.5)+'<text x="22" y="26" font-size="18">🌳</text><text x="262" y="165" font-size="18">👁️</text>');};}
+function CO(){return function(){return SW('<rect x="150" y="45" width="110" height="90" fill="none" stroke="var(--tx)" stroke-width="3"/>'+ar(40,135,80,'#e5484d')+ar(240,45,-70,'#1faa6b')+ln(40,55,240,115,'#f2994a',1,1.8)+ln(40,135,240,65,'#f2994a',1,1.8)+tx(150,155,'L')+tx(205,155,'l'));};}
+/* ===== T0 ===== */
+CH(0,"A","8.5.1.1","☀️",SH(2),0,["Қайсысы – табиғи жарық көзі?",["Күн","Ай","Айна"],"Күн өзі жарық шығарады. Ай мен айна жарықты тек шағылдырады."],["Какое тело — естественный источник света?",["Солнце","Луна","Зеркало"],"Солнце излучает свет само. Луна и зеркало только отражают."]);
+NU(0,"B","8.5.1.1","🌳",SHB,8,0.05,"m","H/h = L/l",["Биіктігі 2 м бағананың көлеңкесі 3 м, сол мезетте ағаштың көлеңкесі 12 м. Ағаштың биіктігі қандай?","H = h·L/l = 2·12/3 = 8 м."],["Столб высотой 2 м отбрасывает тень 3 м, а дерево в то же время — 12 м. Какова высота дерева?","H = h·L/l = 2·12/3 = 8 м."]);
+NU(0,"C","8.5.1.1","🚶",SH(3),2.57,0.05,"m","l/(l+x) = h/H",["Биіктігі 6 м бағананың басында шам жанып тұр. Бойы 1,8 м адам бағананың түбінен бастап 1,5 м/с жылдамдықпен түзу жүріп барады. 4 секундтан кейін оның көлеңкесінің ұзындығы қандай (м)?","Жүрген жолы x = 1,5·4 = 6 м. Ұқсас үшбұрыштар: l/(l+x) = h/H = 1,8/6 = 0,3. l = 0,3·(l+6), 0,7·l = 1,8, l ≈ 2,57 м."],["На вершине столба высотой 6 м горит фонарь. Человек ростом 1,8 м идёт прямо от основания столба со скоростью 1,5 м/с. Какова длина его тени через 4 с (в метрах)?","Пройденный путь x = 1,5·4 = 6 м. Подобные треугольники: l/(l+x) = h/H = 1,8/6 = 0,3. l = 0,3·(l+6), 0,7·l = 1,8, l ≈ 2,57 м."]);
+/* ===== T1 ===== */
+CH(1,"A","8.5.1.2","📐",RR(35,0),0,["Түсу бұрышы 35° болса, шағылу бұрышы қандай?",["35°","55°","70°","145°"],"Шағылу заңы: шағылу бұрышы түсу бұрышына тең, γ = α = 35°."],["Угол падения 35°. Чему равен угол отражения?",["35°","55°","70°","145°"],"Закон отражения: γ = α = 35°."]);
+NU(1,"B","8.5.1.3","🪞",RR(60,0,0),120,1,"deg","γ = α",["Сәуле айна бетімен 30° бұрыш жасап түседі. Түскен және шағылған сәулелер арасындағы бұрыш қандай?","α = 90° − 30° = 60°, γ = 60°, олардың арасы 60° + 60° = 120°."],["Луч падает на зеркало под углом 30° к его плоскости. Каков угол между падающим и отражённым лучами?","α = 90° − 30° = 60°, γ = 60°, угол между лучами 60° + 60° = 120°."]);
+NU(1,"C","8.5.1.4","🔄",RR(50,0,-1),50,1,"deg","α = 90° − φ, үшбұрыш бұрыштарының қосындысы // α = 90° − φ, сумма углов треугольника",["Екі жазық айна бір-бірімен 70° бұрыш жасайды. Бірінші айнаға параллель сәуле екінші айнаға түсіп, одан шағылады да, бірінші айнаға барады. Сәуленің бірінші айнаға түсу бұрышы қандай?","Сәуле бірінші айнаға параллель, сондықтан екінші айнамен 70° бұрыш жасайды, шағылған сәуле де екінші айнамен 70° жасайды. Айналар мен шағылған сәуле үшбұрыш құрайды: 70° + 70° + β = 180°, β = 40° — сәуленің бірінші айнамен жасайтын бұрышы. Түсу бұрышы нормальдан өлшенеді: α = 90° − 40° = 50°."],["Два плоских зеркала образуют угол 70°. Луч, параллельный первому зеркалу, падает на второе, отражается и попадает на первое. Каков угол падения луча на первое зеркало?","Луч параллелен первому зеркалу, поэтому со вторым зеркалом он образует 70°, и отражённый луч со вторым зеркалом тоже образует 70°. Зеркала и отражённый луч образуют треугольник: 70° + 70° + β = 180°, β = 40° — угол луча с первым зеркалом. Угол падения отсчитывают от нормали: α = 90° − 40° = 50°."]);
+/* ===== T2 ===== */
+CH(2,"A","8.5.1.5","🥄",OP("M",40,15),0,["Ойыс айнаның фокус аралығы 15 см, зат одан 40 см қашықтықта. Кескін қандай?",["нақты, төңкерілген, кішірейген","жалған, тура, үлкейген","нақты, төңкерілген, үлкейген","жалған, тура, кішірейген"],"d = 40 см > 2F = 30 см, сондықтан кескін нақты, төңкерілген, кішірейген."],["Фокусное расстояние вогнутого зеркала 15 см, предмет на расстоянии 40 см. Какое изображение?",["действительное, перевёрнутое, уменьшенное","мнимое, прямое, увеличенное","действительное, перевёрнутое, увеличенное","мнимое, прямое, уменьшенное"],"d = 40 см > 2F = 30 см, значит изображение действительное, перевёрнутое, уменьшенное."]);
+NU(2,"B","8.5.1.5","🔦",OP("M",20,12),30,0.5,"cm","1/F = 1/d + 1/f",["Ойыс айнаның фокус аралығы 12 см. Зат айнадан 20 см қашықтықта. Кескінге дейінгі қашықтық қандай?","1/f = 1/F − 1/d = 1/12 − 1/20 = 2/60, f = 30 см."],["Фокусное расстояние вогнутого зеркала 12 см, предмет в 20 см от него. На каком расстоянии получится изображение?","1/f = 1/F − 1/d = 1/12 − 1/20 = 2/60, f = 30 см."]);
+NU(2,"C","8.5.1.5","🔥",OP("M",45,30),30,0.5,"cm","1/F = 1/d + 1/f, Γ = f/d",["Ойыс айна заттың нақты кескінін 2 есе үлкейтіп береді. Зат пен оның кескіні арасындағы қашықтық 45 см. Айнаның фокус аралығы қандай (см)?","Нақты кескін: Γ = f/d = 2, f = 2d. Зат пен кескін айнаның бір жағында, олардың арасы f − d = d = 45 см, сонда f = 90 см. 1/F = 1/45 + 1/90 = 3/90, F = 30 см."],["Вогнутое зеркало даёт действительное изображение предмета, увеличенное в 2 раза. Расстояние между предметом и его изображением 45 см. Каково фокусное расстояние зеркала (в см)?","Действительное изображение: Γ = f/d = 2, f = 2d. Предмет и изображение по одну сторону зеркала, расстояние между ними f − d = d = 45 см, тогда f = 90 см. 1/F = 1/45 + 1/90 = 3/90, F = 30 см."]);
+/* ===== T3 ===== */
+CH(3,"A","8.5.1.6","🥤",RR(50,1.5),0,["Жарық сәулесі ауадан шыныға өткенде, сыну бұрышы түсу бұрышымен салыстырғанда қалай өзгереді?",["кіші","тең","үлкен"],"Шыны ауаға қарағанда оптикалық тығыз, сондықтан сәуле нормальға жақындайды: β < α."],["Луч идёт из воздуха в стекло. Каким будет угол преломления по сравнению с углом падения?",["меньше","равен","больше"],"Стекло оптически плотнее воздуха, луч приближается к нормали: β < α."]);
+NU(3,"B","8.5.1.7","📏",RR(60,1.5,1,1,1,true),35.3,0.5,"deg","n = sinα/sinβ",["Сәуле ауадан сыну көрсеткіші n = 1,5 болатын ортаға өтеді. Түсу бұрышы 60°. Сыну бұрышын табыңыз (sin60° = 0,866).","Сыну заңынан sinβ = sin60°/1,5 = 0,866/1,5 ≈ 0,577. β = arcsin(0,577) ≈ 35,3°."],["Луч переходит из воздуха в среду с показателем преломления n = 1,5. Угол падения 60°. Найдите угол преломления (sin60° = 0,866).","По закону преломления sinβ = sin60°/1,5 = 0,866/1,5 ≈ 0,577. β = arcsin(0,577) ≈ 35,3°."]);
+/* B деңгейінің сызбасы: α нормальдан өлшенеді; шыныға өткен сәуле нормальға жақындайды. */
+TK.filter(function(x){return x[0]===3&&x[1]==="B";})[0][7]=null;
+SC["3B"]=function(){return '<svg viewBox="0 0 300 175" width="100%"><rect x="0" y="88" width="300" height="87" fill="#7fc8e8" opacity=".32"/><line x1="0" y1="88" x2="300" y2="88" stroke="#555" stroke-width="2.5"/><line x1="150" y1="10" x2="150" y2="165" stroke="#777" stroke-dasharray="6 5" stroke-width="1.5"/><path d="M80 8 L150 88 L196 153" fill="none" stroke="#e5484d" stroke-width="3.5"/><polygon points="80,8 82,21 93,12" fill="#e5484d"/><path d="M150 88 L196 153" stroke="#1faa6b" stroke-width="3.5"/><polygon points="196,153 184,147 194,140" fill="#1faa6b"/><text x="158" y="18" font-size="12" fill="#555">N</text><text x="100" y="63" font-size="13" fill="#e5484d">α = 60°</text><text x="18" y="28" font-size="12" fill="#333">Ауа: n₁ = 1</text><text x="18" y="150" font-size="12" fill="#333">Шыны: n₂ = 1,5</text><text x="150" y="173" text-anchor="middle" font-size="10" fill="#555">Сәуле нормальға қарай бұрылады</text></svg>';};
+NU(3,"C","8.5.1.7","💧",RR(30,1.33,1,0,1),22.1,0.5,"deg","n₁·sinα₁ = n₂·sinα₂",["Сәуле ауадан n = 1,5 шыны пластинаға 30° бұрышпен түседі. Пластинаның арғы жағында су (n = 1,33) бар. Сәуленің судағы сыну бұрышы қандай (°)?","Қабаттардың санына қарамастан n·sinα көбейтіндісі тұрақты. Ауа үшін n = 1: 1·sin30° = 1,33·sinγ, sinγ = 0,5/1,33 ≈ 0,376, γ ≈ 22,1°. (Шыныда sinβ = 0,5/1,5 ≈ 0,333, β ≈ 19,5°, бірақ бұл соңғы жауапқа әсер етпейді.)"],["Луч падает из воздуха на стеклянную пластину (n = 1,5) под углом 30°. За пластиной находится вода (n = 1,33). Каков угол преломления луча в воде (в градусах)?","Независимо от числа слоёв произведение n·sinα постоянно. Для воздуха n = 1: 1·sin30° = 1,33·sinγ, sinγ = 0,5/1,33 ≈ 0,376, γ ≈ 22,1°. (В стекле sinβ = 0,5/1,5 ≈ 0,333, β ≈ 19,5°, но на итоговый ответ это не влияет.)"]);
+/* ===== T4 ===== */
+CH(4,"A","8.5.1.8","💎",RR(48,0.667),0,["Толық ішкі шағылу қашан болады?",["тығыз ортадан аз тығыз ортаға, түсу бұрышы шектіктен үлкен","ауадан суға өткенде","кез келген ортаның шекарасында","аз тығыз ортадан тығызына өткенде"],"Толық ішкі шағылу тек оптикалық тығыз ортадан аз тығызына өткенде және α > α₀ болғанда."],["Когда возникает полное внутреннее отражение?",["из плотной среды в менее плотную при угле больше предельного","при переходе из воздуха в воду","на любой границе сред","из менее плотной среды в более плотную"],"Полное внутреннее отражение возможно только при переходе из оптически более плотной среды в менее плотную при α > α₀."]);
+NU(4,"B","8.5.1.8","🔶",RR(53.1,0.8),53.1,0.5,"deg","sinα₀ = n₂/n₁",["Заттың сыну көрсеткіші n₁ = 1,5, ал сыртқы ортаның сыну көрсеткіші n₂ = 1,2. Толық ішкі шағылудың шектік бұрышын табыңыз.","sinα₀ = n₂/n₁ = 1,2/1,5 = 0,8. α₀ = arcsin(0,8) ≈ 53,1°."],["Показатель преломления вещества n₁ = 1,5, а внешней среды n₂ = 1,2. Найдите предельный угол полного внутреннего отражения.","sinα₀ = n₂/n₁ = 1,2/1,5 = 0,8. α₀ = arcsin(0,8) ≈ 53,1°."]);
+NU(4,"C","8.5.1.8","🚀",RR(55,0.8),64.2,1,"deg","sinα₀ = n₂/n₁, n₁·sinβ = sinα",["Оптикалық талшықтың өзегінің сыну көрсеткіші n₁ = 1,5, қабығының сыну көрсеткіші n₂ = 1,2. Сәуле талшықтың ұшына ауадан түседі. Сәуле талшықтың ішінде толық ішкі шағылумен жүруі үшін ұшына түсу бұрышы ең көбі қандай болуы мүмкін (°)?","Өзек–қабық шекарасында шектік бұрыш: sinα₀ = n₂/n₁ = 1,2/1,5 = 0,8, α₀ ≈ 53,1°. Бүйір қабырғаға түсу бұрышы α₀-ден кем болмауы керек, ал ұштағы сыну бұрышы β = 90° − α₀, sinβ = cosα₀ = 0,6. Ұшында: sinα = n₁·sinβ = 1,5·0,6 = 0,9, α ≈ 64,2°."],["Показатель преломления сердцевины оптического волокна n₁ = 1,5, оболочки n₂ = 1,2. Свет входит в торец волокна из воздуха. Каков наибольший угол падения на торец, при котором свет идёт по волокну с полным внутренним отражением (в градусах)?","На границе сердцевина–оболочка предельный угол: sinα₀ = n₂/n₁ = 1,2/1,5 = 0,8, α₀ ≈ 53,1°. Угол падения на боковую стенку не должен быть меньше α₀, а угол преломления на торце β = 90° − α₀, sinβ = cosα₀ = 0,6. На торце: sinα = n₁·sinβ = 1,5·0,6 = 0,9, α ≈ 64,2°."]);
+/* ===== T5 ===== */
+CH(5,"A","8.5.1.9","🧪",RR(50,1.5),0,["Шынының сыну көрсеткішін анықтау үшін қандай шамаларды өлшейді?",["түсу және сыну бұрыштарын","тек түсу бұрышын","шынының массасын","жарықтың жылдамдығын тікелей"],"Сыну заңы бойынша n = sinα/sinβ, сондықтан екі бұрышты өлшейді."],["Какие величины измеряют, чтобы найти показатель преломления стекла?",["углы падения и преломления","только угол падения","массу стекла","скорость света напрямую"],"По закону преломления n = sinα/sinβ, поэтому измеряют оба угла."]);
+NU(5,"B","8.5.1.9","📐",RR(50,1.55,1,1,0),1.55,0.02,"x","n = sinα/sinβ",["Тәжірибеде екі рет өлшеу жүргізілді: 1) sinα = 0,77, sinβ = 0,50; 2) sinα = 0,87, sinβ = 0,56. Екі өлшеу бойынша шынының сыну көрсеткішінің орташа мәнін табыңыз.","n₁ = 0,77/0,50 = 1,54; n₂ = 0,87/0,56 ≈ 1,55. Орташа мәні: nорт = (1,54 + 1,55)/2 ≈ 1,55."],["В опыте провели два измерения: 1) sinα = 0,77, sinβ = 0,50; 2) sinα = 0,87, sinβ = 0,56. Найдите среднее значение показателя преломления стекла по двум измерениям.","n₁ = 0,77/0,50 = 1,54; n₂ = 0,87/0,56 ≈ 1,55. Среднее значение: nср = (1,54 + 1,55)/2 ≈ 1,55."]);
+NU(5,"C","8.5.1.10","📊",RR(50,1.52,0,0,0),1.7,0.15,"pc","n = sinα/sinβ, ε = Δn_орт/n_орт·100% // n = sinα/sinβ, ε = Δn_ср/n_ср·100%",["Зертханалық жұмыста үш өлшеу жүргізілді: sinα = 0,64; 0,77; 0,87 және сәйкесінше sinβ = 0,43; 0,50; 0,56. Әр өлшеуде n табыңыз, орташа мәнін және орташа абсолют қателігін есептеп, салыстырмалы қателікті пайызбен жазыңыз.","n₁ = 0,64/0,43 ≈ 1,488; n₂ = 0,77/0,50 = 1,540; n₃ = 0,87/0,56 ≈ 1,554. n орт ≈ 1,527. Ауытқулар: 0,039; 0,013; 0,026, орташа Δn ≈ 0,026. ε = 0,026/1,527·100% ≈ 1,7%. Кестелік мәнмен салыстыру: n(шыны) ≈ 1,5, біздің n ≈ 1,53 – мәндер сәйкес келеді."],["В лабораторной работе проведено три опыта: sinα = 0,64; 0,77; 0,87 и соответственно sinβ = 0,43; 0,50; 0,56. Найдите n в каждом опыте, среднее значение и среднюю абсолютную погрешность и запишите относительную погрешность в процентах.","n₁ = 0,64/0,43 ≈ 1,488; n₂ = 0,77/0,50 = 1,540; n₃ = 0,87/0,56 ≈ 1,554. n ср ≈ 1,527. Отклонения: 0,039; 0,013; 0,026, среднее Δn ≈ 0,026. ε = 0,026/1,527·100% ≈ 1,7%. Сравнение с табличным значением: n(стекла) ≈ 1,5, у нас n ≈ 1,53 — значения совпадают."]);
+/* ===== T6 ===== */
+CH(6,"A","8.5.1.11","🔍",OP("L",30,10),1,["Жинағыш линзаның фокус аралығы 0,5 м. Оның оптикалық күші қандай?",["0,5 дптр","2 дптр","5 дптр","50 дптр"],"D = 1/F = 1/0,5 м = 2 дптр."],["Фокусное расстояние собирающей линзы 0,5 м. Чему равна её оптическая сила?",["0,5 дптр","2 дптр","5 дптр","50 дптр"],"D = 1/F = 1/0,5 м = 2 дптр."]);
+NU(6,"B","8.5.1.11","📽️",OP("L",15,10),2,0.05,"x","1/F = 1/d + 1/f, Γ = f/d",["Линзаның фокус аралығы 10 см, зат линзадан 15 см қашықтықта орналасқан. Алдымен кескінге дейінгі қашықтықты анықтап, содан кейін линзаның сызықтық ұлғаюын табыңыз.","1/f = 1/10 − 1/15 = 1/30, сондықтан f = 30 см. Сызықтық ұлғаю: Γ = f/d = 30/15 = 2 есе."],["Фокусное расстояние линзы 10 см, предмет находится на расстоянии 15 см от линзы. Сначала определите расстояние до изображения, затем найдите линейное увеличение линзы.","1/f = 1/10 − 1/15 = 1/30, поэтому f = 30 см. Линейное увеличение: Γ = f/d = 30/15 = 2."]);
+NU(6,"C","8.5.1.12","🎞️",OP("L",45,30),30,0.5,"cm","Γ = F/(d − F), 1/F = 1/d + 1/f",["Жинағыш линза заттың нақты кескінін 2 есе үлкейтіп береді. Затты линзаға 5 см жақындатқанда кескін 3 есе үлкен болды. Линзаның фокус аралығы қандай (см)?","Нақты кескін үшін Γ = f/d = F/(d − F), сондықтан d = F·(1 + 1/Γ). Алғашқыда d₁ = 1,5·F, кейін d₂ = (4/3)·F. d₁ − d₂ = F·(1,5 − 1,333) = F/6 = 5 см, F = 30 см. Тексеру: d₁ = 45 см, f₁ = 90 см, Γ = 2; d₂ = 40 см, f₂ = 120 см, Γ = 3."],["Собирающая линза даёт действительное изображение предмета, увеличенное в 2 раза. Когда предмет приблизили к линзе на 5 см, изображение стало больше в 3 раза. Каково фокусное расстояние линзы (в см)?","Для действительного изображения Γ = f/d = F/(d − F), поэтому d = F·(1 + 1/Γ). Сначала d₁ = 1,5·F, потом d₂ = (4/3)·F. d₁ − d₂ = F·(1,5 − 1,333) = F/6 = 5 см, F = 30 см. Проверка: d₁ = 45 см, f₁ = 90 см, Γ = 2; d₂ = 40 см, f₂ = 120 см, Γ = 3."]);
+/* ===== T7 ===== */
+CH(7,"A","8.5.1.14","🔬",OP("L",40,20),1,["Линзаның фокус аралығы 25 см. Оптикалық күші қандай?",["0,25 дптр","4 дптр","25 дптр","40 дптр"],"F = 0,25 м, D = 1/F = 4 дптр."],["Фокусное расстояние линзы 25 см. Чему равна оптическая сила?",["0,25 дптр","4 дптр","25 дптр","40 дптр"],"F = 0,25 м, D = 1/F = 4 дптр."]);
+NU(7,"B","8.5.1.14","📏",OP("L",50,25),25,0.5,"cm","d = f = 2F",["Заттан экранға дейінгі қашықтық 100 см болғанда кескін заттың өлшеміндей (d = f). Линзаның фокус аралығы қандай?","d = f = 50 см; 1/F = 1/50 + 1/50 = 2/50, F = 25 см."],["Расстояние от предмета до экрана 100 см, изображение равно предмету (d = f). Каково фокусное расстояние линзы?","d = f = 50 см; 1/F = 1/50 + 1/50 = 2/50, F = 25 см."]);
+NU(7,"C","8.5.1.14","🧲",OP("L",80,16),6.25,0.05,"dp","1/F = 1/d + 1/f, D = 1/F",["Зертханалық жұмыста жарық көзі (зат) мен экран арасы L = 100 см. Линзаны олардың арасында жылжытқанда экранда анық кескін екі жағдайда шықты, линзаның осы екі орнының арасы 60 см. Линзаның оптикалық күші қандай (дптр)?","Бірінші орында d₁ + f₁ = 100 см, екіншісінде d₂ = f₁ (симметрия), d₁ − d₂ = 60 см. Сонда f₁ = 20 см, d₁ = 80 см. 1/F = 1/80 + 1/20 = 5/80, F = 16 см = 0,16 м. D = 1/F = 6,25 дптр."],["В лабораторной работе расстояние между источником света (предметом) и экраном L = 100 см. При перемещении линзы чёткое изображение на экране получается в двух положениях, расстояние между которыми 60 см. Какова оптическая сила линзы (в дптр)?","В первом положении d₁ + f₁ = 100 см, во втором d₂ = f₁ (симметрия), d₁ − d₂ = 60 см. Тогда f₁ = 20 см, d₁ = 80 см. 1/F = 1/80 + 1/20 = 5/80, F = 16 см = 0,16 м. D = 1/F = 6,25 дптр."]);
+/* ===== T8 ===== */
+CH(8,"A","8.5.1.15","👓",EY("m"),1,["Жақыннан көргіштік (миопия) қандай линзамен түзетіледі?",["жинағыш","шашыратқыш","жазық параллель пластина","линзаның қажеті жоқ"],"Миопияда кескін торлы қабықтың алдында пайда болады, оны шашыратқыш линза түзетеді."],["Какой линзой корректируют близорукость (миопию)?",["собирающей","рассеивающей","плоскопараллельной пластиной","линза не нужна"],"При миопии изображение возникает перед сетчаткой — это исправляет рассеивающая линза."]);
+NU(8,"B","8.5.1.15","🕶️",EY("m"),-2,0.05,"dp","D = 1/F",["Жақыннан көргіш адам 50 см-ден алыстағы заттарды анық көрмейді. Түзету үшін көзілдірік линзасының оптикалық күші қандай?","F = −0,5 м (шашыратқыш), D = 1/F = −2 дптр."],["Близорукий человек не видит чётко предметы дальше 50 см. Какой оптической силы нужны очки?","F = −0,5 м (рассеивающая), D = 1/F = −2 дптр."]);
+NU(8,"C","8.5.1.15","📖",EY("m"),16.7,0.5,"cm","D = −1/dₐ, 1/F = 1/d − 1/|f|",["Жақыннан көргіш адам 25 см-ден алыстағы заттарды анық көрмейді, ал 10 см-ден жақын заттарды да анық көре алмайды. Оған шексіздікке қарауға арналған көзілдірік тағылды (көзілдірік линзасы көзге жақын тұр деп есептеңіз). Көзілдірікпен ол затты ең жақын қандай қашықтықта анық көреді (см)?","Шексіздіктегі зат линзадан 25 см-де жалған кескін беруі керек: D = −1/0,25 = −4 дптр. Ең жақын зат d-дан жалған кескін 10 см-де шығуы керек: 1/F = 1/d − 1/0,10, −4 = 1/d − 10, 1/d = 6 м⁻¹, d = 1/6 м ≈ 16,7 см."],["Близорукий человек не видит чётко предметы дальше 25 см и ближе 10 см. Ему подобрали очки для взгляда вдаль (линзу считать вплотную к глазу). На каком наименьшем расстоянии он будет чётко видеть предмет в очках (в см)?","Предмет на бесконечности должен давать мнимое изображение на расстоянии 25 см: D = −1/0,25 = −4 дптр. Ближайший предмет d должен давать мнимое изображение на 10 см: 1/F = 1/d − 1/0,10, −4 = 1/d − 10, 1/d = 6 м⁻¹, d = 1/6 м ≈ 16,7 см."]);
+/* ===== T9 ===== */
+CH(9,"A","8.5.1.16","🔭",PS(),0,["Перископ қандай бөлшектерден тұрады?",["екі жазық айна, 45° бұрышпен","екі жинағыш линза","бір ойыс айна","екі шашыратқыш линза"],"Перископта екі жазық айна 45° бұрышпен орнатылады, сәуле екі рет шағылады."],["Из каких деталей состоит простой перископ?",["два плоских зеркала под углом 45°","две собирающие линзы","одно вогнутое зеркало","две рассеивающие линзы"],"В перископе два плоских зеркала под 45°, луч дважды отражается."]);
+NU(9,"B","8.5.1.16","📦",CO(),3.6,0.05,"cm","H/h = L/l",["Обскура камерасынан 6 м қашықтықта биіктігі 1,8 м зат тұр. Камераның ұзындығы 12 см. Кескіннің биіктігі қандай?","h = H·l/L = 180 см·12 см/600 см = 3,6 см."],["Перед камерой-обскурой на расстоянии 6 м стоит предмет высотой 1,8 м. Длина камеры 12 см. Какова высота изображения?","h = H·l/L = 180 см·12 см/600 см = 3,6 см."]);
+NU(9,"C","8.5.1.16","🎬",OP("L",12,11.65),11.65,0.1,"cm","Γ = f/d, 1/F = 1/d + 1/f",["Проектор слайдының ені 36 мм. Экрандағы кескіннің ені 1,2 м, экран объективтен 4 м қашықтықта тұр. Объективтің фокус аралығы қандай (см)?","Γ = 1200/36 ≈ 33,3. f = 400 см, d = f/Γ = 400/33,3 = 12 см. 1/F = 1/12 + 1/400 = 103/1200 (см⁻¹), F = 1200/103 ≈ 11,65 см."],["Ширина слайда проектора 36 мм. Ширина изображения на экране 1,2 м, экран находится в 4 м от объектива. Каково фокусное расстояние объектива (в см)?","Γ = 1200/36 ≈ 33,3. f = 400 см, d = f/Γ = 400/33,3 = 12 см. 1/F = 1/12 + 1/400 = 103/1200 (см⁻¹), F = 1200/103 ≈ 11,65 см."]);
+
+/* ===== A деңгейі: интерактивті тақта (сәйкестендіру, құрастыру, топтау) ===== */
+var GM=[
+{t:"eclipse",q:"Күн мен Айдың тұтылуын модельде: Жер мен Айдың орнын таңда да, модельді іске қос.|Смоделируй солнечное и лунное затмения: выбери положение Земли и Луны и запусти модель.|Model solar and lunar eclipses: choose the positions of Earth and the Moon, then run the simulation.",ex:"Күн тұтылуы үшін Ай Күн мен Жердің арасында орналасуы керек. Ай тұтылуы үшін Жер Күн мен Айдың арасында орналасуы керек.|Для солнечного затмения Луна должна находиться между Солнцем и Землёй. Для лунного затмения Земля должна находиться между Солнцем и Луной.|For a solar eclipse, the Moon must be between the Sun and Earth. For a lunar eclipse, Earth must be between the Sun and the Moon."},
+{t:"cat",q:"Әр бетті шағылу түрі бойынша топқа бөл.|Распредели поверхности по виду отражения.",bn:["Айналық шағылу|Зеркальное","Шашыранды шағылу|Диффузное"],it:[["Тынық көлдің беті|Спокойная гладь озера",0],["Қағаз парағы|Лист бумаги",1],["Жылтыр металл тақта|Полированный металл",0],["Асфальт жол|Асфальт",1],["Тегіс айна|Зеркало",0],["Кедір-бұдыр қабырға|Шероховатая стена",1]],ex:"Тегіс беттер сәулені бір бағытта шағылдырады (айналық), кедір-бұдыр беттер әр бағытта шашыратады.|Гладкие поверхности отражают лучи в одном направлении, шероховатые — рассеивают."},
+{t:"mt",q:"Әр құрылғыны оның айнасы не істейтінімен жұптастыр.|Соедини каждое устройство с тем, что делает его зеркало.",pr:[["Фара|Фара автомобиля","сәулені параллель шоқ етеді|делает пучок параллельным"],["Астрономиялық телескоптың айнасы|Зеркало астрономического телескопа","алыстағы нысандардың жарығын фокусқа жинайды|собирает свет далёких объектов в фокусе"],["Көліктің бүйір айнасы|Боковое зеркало авто","көру аймағын кеңейтеді|расширяет поле зрения"],["Тіс дәрігерінің айнасы|Зеркальце стоматолога","үлкейтілген кескін береді|даёт увеличенное изображение"]],ex:"Ойыс айна: фара – сәулені параллель етеді, телескоп – жарықты фокусқа жинайды, стоматолог айнасы – үлкейтеді; дөңес айна көру аймағын кеңейтеді.|Вогнутое зеркало: фара делает пучок параллельным, телескоп собирает свет в фокусе, стоматологическое зеркало увеличивает; выпуклое расширяет поле зрения."},
+{t:"ord",q:"Сәуле жолын құрастыр: сәуле ауадан шыны пластина арқылы өтіп, қайта ауаға шығады.|Собери ход луча: из воздуха через стеклянную пластину и снова в воздух.",sl:["1","2","3","4"],an:["Сәуле ауада жүреді|Луч идёт в воздухе","Сәуле шыныға кіреді: нормальға жақындайды|Луч входит в стекло: ближе к нормали","Сәуле шыныдан шығады: нормальдан алыстайды|Луч выходит из стекла: дальше от нормали","Шыққан сәуле түскен сәулеге параллель|Вышедший луч параллелен падающему"],sh:[2,0,3,1],ex:"Жазық параллель пластинада сәуле өз бағытына параллель шығады, тек ығысады.|В плоскопараллельной пластине луч выходит параллельно исходному, но смещённым."},
+{t:"cat",q:"Қай жағдайда толық ішкі шағылу болады? Әр жағдайды топқа бөл.|В каких случаях есть полное внутреннее отражение? Распредели.",bn:["Толық шағылу болады|Полное отражение есть","Болмайды|Нет"],it:[["Шыныдан ауаға, α > α₀|Стекло → воздух, α > α₀",0],["Ауадан шыныға, α = 80°|Воздух → стекло, α = 80°",1],["Судан ауаға, α < α₀|Вода → воздух, α < α₀",1],["Алмаздан ауаға, α > α₀|Алмаз → воздух, α > α₀",0],["Ауадан суға, кез келген α|Воздух → вода, любой α",1],["Талшық ішінде, α > α₀|Внутри волокна, α > α₀",0]],ex:"Толық ішкі шағылу тек тығыз ортадан аз тығыз ортаға өткенде және α шектік бұрыштан үлкен болғанда болады.|Полное внутреннее отражение возможно только при переходе в менее плотную среду и при α больше предельного."},
+{t:"ord",q:"Тәжірибенің қадамдарын ретімен орналастыр.|Расставь шаги опыта по порядку.",sl:["1","2","3","4","5"],an:["Пластинаны қағазға қойып, контурын сызады|Кладут пластину на бумагу, обводят контур","Сәулені түсіріп, жолындағы нүктелерді белгілейді|Направляют луч, отмечают точки на его пути","Пластинаны алып, нормаль мен сәулелерді сызады|Убирают пластину, чертят нормаль и лучи","α және β бұрыштарын өлшейді|Измеряют углы α и β","n = sinα/sinβ есептейді|Вычисляют n = sinα/sinβ"],sh:[3,0,4,2,1],ex:"Алдымен қондырғы мен сәулелердің белгілері, содан соң бұрыштарды өлшеу, соңында есептеу.|Сначала установка и отметки лучей, затем измерение углов и в конце расчёт."},
+{t:"mt",q:"Линзадағы сәулелердің жолын жұптастыр.|Соедини ход лучей в линзе.",pr:[["Оптикалық центрден өтетін сәуле|Луч через оптический центр","бағытын өзгертпейді|не меняет направления"],["Бас оське параллель сәуле|Луч параллельно главной оси","линзадан кейін фокус арқылы өтеді|после линзы идёт через фокус"],["Алдыңғы фокус арқылы өтетін сәуле|Луч через передний фокус","линзадан кейін оське параллель жүреді|после линзы идёт параллельно оси"],["Шашыратқыш линзаға параллель сәуле|Параллельный луч в рассеивающую линзу","тарайды, жалғасы фокустан өтеді|расходится, продолжение идёт через фокус"]],ex:"Кескін салуға осы сәулелер жеткілікті: центр арқылы, оське параллель және фокус арқылы өтетіндер.|Для построения достаточно лучей: через центр, параллельного оси и через фокус."},
+{t:"ord",q:"Оптикалық скамьяны жина: жарық көзінен экранға қарай орналастыр.|Собери оптическую скамью: от источника света к экрану.",sl:["1","2","3","4"],an:["Шам|Лампа","Зат (тесігі бар қағаз)|Предмет (бумага с отверстием)","Линза|Линза","Экран|Экран"],sh:[2,3,0,1],ex:"Жарық зат арқылы өтіп, линзада жиналып, экранда нақты кескін береді.|Свет проходит через предмет, собирается линзой и даёт на экране действительное изображение."},
+{t:"mt",q:"Көздің бөлігін оның қызметімен жұптастыр.|Соедини часть глаза с её функцией.",pr:[["Хрусталик|Хрусталик","жинағыш линза, фокусты өзгертеді|собирающая линза, меняет фокус"],["Торлы қабық|Сетчатка","кескін түсетін экран|экран, на который падает изображение"],["Қарашық|Зрачок","жарық мөлшерін реттейді|регулирует количество света"],["Көру нерві|Зрительный нерв","сигналды миға жібереді|передаёт сигнал в мозг"]],ex:"Көз – оптикалық жүйе: хрусталик кескінді торлы қабықта жинайды, қарашық жарықты реттейді.|Глаз — оптическая система: хрусталик строит изображение на сетчатке, зрачок регулирует свет."},
+{t:"ord",q:"Перископты жина: сәуле жолымен ретімен орналастыр (артық бөлшек бар).|Собери перископ по ходу луча (есть лишняя деталь).",sl:["1","2","3","4"],an:["Зат|Предмет","Жоғарғы айна, 45°|Верхнее зеркало, 45°","Төменгі айна, 45°|Нижнее зеркало, 45°","Көз|Глаз"],x:["Жинағыш линза|Собирающая линза"],sh:[4,2,0,3,1],ex:"Перископта екі жазық айна 45° бұрышпен тұрады, сәуле екі рет шағылады.|В перископе два плоских зеркала под 45°, луч дважды отражается."}];
+/* Жарықтың сынуы: A деңгейіне суретті сәйкестендіру тапсырмасы */
+GM[3]={t:"refmatch",q:"Суреттердегі жарық сәулесінің жолын сипаттамасымен сәйкестендір. Сәуленің нормальға қатысты бағытына назар аудар.",pr:[
+["<div class=\"ray-card\"><svg viewBox=\"0 0 150 82\"><rect x=\"0\" y=\"42\" width=\"150\" height=\"40\" fill=\"#8ecae6\" opacity=\".35\"/><path d=\"M0 42H150\" stroke=\"#555\" stroke-width=\"2\"/><path d=\"M75 5V78\" stroke=\"#777\" stroke-dasharray=\"4 3\"/><path d=\"M22 5L75 42L101 78\" fill=\"none\" stroke=\"#e5484d\" stroke-width=\"3\"/><path d=\"M22 5l1 10 8-7\" fill=\"#e5484d\"/><text x=\"8\" y=\"15\" font-size=\"9\">ауа</text><text x=\"8\" y=\"72\" font-size=\"9\">шыны</text></svg><small>1-сурет</small></div>","Ауадан шыныға өткенде сәуле нормальға жақындайды"],
+["<div class=\"ray-card\"><svg viewBox=\"0 0 150 82\"><rect x=\"0\" y=\"42\" width=\"150\" height=\"40\" fill=\"#8ecae6\" opacity=\".35\"/><path d=\"M0 42H150\" stroke=\"#555\" stroke-width=\"2\"/><path d=\"M75 5V78\" stroke=\"#777\" stroke-dasharray=\"4 3\"/><path d=\"M49 5L75 42L128 78\" fill=\"none\" stroke=\"#e5484d\" stroke-width=\"3\"/><path d=\"M49 5l1 10 8-7\" fill=\"#e5484d\"/><text x=\"8\" y=\"15\" font-size=\"9\">шыны</text><text x=\"8\" y=\"72\" font-size=\"9\">ауа</text></svg><small>2-сурет</small></div>","Шыныдан ауаға өткенде сәуле нормальдан алыстайды"],
+["<div class=\"ray-card\"><svg viewBox=\"0 0 150 82\"><rect x=\"0\" y=\"25\" width=\"150\" height=\"32\" fill=\"#8ecae6\" opacity=\".4\"/><path d=\"M0 25H150M0 57H150\" stroke=\"#555\" stroke-width=\"2\"/><path d=\"M22 5L65 25L85 57L128 77\" fill=\"none\" stroke=\"#e5484d\" stroke-width=\"3\"/><path d=\"M22 5l1 10 8-7\" fill=\"#e5484d\"/><path d=\"M65 25L85 57\" stroke=\"#e5484d\" stroke-width=\"3\"/><path d=\"M85 57L128 77\" stroke=\"#e5484d\" stroke-width=\"3\"/><text x=\"4\" y=\"20\" font-size=\"8\">ауа</text><text x=\"4\" y=\"47\" font-size=\"8\">шыны</text></svg><small>3-сурет</small></div>","Жазық параллель пластинадан шыққан сәуле түскен сәулеге параллель болады"],
+["<div class=\"ray-card\"><svg viewBox=\"0 0 150 82\"><rect x=\"0\" y=\"42\" width=\"150\" height=\"40\" fill=\"#8ecae6\" opacity=\".35\"/><path d=\"M0 42H150\" stroke=\"#555\" stroke-width=\"2\"/><path d=\"M75 5V78\" stroke=\"#777\" stroke-dasharray=\"4 3\"/><path d=\"M75 5V78\" stroke=\"#e5484d\" stroke-width=\"3\"/><path d=\"M75 5l-5 9h10z\" fill=\"#e5484d\"/><text x=\"8\" y=\"15\" font-size=\"9\">ауа</text><text x=\"8\" y=\"72\" font-size=\"9\">су</text></svg><small>4-сурет</small></div>","Сәуле шекараға нормаль бойымен түссе, бағытын өзгертпейді"]
+],ex:"1-сурет: ауа → шыны, сәуле нормальға жақындайды. 2-сурет: шыны → ауа, нормальдан алыстайды. 3-сурет: жазық параллель пластинадан шыққан сәуле түскен сәулеге параллель. 4-сурет: нормаль бойымен түскен сәуле сынбай, түзу өтеді."};
+GM[6]={t:"refmatch",q:'Линзадағы сәулелердің жолын жұптастыр. Әр суретті дұрыс сипаттамамен қос.|Соедини ход лучей в линзе. Подбери к каждому рисунку правильное описание.|Match the path of rays in the lens: pair each picture with the right description.',intro:function(li){var T={1:['Жинағыш линза','Шашыратқыш линза','Линза — жарық сәулесін бұратын мөлдір шыны. <b>F</b> — фокус (сәулелер түйісетін нүкте), <b>O</b> — линзаның ортасы. Қызыл сызық — сәуле.','🔍 Лупа — жинағыш линза. 👓 Жақыннан көргіштерге арналған көзілдірік — шашыратқыш линза.'],2:['Собирающая линза','Рассеивающая линза','Линза — прозрачное стекло, которое изгибает лучи света. <b>F</b> — фокус (точка, где лучи сходятся), <b>O</b> — центр линзы. Красная линия — луч.','🔍 Лупа — собирающая линза. 👓 Очки при близорукости — рассеивающая линза.'],3:['Converging lens','Diverging lens','A lens is clear glass that bends light rays. <b>F</b> is the focus (where rays meet), <b>O</b> is the centre of the lens. The red line is a ray.','🔍 A magnifier is a converging lens. 👓 Glasses for short-sighted people use a diverging lens.']}[li]||[];return '<div class="lens-intro"><div class="li-row"><figure><svg viewBox="0 0 150 82"><path d="M0 41H150" stroke="#555" stroke-width="1.5"/><ellipse cx="75" cy="41" rx="7" ry="34" fill="#8ecae6" fill-opacity=".6" stroke="#2f80ed" stroke-width="1.5"/><circle cx="40" cy="41" r="2.5" fill="#f2994a"/><text x="37" y="54" font-size="9" fill="#b45309" font-weight="700">F</text><circle cx="110" cy="41" r="2.5" fill="#f2994a"/><text x="107" y="54" font-size="9" fill="#b45309" font-weight="700">F</text><text x="72" y="36" font-size="8" fill="#333" font-weight="700">O</text><path d="M8 12 L75 41 L138 69" fill="none" stroke="#e5484d" stroke-width="3"/><path d="M8 20 L75 20 L110 41 L138 58" fill="none" stroke="#e5484d" stroke-width="3"/><path d="M8 60 L40 41 L75 21 L141 21" fill="none" stroke="#e5484d" stroke-width="3"/></svg><figcaption>'+T[0]+'</figcaption></figure><figure><svg viewBox="0 0 150 82"><path d="M0 41H150" stroke="#555" stroke-width="1.5"/><path d="M66 7H84Q77 41 84 75H66Q73 41 66 7Z" fill="#8ecae6" fill-opacity=".6" stroke="#2f80ed" stroke-width="1.5"/><circle cx="35" cy="41" r="2.5" fill="#f2994a"/><text x="32" y="54" font-size="9" fill="#b45309" font-weight="700">F</text><circle cx="115" cy="41" r="2.5" fill="#f2994a"/><text x="112" y="54" font-size="9" fill="#b45309" font-weight="700">F</text><path d="M8 30 L75 30 L140 12" fill="none" stroke="#e5484d" stroke-width="3"/><path d="M75 30L35 41" stroke="#e5484d" stroke-width="2" stroke-dasharray="3 3" fill="none"/></svg><figcaption>'+T[1]+'</figcaption></figure></div><p>'+T[2]+'</p><p>'+T[3]+'</p></div>';},pr:[['<div class="ray-card"><svg viewBox="0 0 150 82"><path d="M0 41H150" stroke="#555" stroke-width="1.5"/><ellipse cx="75" cy="41" rx="7" ry="34" fill="#8ecae6" fill-opacity=".6" stroke="#2f80ed" stroke-width="1.5"/><circle cx="40" cy="41" r="2.5" fill="#f2994a"/><text x="37" y="54" font-size="9" fill="#b45309" font-weight="700">F</text><circle cx="110" cy="41" r="2.5" fill="#f2994a"/><text x="107" y="54" font-size="9" fill="#b45309" font-weight="700">F</text><text x="72" y="36" font-size="8" fill="#333" font-weight="700">O</text><path d="M8 12 L75 41 L138 69" fill="none" stroke="#e5484d" stroke-width="3"/><polygon points="141.0,70.2 132.5,69.7 134.9,64.2" fill="#e5484d"/></svg></div>','Түзу жүреді, бағытын өзгертпейді|Идёт прямо, направление не меняется|Goes straight, direction does not change','Линзаның ортасынан өтетін сәуле|Луч через центр линзы|Ray through the centre of the lens'],['<div class="ray-card"><svg viewBox="0 0 150 82"><path d="M0 41H150" stroke="#555" stroke-width="1.5"/><ellipse cx="75" cy="41" rx="7" ry="34" fill="#8ecae6" fill-opacity=".6" stroke="#2f80ed" stroke-width="1.5"/><circle cx="40" cy="41" r="2.5" fill="#f2994a"/><text x="37" y="54" font-size="9" fill="#b45309" font-weight="700">F</text><circle cx="110" cy="41" r="2.5" fill="#f2994a"/><text x="107" y="54" font-size="9" fill="#b45309" font-weight="700">F</text><path d="M8 20 L75 20 L110 41 L138 58" fill="none" stroke="#e5484d" stroke-width="3"/><polygon points="141.0,59.6 132.6,58.0 135.7,52.9" fill="#e5484d"/></svg></div>','Линзадан өткен соң фокус нүктесі арқылы өтеді|После линзы проходит через фокус|After the lens it passes through the focus','Оське параллель келетін сәуле (жинағыш линза)|Луч параллельно оси (собирающая линза)|Ray parallel to the axis (converging lens)'],['<div class="ray-card"><svg viewBox="0 0 150 82"><path d="M0 41H150" stroke="#555" stroke-width="1.5"/><ellipse cx="75" cy="41" rx="7" ry="34" fill="#8ecae6" fill-opacity=".6" stroke="#2f80ed" stroke-width="1.5"/><circle cx="40" cy="41" r="2.5" fill="#f2994a"/><text x="37" y="54" font-size="9" fill="#b45309" font-weight="700">F</text><circle cx="110" cy="41" r="2.5" fill="#f2994a"/><text x="107" y="54" font-size="9" fill="#b45309" font-weight="700">F</text><path d="M8 60 L40 41 L75 21 L141 21" fill="none" stroke="#e5484d" stroke-width="3"/><polygon points="142.0,21.0 134.0,24.0 134.0,18.0" fill="#e5484d"/></svg></div>','Линзадан өткен соң оське параллель жүреді|После линзы идёт параллельно оси|After the lens it runs parallel to the axis','Фокустан шыққан сәуле (жинағыш линза)|Луч из фокуса (собирающая линза)|Ray from the focus (converging lens)'],['<div class="ray-card"><svg viewBox="0 0 150 82"><path d="M0 41H150" stroke="#555" stroke-width="1.5"/><path d="M66 7H84Q77 41 84 75H66Q73 41 66 7Z" fill="#8ecae6" fill-opacity=".6" stroke="#2f80ed" stroke-width="1.5"/><circle cx="35" cy="41" r="2.5" fill="#f2994a"/><text x="32" y="54" font-size="9" fill="#b45309" font-weight="700">F</text><circle cx="115" cy="41" r="2.5" fill="#f2994a"/><text x="112" y="54" font-size="9" fill="#b45309" font-weight="700">F</text><path d="M8 30 L75 30 L140 12" fill="none" stroke="#e5484d" stroke-width="3"/><polygon points="142.0,11.5 135.1,16.5 133.5,10.7" fill="#e5484d"/><path d="M75 30L35 41" stroke="#e5484d" stroke-width="2" stroke-dasharray="3 3" fill="none"/></svg></div>','Жан-жаққа тарайды; жалғасы фокустан шыққандай көрінеді|Расходится; продолжение выглядит так, будто выходит из фокуса|Spreads out; its extension seems to come from the focus','Шашыратқыш линзаға оське параллель келген сәуле|Параллельный оси луч в рассеивающую линзу|Parallel ray into a diverging lens']],ex:"Үш сәулені есте сақта: орталықтан өтетін сәуле түзу жүреді; оське параллель сәуле фокус арқылы өтеді; фокустан шыққан сәуле оське параллель кетеді. Шашыратқыш линзада сәуле тарайды.|Запомни три луча: через центр — идёт прямо; параллельный оси — идёт через фокус; из фокуса — идёт параллельно оси. В рассеивающей линзе луч расходится.|Remember three rays: through the centre goes straight; parallel to the axis passes through the focus; from the focus leaves parallel to the axis. A diverging lens spreads the ray."};
+GM[5]={t:"sim",sim:"lab10",q:'Шыныдан жасалған пластинаның сыну көрсеткішін тәжірибе жасап өзің тап.|Найди показатель преломления стеклянной пластины — проведи опыт сам.|Find the refractive index of a glass plate by doing the experiment yourself.',hint:'Қадамдарды орында, 3 өлшемді кестеге жаз да, n-ді өзің есепте.|Выполни шаги, запиши 3 измерения в таблицу и вычисли n сам.|Do the steps, record 3 measurements in the table and calculate n yourself.',ex:'Сен α мен β-ны үш рет өлшеп, кестеге жаздың. Әр өлшем бойынша sin α : sin β қатынасы шамамен бірдей шықты. Бұл — шынының сыну көрсеткіші n ≈ 1,5.|Ты трижды измерил α и β и записал в таблицу. По каждому измерению отношение sin α : sin β получилось почти одинаковым. Это показатель преломления стекла n ≈ 1,5.|You measured α and β three times and recorded them. For each measurement the ratio sin α : sin β came out almost the same. This is the refractive index of glass, n ≈ 1.5.',ds:[['Тәжірибенің қадамдарын ретімен орындап, α мен β өлшемдерін 3 рет кестеге жазады','Кестедегі өлшемдер бойынша сыну көрсеткішін есептейді'],['Выполняет шаги опыта по порядку и 3 раза записывает α и β в таблицу','Вычисляет показатель преломления по измерениям из таблицы']]};
+GM[7]={t:"sim",sim:"bench",q:'Оптикалық скамьяны өзің жинап, линзаның фокус аралығы мен оптикалық күшін есептеп анықта.|Собери оптическую скамью сам и вычисли фокусное расстояние и оптическую силу линзы.|Build the optical bench yourself and calculate the focal length and optical power of the lens.',hint:'Скамьяны жина, анық кескін алып, d мен f-ті 3 рет кестеге жаз.|Собери скамью, получи чёткое изображение и запиши d и f 3 раза в таблицу.|Build the bench, get a sharp image and record d and f in the table 3 times.',ex:'Сен линза мен экранның үш түрлі орнында анық кескін алып, d мен f-ті жаздың. Әр өлшем бойынша 1/d + 1/f бірдей шықты, ол 1/F-ке тең. Сондықтан F = 16 см, ал оптикалық күші D = 1/F ≈ 6,25 дптр.|Ты получил чёткое изображение при трёх разных положениях линзы и экрана и записал d и f. По каждому измерению 1/d + 1/f получилось одинаковым — это 1/F. Поэтому F = 16 см, а оптическая сила D = 1/F ≈ 6,25 дптр.|You got a sharp image at three different lens and screen positions and recorded d and f. For each measurement 1/d + 1/f came out the same — that is 1/F. So F = 16 cm and the optical power is D = 1/F ≈ 6.25 D.',ds:[['Оптикалық скамьяны жинап, анық кескіндерді алып, d мен f өлшемдерін 3 рет кестеге жазады','Кестедегі өлшемдер бойынша F пен D-ны есептейді'],['Собирает оптическую скамью, получает чёткие изображения и 3 раза записывает d и f в таблицу','Вычисляет F и D по измерениям из таблицы']]};
+GM[9]={t:"sim",sim:"peri",q:'Перископты өзің жина: қажетті бөлшектерді таңда да, айналарды сәуле көзге жететіндей қой.|Собери перископ сам: выбери нужные детали и поставь зеркала так, чтобы луч дошёл до глаза.|Build a periscope yourself: choose the right parts and set the mirrors so the ray reaches the eye.',hint:'Бөлшектерді таңда, сосын айналардың еңкеюін өзгертіп сәулені көзге жеткіз.|Выбери детали, затем меняй наклон зеркал, чтобы луч дошёл до глаза.|Choose the parts, then change the tilt of the mirrors so the ray reaches the eye.',ex:'Перископта екі жазық айна параллель, 45° бұрышпен тұрады. Жоғарғы айна сәулені төмен бұрады, төменгі айна көзге бағыттайды.|В перископе два плоских зеркала стоят параллельно под углом 45°. Верхнее направляет луч вниз, нижнее — к глазу.|A periscope has two parallel flat mirrors at 45°. The upper one turns the ray down, the lower one sends it to the eye.',ds:[['Перископқа қажетті бөлшектерді (екі жазық айна) таңдайды','Айналарды 45° бұрышқа қойып, сәуленің көзге жетуін қамтамасыз етеді'],['Выбирает нужные детали (два плоских зеркала)','Ставит зеркала под 45° так, чтобы луч дошёл до глаза']]};
+GM.forEach(function(g){if(g.t=="ord")g.bk=g.sh.map(function(i){return i<g.an.length?g.an[i]:g.x[i-g.an.length];});});
+TK.forEach(function(o){if(o[1]=="A"&&GM[o[0]]){var q=GM[o[0]].q.split("|");[4,5,6].forEach(function(i){o[i]=[q[i==4?0:1],[],0,""];});}});
+var HT={ord:["Төмендегі карточканы бас — ол бос орынға орналасады. Алып тастау үшін орынды бас.|Нажми карточку внизу — она встанет на свободное место. Чтобы убрать, нажми на место.|Tap a card below to place it in an empty slot. Tap the slot to remove it."],mt:["Алдымен сол жақтағы суретті/элементті бас, содан кейін оң жақтағы сипаттамасын таңда.|Сначала нажми рисунок/пункт слева, затем выбери его описание справа.|Tap the picture/item on the left, then choose its description on the right."],refmatch:["Алдымен сол жақтағы суретті бас, содан кейін оң жақтағы сипаттамасын таңда.|Сначала нажми рисунок слева, затем выбери его описание справа.|Tap a picture on the left, then choose its description on the right."],cat:["Карточканы бас: топ өзгереді. Дұрыс топты таңда.|Нажми на карточку, чтобы сменить группу. Выбери правильную группу.|Tap a card to cycle through the groups. Choose the correct group."]};
+function G(s,li){var x=s.split("|");return x[li-1]||x[1]||x[0];}
+function GR(g,a){if(g.t=="sim")return !!a.done;if(g.t=="eclipse")return !!(a.es&&a.el);return g.t=="ord"?!!a.p&&a.p.indexOf(-1)<0:((g.t=="mt"||g.t=="refmatch")?Object.keys(a.m||{}).length==g.pr.length:!!a.c&&a.c.indexOf(-1)<0);}
+function GO(g,a){if(g.t=="eclipse"||g.t=="sim")return true;if(g.t=="ord")return a.p.every(function(b,i){return g.bk[b]==g.an[i];});if(g.t=="mt"||g.t=="refmatch")return g.pr.every(function(x,i){return a.m[i]===i;});return a.c.every(function(c,i){return c===g.it[i][1];});}
+function GB(t,a,li,u){var g=GM[t[0]],k=id(t),d=a.chk,h='<div class="gb" data-gk="'+k+'">';
+if(g.t=="sim"){return h+'<div class="mq">🧪 '+G(g.hint,li)+'</div><div class="lsim" data-lk="'+k+'" data-sim="'+g.sim+'"></div></div>'+(d?'<div class="ex"><b>'+(a.ok?u.ok:u.no)+'</b><br>'+u.ex+' '+G(g.ex,li)+'</div><button class="go" data-r="'+k+'">↻ '+u.again+'</button>':'<button class="go" data-gc="'+k+'"'+(GR(g,a)?'':' disabled')+'>✔ '+u.chk+'</button>');}
+ if(g.t=="eclipse"){return h+'<div class="mq">🌞 '+G(g.q,li)+'</div><div class="ecm" data-ek="'+k+'"></div></div>'+(d?'<div class="ex"><b>'+(a.ok?u.ok:u.no)+'</b><br>'+u.ex+' '+G(g.ex,li)+'</div><button class="go" data-r="'+k+'">↻ '+u.again+'</button>':'<button class="go" data-gc="'+k+'"'+(GR(g,a)?'':' disabled')+'>✔ '+u.chk+'</button>');}
+ if(g.intro)h+=g.intro(li);h+='<div class="mq">👆 '+G(HT[g.t][0],li)+'</div>';
+if(g.t=="ord"){var p=a.p||g.sl.map(function(){return -1;});h+='<div class="gs">';g.sl.forEach(function(s,i){var b=p[i];h+='<button class="slot'+(b>=0?" fl":"")+(d?(g.bk[b]==g.an[i]?" good":" bad"):"")+'" data-g="s'+i+'"><small>'+G(s,li)+"</small>"+(b>=0?G(g.bk[b],li):"＋")+"</button>";});h+='</div><div class="gs">';g.bk.forEach(function(c,i){h+='<button class="chp" data-g="b'+i+'"'+(p.indexOf(i)>=0||d?" disabled":"")+">"+G(c,li)+"</button>";});h+="</div>";}
+else if(g.t=="mt"||g.t=="refmatch"){var m=a.m||{},R=[1,3,0,2];h+='<div class="gm '+(g.t=="refmatch"?"refraction-match":"")+'"><div>';g.pr.forEach(function(x,i){var r=m[i];h+='<button class="chp'+(a.s===i?" sel":"")+(d?(r===i?" good":" bad"):"")+'" data-g="l'+i+'"'+(d?" disabled":"")+'">'+(g.t=="refmatch"?x[0]+(x[2]?'<b class="rl">'+G(x[2],li)+'</b>':''):G(x[0],li))+(r!=null?"<small>🔗 "+G(g.pr[r][1],li)+"</small>":"")+"</button>";});h+="</div><div>";R.forEach(function(j){var us=Object.keys(m).some(function(q){return m[q]===j;});h+='<button class="chp'+(us?" used":"")+'" data-g="r'+j+'"'+(d?" disabled":"")+'">'+G(g.pr[j][1],li)+"</button>";});h+="</div></div>";}
+else{var c=a.c||g.it.map(function(){return -1;});h+='<div class="gs">';g.it.forEach(function(x,i){h+='<button class="chp'+(c[i]>=0?" c"+c[i]:"")+(d?(c[i]===x[1]?" good":" bad"):"")+'" data-g="c'+i+'"'+(d?" disabled":"")+">"+G(x[0],li)+"<small>"+(c[i]>=0?G(g.bn[c[i]],li):"❓")+"</small></button>";});h+="</div>";}
+return h+"</div>"+(d?'<div class="ex"><b>'+(a.ok?u.ok:u.no)+"</b><br>"+u.ex+" "+G(g.ex,li)+'</div><button class="go" data-r="'+k+'">↻ '+u.again+"</button>":'<button class="go" data-gc="'+k+'"'+(GR(g,a)?"":" disabled")+">✔ "+u.chk+"</button>");}
+function GA(b){var k=b.closest(".gb").dataset.gk,t=TK.filter(function(x){return id(x)==k;})[0],g=GM[t[0]],a=st.ans[k]||(st.ans[k]={}),w=b.dataset.g,x=w[0],i=+w.slice(1);if(a.chk)return;a.sel=1;
+if(g.t=="ord"){a.p=a.p||g.sl.map(function(){return -1;});if(x=="s")a.p[i]=-1;else{var e=a.p.indexOf(-1);if(e>=0)a.p[e]=i;}}
+else if(g.t=="mt"||g.t=="refmatch"){a.m=a.m||{};if(x=="l")a.s=(a.s===i?null:i);else if(a.s!=null){Object.keys(a.m).forEach(function(q){if(a.m[q]===i)delete a.m[q];});a.m[a.s]=i;a.s=null;}}
+else{a.c=a.c||g.it.map(function(){return -1;});a.c[i]=a.c[i]+1>=g.bn.length?-1:a.c[i]+1;}
+render();}
+function GC(k){var t=TK.filter(function(x){return id(x)==k;})[0],a=st.ans[k];a.chk=1;a.ok=GO(GM[t[0]],a);if(a.ok){st.xp+=10;boom();}render();say(a.ok?UI[st.lang].ok:UI[st.lang].no);}
+/* ===== дескрипторлар, баллдар: A–2, B–3, C–5 (әр тақырыпқа 10) ===== */
+var PTS={A:2,B:3,C:5,S1:3,S2:3,S3:4};
+function dsc(t,li){var f=t[9],lv=t[1],ff=f.f?(f.f.split(" // ")[li==1?0:1]||f.f.split(" // ")[0]):"",u=f.u&&UN[f.u]?UN[f.u][li-1]:"",h,L;
+var K=li==1;
+if(lv=="A"&&GM[t[0]]&&GM[t[0]].ds){L=GM[t[0]].ds[K?0:1];}else if(lv=="A"&&GM[t[0]]){L=K?["Тапсырма шартын талдап, элементтер арасындағы байланысты анықтайды","Элементтерді дұрыс орналастырады / жұптастырады"]:["Анализирует условие и определяет связи между элементами","Правильно расставляет / сопоставляет элементы"];}else if(!f.f&&lv=="A"){L=K?["Шартты талдап, қажетті ұғымды немесе заңды анықтайды","Дұрыс жауап нұсқасын таңдайды"]:["Анализирует условие и определяет нужное понятие или закон","Выбирает правильный вариант ответа"];}
+else if(!f.f){L=K?["Суретті қарап, сұрақты оқиды","Қажетті ережені еске түсіреді","Ережені суретке қолданады","Дұрыс жауапты таңдайды"]:["Рассматривает рисунок и читает вопрос","Вспоминает нужное правило","Применяет правило к рисунку","Выбирает правильный ответ"];if(lv!="S3")L.splice(2,1);}
+else if(lv=="B")L=K?["Қажетті физикалық заңды немесе тәуелділікті қолданады","Мәндерді қажетті өлшем бірліктеріне келтіреді","Есептеп, жауапты өлшем бірлігімен ("+u+") жазады"]:["Применяет нужный физический закон или зависимость","Переводит значения в необходимые единицы измерения","Вычисляет и записывает ответ с единицей ("+u+")"];
+else L=K?["Берілген шамаларды жазады және қосымша шаманы анықтайды","Қажетті физикалық заңды немесе тәуелділікті таңдайды","Белгісіз шаманы анықтауға арналған түрлендіруді орындайды","Мәндерді қойып, есептейді","Жауапты өлшем бірлігімен ("+u+") жазады"]:["Записывает известные величины и определяет промежуточную величину","Выбирает нужный физический закон или зависимость","Выполняет преобразование для нахождения неизвестной величины","Подставляет значения и вычисляет","Записывает ответ с единицей ("+u+")"];
+var p=PTS[lv],h='<div class="ds"><table><tr><th>'+["Дескриптор: білім алушы...","Дескриптор: обучающийся...","Descriptor: the learner..."][li-1]+'</th><th>'+["Балл","Балл","Mark"][li-1]+'</th></tr>';
+var n=L.length,i;for(i=0;i<n;i++)h+='<tr><td>'+L[i]+'</td><td>'+(i<n-1||n==p?1:p-n+1)+'</td></tr>';
+return h+'<tr><td><b>'+["Барлығы","Всего","Total"][li-1]+'</b></td><td><b>'+p+'</b></td></tr></table></div>';}
+function DSC(t,li){return dsc(t,li);}
+
+
+/* ===== ЕБҚ: жеңіл тапсырмалар (әр тақырыпқа 3) ===== */
+var SS=[SH(2),SH(2),RR(0,0,0),RR(25,0),OP("M",10,15),OP("M",30,10),RR(30,0.667,0,0),RR(40,1.5,0,0,0),RR(48,0.667,0,0),RR(40,0.5),RR(50,1.5,1,0,0),RR(36.87,1.5,0,0,0),OP("L",30,-10),OP("L",60,25),OP("L",40,20),OP("L",30,20),EY("m"),EY("m"),OP("L",15,10),CO()];
+function SE(top,k,em,K,R){var n=K[1].length,ix=(top+k)%n;function rot(a){var w=a.slice(1);w.splice(ix,0,a[0]);return w;}
+mk(top,"S"+k,"8.5.1."+[1,3,5,7,8,9,11,14,15,16][top],em,SS[top*2+k-1],[K[0],rot(K[1]),ix,K[2]],[R[0],rot(R[1]),ix,R[2]]);}
+var SD=[
+[["Күн – жарық көзі ме?",["Иә","Жоқ"],"Күн өзі жарық шығарады."],["Солнце — источник света?",["Да","Нет"],"Солнце само излучает свет."]],
+[["Жарық біртекті ортада қалай таралады?",["түзу сызықпен","қисық сызықпен"],"Біртекті ортада жарық түзу таралады."],["Как распространяется свет в однородной среде?",["по прямой","по кривой"],"В однородной среде свет идёт по прямой."]],
+[["Көлеңке қашан пайда болады?",["жарық жолында мөлдір емес дене болса","жарық жолында ештеңе болмаса"],"Мөлдір емес дене жарықты өткізбейді, артында көлеңке қалады."],["Когда появляется тень?",["на пути света стоит непрозрачное тело","на пути света ничего нет"],"Непрозрачное тело не пропускает свет — за ним тень."]],
+[["Түсу бұрышы 40°. Шағылу бұрышы қандай?",["40°","50°","80°"],"Шағылу бұрышы түсу бұрышына тең."],["Угол падения 40°. Чему равен угол отражения?",["40°","50°","80°"],"Угол отражения равен углу падения."]],
+[["Жазық айнадағы кескін қандай?",["жалған, тура, заттың өлшеміндей","нақты, төңкерілген"],"Жазық айнада кескін жалған, тура және заттың өлшеміндей."],["Какое изображение в плоском зеркале?",["мнимое, прямое, равное предмету","действительное, перевёрнутое"],"В плоском зеркале изображение мнимое, прямое, того же размера."]],
+[["Тегіс айна жарықты қалай шағылдырады?",["айналық шағылу","шашыранды шағылу"],"Тегіс бет сәулелерді бір бағытта шағылдырады."],["Как гладкое зеркало отражает свет?",["зеркальное отражение","диффузное отражение"],"Гладкая поверхность отражает лучи в одном направлении."]],
+[["Ойыс айна параллель сәулелерді не істейді?",["фокусқа жинайды","шашыратады"],"Ойыс айна – жинағыш."],["Что делает вогнутое зеркало с параллельными лучами?",["собирает в фокусе","рассеивает"],"Вогнутое зеркало собирающее."]],
+[["Көліктің бүйір айнасы қандай?",["дөңес","ойыс"],"Дөңес айна көру аймағын кеңейтеді."],["Какое зеркало используется в боковом зеркале автомобиля?",["выпуклое","вогнутое"],"Выпуклое зеркало расширяет поле зрения."]],
+[["Астрономиялық телескопта жарықты жинау үшін қандай айна қолданылады?",["ойыс","дөңес"],"Ойыс айна алыстағы нысандардан келген жарықты фокусқа жинайды."],["Какое зеркало используют в астрономическом телескопе для сбора света?",["вогнутое","выпуклое"],"Вогнутое зеркало собирает свет от далёких объектов в фокусе."]],
+[["Суға салынған қарындаш сынған сияқты көрінеді. Бұл не?",["жарықтың сынуы","жарықтың шағылуы"],"Жарық су мен ауа шекарасында сынады."],["Карандаш в воде кажется сломанным. Это...",["преломление света","отражение света"],"Свет преломляется на границе воды и воздуха."]],
+[["Жарық ауадан суға өткенде нормальға...",["жақындайды","алыстайды"],"Су тығыздау, сәуле нормальға жақындайды."],["Луч из воздуха в воду по отношению к нормали...",["приближается","удаляется"],"Вода плотнее, луч приближается к нормали."]],
+[["Сыну көрсеткіші қай ортада үлкен?",["суда (1,33)","ауада (1)"],"Судың сыну көрсеткіші ауадан үлкен."],["В какой среде показатель преломления больше?",["в воде (1,33)","в воздухе (1)"],"У воды показатель преломления больше, чем у воздуха."]],
+[["Оптикалық талшық қандай құбылысқа негізделген?",["толық ішкі шағылу","жарықтың жұтылуы"],"Сәуле талшықтың ішінде толық шағылып жүреді."],["На каком явлении основано оптоволокно?",["полное внутреннее отражение","поглощение света"],"Луч идёт по волокну, полностью отражаясь внутри."]],
+[["Жарық қай ортадан қай ортаға өткенде толық ішкі шағылу болады?",["тығыз ортадан аз тығызға","аз тығыздан тығызға"],"Толық ішкі шағылу тек тығыз ортадан аз тығыз ортаға өткенде болады."],["При переходе света из какой среды возможно полное внутреннее отражение?",["из плотной в менее плотную","из менее плотной в плотную"],"Полное внутреннее отражение возможно только из плотной среды в менее плотную."]],
+[["Түсу бұрышы шектік бұрыштан үлкен болса, сәуле...",["толық шағылады","екінші ортаға өтеді"],"Шектік бұрыштан үлкен бұрышта сәуле толық қайтады."],["Если угол падения больше предельного, луч...",["полностью отражается","выходит во вторую среду"],"При угле больше предельного луч полностью отражается."]],
+[["Сыну көрсеткішін қай формуламен табады?",["n = sinα / sinβ","n = α · β"],"Сыну заңы: n = sinα / sinβ."],["По какой формуле находят показатель преломления?",["n = sinα / sinβ","n = α · β"],"Закон преломления: n = sinα / sinβ."]],
+[["Сыну көрсеткішінің өлшем бірлігі қандай?",["өлшемсіз шама","метр"],"n – екі шаманың қатынасы, бірлігі жоқ."],["Какая единица у показателя преломления?",["безразмерная величина","метр"],"n — отношение величин, единицы нет."]],
+[["Өлшеу қателігін азайту үшін не істеу керек?",["бірнеше рет өлшеп, орташасын алады","бір рет өлшейді"],"Көп өлшеудің орташа мәні дәлірек."],["Как уменьшить погрешность измерения?",["измерить несколько раз и взять среднее","измерить один раз"],"Среднее нескольких измерений точнее."]],
+[["Жинағыш линза параллель сәулелерді...",["фокусқа жинайды","шашыратады"],"Жинағыш линза сәулелерді фокуста жинайды."],["Собирающая линза параллельные лучи...",["собирает в фокусе","рассеивает"],"Собирающая линза собирает лучи в фокусе."]],
+[["Линзаның оптикалық күші немен өлшенеді?",["диоптрмен","метрмен","ньютонмен"],"Оптикалық күш диоптрмен (дптр) өлшенеді."],["В чём измеряют оптическую силу линзы?",["в диоптриях","в метрах","в ньютонах"],"Оптическая сила измеряется в диоптриях (дптр)."]],
+[["F = 1 м болса, оптикалық күш қандай?",["1 дптр","10 дптр","0,1 дптр"],"D = 1/F = 1/1 = 1 дптр."],["Если F = 1 м, какова оптическая сила?",["1 дптр","10 дптр","0,1 дптр"],"D = 1/F = 1/1 = 1 дптр."]],
+[["Оптикалық күштің формуласы қандай?",["D = 1/F","D = F"],"D = 1/F."],["Какая формула оптической силы?",["D = 1/F","D = F"],"D = 1/F."]],
+[["F = 50 см. Бұл неше метр?",["0,5 м","5 м","50 м"],"50 см = 0,5 м."],["F = 50 см. Сколько это в метрах?",["0,5 м","5 м","50 м"],"50 см = 0,5 м."]],
+[["F = 0,5 м болса, D қандай?",["2 дптр","0,5 дптр"],"D = 1/0,5 = 2 дптр."],["Если F = 0,5 м, чему равна D?",["2 дптр","0,5 дптр"],"D = 1/0,5 = 2 дптр."]],
+[["Көздің хрусталигі қандай линза?",["жинағыш","шашыратқыш"],"Хрусталик – жинағыш линза."],["Какая линза — хрусталик глаза?",["собирающая","рассеивающая"],"Хрусталик — собирающая линза."]],
+[["Көзде кескін қай жерде пайда болады?",["торлы қабықта","қарашықта"],"Кескін торлы қабықта (сетчатка) пайда болады."],["Где в глазу получается изображение?",["на сетчатке","на зрачке"],"Изображение получается на сетчатке."]],
+[["Алыстан көргіштікті қандай линза түзетеді?",["жинағыш","шашыратқыш"],"Алыстан көргіштікте жинағыш линза керек."],["Какая линза исправляет дальнозоркость?",["собирающая","рассеивающая"],"При дальнозоркости нужна собирающая линза."]],
+[["Перископта неше айна бар?",["2","1","4"],"Перископта екі жазық айна бар."],["Сколько зеркал в простом перископе?",["2","1","4"],"В простом перископе два плоских зеркала."]],
+[["Обскура камерасындағы кескін қандай?",["төңкерілген","тура"],"Тесіктен өткен сәулелер кескінді төңкереді."],["Какое изображение в камере-обскуре?",["перевёрнутое","прямое"],"Лучи через отверстие дают перевёрнутое изображение."]],
+[["Фотоаппарат объективі қандай линза?",["жинағыш","шашыратқыш"],"Объектив — жинағыш линза, ол нақты кескін береді."],["Какая линза в объективе фотоаппарата?",["собирающая","рассеивающая"],"Объектив собирающий — даёт действительное изображение."]]
+];
+var SD2=[
+[["Ағаштың көлеңкесі таңертең ұзын, түсте қысқа. Себебі неде?",["Күннің көкжиектен биіктігі өзгереді","ағаш өсіп-кішірейеді","жарық жылдамдығы өзгереді"],"Күн жоғары көтерілген сайын көлеңке қысқарады."],["Тень дерева утром длинная, в полдень короткая. Почему?",["меняется высота Солнца над горизонтом","дерево растёт и уменьшается","меняется скорость света"],"Чем выше Солнце, тем короче тень."]],
+[["Бағананың биіктігі 1 м, көлеңкесі 2 м. Сол мезетте ағаштың көлеңкесі 10 м. Ағаштың биіктігі?",["5 м","20 м","8 м","12 м"],"H/10 = 1/2, H = 5 м."],["Столб высотой 1 м даёт тень 2 м. Тень дерева в тот же момент 10 м. Высота дерева?",["5 м","20 м","8 м","12 м"],"H/10 = 1/2, H = 5 м."]],
+[["Сәуле айнаға перпендикуляр түседі. Түсу бұрышы қандай?",["0°","90°","45°"],"Түсу бұрышы нормальдан өлшенеді, перпендикуляр сәуле нормаль бойымен жүреді: α = 0°."],["Луч падает на зеркало перпендикулярно. Каков угол падения?",["0°","90°","45°"],"Угол падения отсчитывают от нормали, перпендикулярный луч идёт вдоль неё: α = 0°."]],
+[["Түсу бұрышы 25°. Түскен және шағылған сәулелер арасындағы бұрыш қандай?",["50°","25°","65°","130°"],"γ = α = 25°, олардың арасы 2α = 50°."],["Угол падения 25°. Каков угол между падающим и отражённым лучами?",["50°","25°","65°","130°"],"γ = α = 25°, между лучами 2α = 50°."]],
+[["Зат ойыс айнаның фокусынан жақын тұр (d < F). Кескін қандай?",["жалған, тура, үлкейген","нақты, төңкерілген, үлкейген","нақты, төңкерілген, кішірейген"],"d < F болғанда сәулелер айнадан тарайды, кескін айна артында: жалған, тура, үлкейген."],["Предмет ближе фокуса вогнутого зеркала (d < F). Какое изображение?",["мнимое, прямое, увеличенное","действительное, перевёрнутое, увеличенное","действительное, перевёрнутое, уменьшенное"],"При d < F лучи расходятся, изображение за зеркалом: мнимое, прямое, увеличенное."]],
+[["Сфералық айнаның қисықтық радиусы R = 20 см. Фокус аралығы қандай?",["10 см","20 см","40 см","5 см"],"F = R/2 = 20/2 = 10 см."],["Радиус кривизны сферического зеркала R = 20 см. Чему равно фокусное расстояние?",["10 см","20 см","40 см","5 см"],"F = R/2 = 20/2 = 10 см."]],
+[["Жарық шыныдан ауаға өтті. Сәуле нормальға қатысты қалай ауытқиды?",["нормальдан алыстайды","нормальға жақындайды","ауытқымайды"],"Ауа аз тығыз, сондықтан сәуле нормальдан алыстайды (β > α)."],["Свет перешёл из стекла в воздух. Как луч отклонится относительно нормали?",["удалится от нормали","приблизится к нормали","не отклонится"],"Воздух менее плотный, луч удаляется от нормали (β > α)."]],
+[["Ортада жарықтың жылдамдығы 2·10⁸ м/с (вакуумда c = 3·10⁸ м/с). Сыну көрсеткіші қандай?",["1,5","0,67","6","2"],"n = c/v = 3·10⁸/2·10⁸ = 1,5."],["Скорость света в среде 2·10⁸ м/с (в вакууме c = 3·10⁸ м/с). Чему равен показатель преломления?",["1,5","0,67","6","2"],"n = c/v = 3·10⁸/2·10⁸ = 1,5."]],
+[["Қай өтуде толық ішкі шағылу мүмкін?",["шыныдан ауаға","ауадан шыныға","ауадан суға","вакуумнан ауаға"],"Толық ішкі шағылу тек тығыз ортадан (шыны) аз тығыз ортаға (ауа) өткенде болады."],["При каком переходе возможно полное внутреннее отражение?",["из стекла в воздух","из воздуха в стекло","из воздуха в воду","из вакуума в воздух"],"Полное внутреннее отражение возможно только из более плотной среды (стекло) в менее плотную (воздух)."]],
+[["n = 2 болса, шектік бұрыштың синусы қандай?",["0,5","2","0,2","1"],"sinα₀ = 1/n = 1/2 = 0,5."],["Если n = 2, чему равен синус предельного угла?",["0,5","2","0,2","1"],"sinα₀ = 1/n = 1/2 = 0,5."]],
+[["Тәжірибеде түсу бұрышын үлкейткенде сыну бұрышы қалай өзгереді?",["үлкейеді","кемиді","өзгермейді"],"n = sinα/sinβ тұрақты, α өссе β де өседі."],["В опыте угол падения увеличили. Как изменится угол преломления?",["увеличится","уменьшится","не изменится"],"n = sinα/sinβ постоянно, значит β растёт вместе с α."]],
+[["sinα = 0,6, sinβ = 0,4. Сыну көрсеткіші қандай?",["1,5","0,67","0,24","2,4"],"n = sinα/sinβ = 0,6/0,4 = 1,5."],["sinα = 0,6, sinβ = 0,4. Чему равен показатель преломления?",["1,5","0,67","0,24","2,4"],"n = sinα/sinβ = 0,6/0,4 = 1,5."]],
+[["Қай линзада кескін әрқашан жалған, тура және кішірейген?",["шашыратқыш","жинағыш","екеуінде де"],"Шашыратқыш линза кез келген қашықтықта осындай кескін береді."],["Какая линза всегда даёт мнимое, прямое, уменьшенное изображение?",["рассеивающая","собирающая","обе"],"Рассеивающая линза при любом положении предмета."]],
+[["Линзаның оптикалық күші 4 дптр. Фокус аралығы қандай?",["25 см","4 см","40 см","2,5 см"],"F = 1/D = 1/4 м = 0,25 м = 25 см."],["Оптическая сила линзы 4 дптр. Каково фокусное расстояние?",["25 см","4 см","40 см","2,5 см"],"F = 1/D = 1/4 м = 0,25 м = 25 см."]],
+[["Зат линзадан d = 2F қашықтықта тұр. Кескін қандай?",["нақты, төңкерілген, заттың өлшеміндей","нақты, төңкерілген, үлкейген","жалған, тура, үлкейген"],"d = 2F болғанда f = 2F, Γ = 1."],["Предмет на расстоянии d = 2F от линзы. Какое изображение?",["действительное, перевёрнутое, равное предмету","действительное, перевёрнутое, увеличенное","мнимое, прямое, увеличенное"],"При d = 2F получаем f = 2F, Γ = 1."]],
+[["Линзаның фокус аралығы 20 см. Оптикалық күші қандай?",["5 дптр","20 дптр","0,2 дптр","2 дптр"],"F = 0,2 м, D = 1/0,2 = 5 дптр."],["Фокусное расстояние линзы 20 см. Какова оптическая сила?",["5 дптр","20 дптр","0,2 дптр","2 дптр"],"F = 0,2 м, D = 1/0,2 = 5 дптр."]],
+[["Жақыннан көргіштікте кескін торлы қабыққа қатысты қайда пайда болады?",["торлы қабықтың алдында","торлы қабықтың артында","дәл торлы қабықта"],"Миопияда көз тым «күшті», сәулелер торлы қабыққа жетпей жиналады."],["Где получается изображение при близорукости?",["перед сетчаткой","за сетчаткой","точно на сетчатке"],"При миопии глаз «слишком сильный», лучи собираются, не дойдя до сетчатки."]],
+[["Көзілдірік линзасының D = −2 дптр. Ол қандай линза және фокус аралығы қандай?",["шашыратқыш, 50 см","жинағыш, 50 см","шашыратқыш, 2 см","жинағыш, 2 см"],"D < 0 – шашыратқыш линза, |F| = 1/2 м = 50 см."],["Очки с D = −2 дптр. Какая это линза и каково её фокусное расстояние?",["рассеивающая, 50 см","собирающая, 50 см","рассеивающая, 2 см","собирающая, 2 см"],"D < 0 — рассеивающая линза, |F| = 1/2 м = 50 см."]],
+[["Проектор экранда қандай кескін береді?",["нақты, төңкерілген, үлкейген","жалған, тура, үлкейген","нақты, тура, кішірейген"],"Слайд F мен 2F арасында тұрады, кескін нақты, төңкерілген, үлкейген (сондықтан слайдты төңкеріп қояды)."],["Какое изображение даёт проектор на экране?",["действительное, перевёрнутое, увеличенное","мнимое, прямое, увеличенное","действительное, прямое, уменьшенное"],"Слайд стоит между F и 2F, изображение действительное, перевёрнутое, увеличенное (поэтому слайд вставляют вверх ногами)."]],
+[["Обскура камерасынан 4 м қашықтықта биіктігі 2 м зат тұр. Камераның ұзындығы 10 см. Кескіннің биіктігі қандай?",["5 см","20 см","0,5 см","8 см"],"h = H·l/L = 200·10/400 = 5 см."],["Перед камерой-обскурой на расстоянии 4 м стоит предмет высотой 2 м. Длина камеры 10 см. Какова высота изображения?",["5 см","20 см","0,5 см","8 см"],"h = H·l/L = 200·10/400 = 5 см."]]
+];
+SD2.forEach(function(x,i){SE(Math.floor(i/2),i%2+1,["🌈","💫"][i%2],x[0],x[1]);});
+
+/* ===== ЕБҚ: сәйкестендіру тапсырмалары (әр тақырыпқа 4 жұп, 4 балл) ===== */
+var XT=[
+["Ұғымды анықтамасымен сәйкестендір.","Сопоставь понятие и его описание.",[["Табиғи жарық көзі","Күн"],["Жасанды жарық көзі","қыздыру шамы"],["Көлеңке","жарық түспейтін аймақ"],["Жарық сәулесі","жарықтың таралу бағыты"]],[["Естественный источник","Солнце"],["Искусственный источник","лампа накаливания"],["Тень","область, куда не попадает свет"],["Световой луч","линия направления распространения света"]]],
+["Құбылысты мысалымен сәйкестендір.","Сопоставь явление и пример.",[["Айналық шағылу","тыныш су бетіндегі кескін"],["Шашыранды шағылу","қағаз бетінен шағылу"],["α = 30°","γ = 30°"],["Жазық айнадағы кескін","жалған және тура"]],[["Зеркальное отражение","отражение в спокойной воде"],["Диффузное отражение","отражение от листа бумаги"],["α = 30°","γ = 30°"],["Изображение в плоском зеркале","мнимое и прямое"]]],
+["Зат орнын кескін түрімен сәйкестендір (ойыс айна).","Сопоставь положение предмета и изображение (вогнутое зеркало).",[["d > 2F","нақты, төңкерілген, кішірейген"],["F < d < 2F","нақты, төңкерілген, үлкейген"],["d < F","жалған, тура, үлкейген"],["Ойыс айна","жинағыш айна"]],[["d > 2F","действительное, перевёрнутое, уменьшенное"],["F < d < 2F","действительное, перевёрнутое, увеличенное"],["d < F","мнимое, прямое, увеличенное"],["Вогнутое зеркало","собирающее зеркало"]]],
+["Өрнекті мағынасымен сәйкестендір.","Сопоставь запись и её смысл.",[["n = sinα / sinβ","жарықтың сыну заңы"],["n = c / v","абсолют сыну көрсеткіші"],["Ауа → шыны","сәуле нормальға жақындайды"],["Шыны → ауа","сәуле нормальдан алыстайды"]],[["n = sinα / sinβ","закон преломления света"],["n = c / v","абсолютный показатель преломления"],["Воздух → стекло","луч приближается к нормали"],["Стекло → воздух","луч удаляется от нормали"]]],
+["Ұғымды сәйкестендір.","Сопоставь понятия.",[["Оптикалық талшық","толық ішкі шағылу"],["α > α₀","толық шағылу болады"],["sinα₀ = 1/n","шектік бұрыш формуласы"],["Алмаздың сыну көрсеткіші үлкен","шектік бұрышы кіші"]],[["Оптоволокно","полное внутреннее отражение"],["α > α₀","происходит полное отражение"],["sinα₀ = 1/n","формула предельного угла"],["У алмаза n велико","предельный угол мал"]]],
+["Шаманы белгілеуімен сәйкестендір.","Сопоставь величину и обозначение.",[["Түсу бұрышы","α"],["Сыну бұрышы","β"],["Сыну көрсеткіші","n = sinα / sinβ"],["Қателікті азайту","бірнеше өлшеудің орташасы"]],[["Угол падения","α"],["Угол преломления","β"],["Показатель преломления","n = sinα / sinβ"],["Уменьшение погрешности","среднее нескольких измерений"]]],
+["Линзаны немесе шаманы сипаттамасымен сәйкестендір.","Сопоставь линзу или величину и описание.",[["Жинағыш линза","ортасы қалың"],["Шашыратқыш линза","ортасы жұқа"],["Оптикалық күш","D = 1/F"],["Сызықтық ұлғаю","Γ = f/d"]],[["Собирающая линза","середина толще краёв"],["Рассеивающая линза","середина тоньше краёв"],["Оптическая сила","D = 1/F"],["Линейное увеличение","Γ = f/d"]]],
+["Фокус аралығын оптикалық күшпен сәйкестендір.","Сопоставь фокусное расстояние и оптическую силу.",[["F = 0,25 м","4 дптр"],["F = 0,5 м","2 дптр"],["F = 1 м","1 дптр"],["F = 0,1 м","10 дптр"]],[["F = 0,25 м","4 дптр"],["F = 0,5 м","2 дптр"],["F = 1 м","1 дптр"],["F = 0,1 м","10 дптр"]]],
+["Көз туралы ұғымдарды сәйкестендір.","Сопоставь понятия о зрении.",[["Жақыннан көргіштік","шашыратқыш линза"],["Алыстан көргіштік","жинағыш линза"],["Торлы қабық","кескін түсетін жер"],["Хрусталик","көздің линзасы"]],[["Близорукость","рассеивающая линза"],["Дальнозоркость","собирающая линза"],["Сетчатка","место, где получается изображение"],["Хрусталик","линза глаза"]]],
+["Аспапты бөлшегімен сәйкестендір.","Сопоставь прибор и его часть или свойство.",[["Перископ","екі жазық айна"],["Обскура камерасы","кішкентай тесік"],["Фотоаппарат объективі","жинағыш линза"],["Проектор","нақты үлкейтілген кескін"]],[["Перископ","два плоских зеркала"],["Камера-обскура","маленькое отверстие"],["Объектив фотоаппарата","собирающая линза"],["Проектор","действительное увеличенное изображение"]]]
+].map(function(a,i){return {t:i,q:{kk:a[0],ru:a[1],en:a[1]},it:{kk:a[2],ru:a[3],en:a[3]}};});
+function XR(li,sen){var h="";if(!sen)return h;var l=["kk","ru","en"][li-1],u=UI[st.lang];st.xs=st.xs||{};
+XT.forEach(function(x,i){if(x.t!=st.topic)return;var a=st.xs["x"+i]||(st.xs["x"+i]={}),it=x.it[l],n=it.length;if(!a.s)a.s=[];
+h+='<div class="card sen" data-lv="S" style="animation:none;border-color:var(--S)!important"><span class="badge" style="background:var(--S)">'+u.lv.S+' 3 · '+["Сәйкестендір","Сопоставь","Match"][li-1]+'</span> <small>8.5.1.'+[1,3,5,7,8,9,11,14,15,16][x.t]+'</small><div><span class="em">🔗</span></div><div class="q">'+x.q[l]+'</div>';
+it.forEach(function(p,j){var ok=a.chk&&a.s[j]===j,op='<option value="">—</option>';for(var q=0;q<n;q++){var r=(q+1)%n;op+='<option value="'+r+'"'+(a.s[j]===r?" selected":"")+'>'+it[r][1]+'</option>';}h+='<div class="xr"><span><b>'+p[0]+'</b></span><select data-xs="'+i+":"+j+'"'+(a.chk?" disabled":"")+'>'+op+'</select>'+(a.chk?(ok?"✅":"❌"):"")+'</div>';});
+h+=a.chk?'<div class="ex"><b>'+(a.ok?u.ok:u.no)+'</b></div><button class="go" data-xa="r:'+i+'">↻ '+u.again+'</button>':'<button class="go" data-xa="c:'+i+'">✔ '+u.chk+'</button>';
+h+='<div class="ds"><table><tr><th>'+["Дескриптор: білім алушы...","Дескриптор: обучающийся...","Descriptor: the learner..."][li-1]+'</th><th>'+["Балл","Балл","Mark"][li-1]+'</th></tr>';
+it.forEach(function(p){h+='<tr><td>'+(li==1?'«'+p[0]+'» ұғымын өз жұбымен сәйкестендіреді':'Сопоставляет «'+p[0]+'» с его парой')+'</td><td>1</td></tr>';});h+='<tr><td><b>'+["Барлығы","Всего","Total"][li-1]+'</b></td><td><b>4</b></td></tr></table></div></div>';});return h;}
+function XA(s){var p=s.split(":"),k="x"+p[1],a=st.xs[k],x=XT[p[1]];if(p[0]=="c"){var ok=1;for(var j=0;j<x.it.kk.length;j++)if(a.s[j]!==j)ok=0;a.chk=1;a.ok=ok;if(ok){st.xp+=25;boom();}say(ok?UI[st.lang].ok:UI[st.lang].no);}else if(p[0]=="r")delete st.xs[k];render();}
+document.addEventListener("change",function(e){var ek=e.target.dataset.eearth,mk=e.target.dataset.emo;if(ek||mk){var k=ek||mk,a=st.ans[k]||(st.ans[k]={});if(ek)a.ee=+e.target.value;if(mk)a.mm=+e.target.value;a.run=0;save();render();return;}var d=e.target.dataset.xs;if(d==null)return;var p=d.split(":"),a=st.xs["x"+p[0]];a.s[+p[1]]=e.target.value===""?undefined:+e.target.value;save();});
+
+var LC={A:"var(--A)",B:"var(--B)",C:"var(--C)",S1:"var(--S)",S2:"var(--S)",S3:"var(--S)"};
+var st={lang:"kk",topic:0,tab:"main",ans:{},xp:0},root=document.documentElement;
+try{var sv=JSON.parse(localStorage.getItem("f8c")||"null");if(sv)for(var k in sv)st[k]=sv[k];}catch(e){}
+
+// Оқушының деректері браузерде сақталады.
+var studentFields={surname:document.getElementById("studentSurname"),name:document.getElementById("studentName"),klass:document.getElementById("studentClass")};
+try{var si=JSON.parse(localStorage.getItem("f8_student_info")||"{}");studentFields.surname.value=si.surname||"";studentFields.name.value=si.name||"";studentFields.klass.value=si.klass||"";}catch(e){}
+function saveStudentInfo(){try{localStorage.setItem("f8_student_info",JSON.stringify({surname:studentFields.surname.value.trim(),name:studentFields.name.value.trim(),klass:studentFields.klass.value.trim()}));}catch(e){}}
+Object.keys(studentFields).forEach(function(k){studentFields[k].addEventListener("input",saveStudentInfo);});
+function updateStudentLabels(){var i=st.lang==="kk"?0:(st.lang==="ru"?1:2);var labs=[["Тегі","Фамилия","Surname"],["Аты","Имя","Name"],["Сыныбы","Класс","Class"]];["labSurname","labName","labClass"].forEach(function(id,j){document.getElementById(id).textContent=labs[j][i];});studentFields.surname.placeholder=["Тегіңіз","Фамилия","Surname"][i];studentFields.name.placeholder=["Атыңыз","Имя","Name"][i];studentFields.klass.placeholder=["Мысалы: 8А","Например: 8А","e.g. 8A"][i];document.getElementById("lockTitle").textContent=["🔒 Мұғалімнің рұқсаты қажет","🔒 Требуется разрешение учителя","🔒 Teacher permission required"][i];document.getElementById("lockText").textContent=["Бет жабылғаннан кейін жұмысты жалғастыру үшін мұғалім кодын енгіз.","После закрытия вкладки введи код учителя, чтобы продолжить работу.","Enter the teacher code to continue after closing the tab."][i];document.getElementById("teacherPin").placeholder=["Мұғалім коды","Код учителя","Teacher code"][i];document.getElementById("unlockBtn").textContent=["Ашу","Открыть","Unlock"][i];}
+var TEACHER_PIN_HASH="";
+function pinHash(v){var h=2166136261;for(var i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16);}
+TEACHER_PIN_HASH="b2f5cc97";
+var lockEl=document.getElementById("teacherLock"),pinEl=document.getElementById("teacherPin");
+function lockOnExit(){try{localStorage.setItem("f8_teacher_locked","1");}catch(e){}}
+window.addEventListener("pagehide",lockOnExit);
+window.addEventListener("beforeunload",lockOnExit);
+function setInert(on){[].slice.call(document.body.children).forEach(function(e){if(e!==lockEl&&e.tagName!=="SCRIPT"){if(on)e.setAttribute("inert","");else e.removeAttribute("inert");}});}
+function showLock(){lockEl.classList.add("show");setInert(true);setTimeout(function(){pinEl.focus();},50);}
+var printing=false,badTries=0;
+window.addEventListener("beforeprint",function(){printing=true;});window.addEventListener("afterprint",function(){printing=false;});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&!printing){lockOnExit();showLock();}});
+function showLockIfNeeded(){try{if(localStorage.getItem("f8_teacher_locked")==="1")showLock();}catch(e){}}
+function unlockByTeacher(){if(document.getElementById("unlockBtn").disabled)return;if(pinHash(pinEl.value.trim())===TEACHER_PIN_HASH){try{localStorage.removeItem("f8_teacher_locked");}catch(e){}lockEl.classList.remove("show");setInert(false);badTries=0;pinEl.value="";document.getElementById("lockError").textContent="";}else{document.getElementById("lockError").textContent=st.lang==="kk"?"Код қате. Мұғалімнен дұрыс кодты сұра.":(st.lang==="ru"?"Неверный код. Попроси правильный код у учителя.":"Incorrect code. Ask your teacher for the correct code.");pinEl.value="";if(++badTries>=3){badTries=0;var ub=document.getElementById("unlockBtn");ub.disabled=true;setTimeout(function(){ub.disabled=false;pinEl.focus();},10000);}else pinEl.focus();}}
+document.getElementById("unlockBtn").addEventListener("click",unlockByTeacher);pinEl.addEventListener("keydown",function(e){if(e.key==="Enter")unlockByTeacher();});
+function save(){try{localStorage.setItem("f8c",JSON.stringify(st));}catch(e){}}
+function id(t){return t[0]+t[1]+(t[8]||"");}
+function stat(t){var a=st.ans[id(t)];return !a?0:(a.ok?2:(a.sel!=null?1:0));}
+function $(s){return document.querySelector(s);}
+function say(m,ms){var b=$("#bub");b.textContent=m;b.style.display="block";clearTimeout(say.t);say.t=setTimeout(function(){b.style.display="none";},ms||3500);}
+function boom(){var e=["🎉","⭐","✨","⚡","🪐","🏅"];for(var i=0;i<24;i++){var s=document.createElement("span");s.className="conf";s.textContent=e[i%6];s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(s);setTimeout(function(x){x.remove();}.bind(null,s),2500);}}
+function render(){
+var u=UI[st.lang],tp=TP[st.topic];root.lang=st.lang;document.title=u.t;$("#ttl").textContent="⚛️ "+u.t;
+document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.l==st.lang);});
+var h="<b>"+u.tp+"</b><br><br>";TP.forEach(function(p,i){h+='<button class="tp'+(i==st.topic?" on":"")+'" data-i="'+i+'">'+p.em+" "+p.n[st.lang]+"<small>"+p.c+"</small></button>";});$("#topics").innerHTML=h;
+var li=st.lang=="kk"?1:(st.lang=="ru"?2:3);
+var all=TK.filter(function(t){return t[0]==st.topic;}),sen=st.tab=="sen",list=all.filter(function(t){return sen==(t[1][0]=="S");}).sort(function(x,y){return x[1]<y[1]?-1:(x[1]>y[1]?1:((x[8]||"")<(y[8]||"")?-1:1));});
+var m='<div class="goal"><b>'+tp.em+" "+tp.n[st.lang]+"</b><br>"+OBJ(st.topic,li)+'</div>'+FUN(st.topic,li)+'<div class="tabs"><button data-tab="main" class="'+(sen?"":"on")+'">'+u.main+'</button><button data-tab="sen" class="'+(sen?"on":"")+'">'+u.sen+"</button></div><div class=score-total>"+(["Жалпы: 10 балл","Всего: 10 баллов","Total: 10 points"][li-1])+"</div>";
+list.forEach(function(t){var d=t[3+li],a=st.ans[id(t)]||{},done=a.chk;
+m+='<div class="card'+(sen?" sen":"")+'" id="c'+id(t)+'" data-lv="'+t[1][0]+'"><span class="badge" style="background:'+LC[t[1]]+'">'+u.lv[t[1][0]]+(t[1].length>1?" "+t[1][1]:"")+'</span> <small>'+t[2]+'</small><div class="mq">🎯 '+(GL[t[2]]?GL[t[2]][li-1]:"")+'</div><div><span class="em">'+t[3]+'</span></div><div class="q">'+d[0]+"</div>"+(t[7]?"":'<div class="simbox" data-art="'+t[0]+'" data-k="'+id(t)+'"></div>');if(t[1]=="A"&&GM[t[0]]){m+=GB(t,a,li,u)+DSC(t,li)+"</div>";return;}
+(d[1]||[]).forEach(function(o,i){var c="opt";if(done){if(i==d[2])c+=" good";else if(i==a.sel)c+=" bad";}else if(i==a.sel)c+=" sel";m+='<button class="'+c+'" data-t="'+id(t)+'" data-o="'+i+'">'+o+"</button>";});
+if(!d[1])m+=(t[7]?'<div class="simbox" data-s="'+id(t)+'"></div>':'')+'<input class="num" inputmode="decimal" data-n="'+id(t)+'" value="'+(a.sel==null?"":a.sel)+'"'+(done?" disabled":"")+' placeholder="?"> '+d[5];
+if(done)m+='<div class="ex"><b>'+(a.ok?u.ok:u.no)+"</b><br>"+u.ex+" "+d[3]+'</div><button class="go" data-r="'+id(t)+'">↻ '+u.again+"</button>";
+else m+='<button class="go" data-c="'+id(t)+'"'+(a.sel==null?" disabled":"")+">✔ "+u.chk+"</button>";
+m+=DSC(t,li)+"</div>";});m+=XR(li,sen);
+$("#main").className=sen?"sen":"";$("#main").innerHTML=m;if(!sen){var mn=$("#main"),RK={A:0,B:1,C:2};[].slice.call(mn.children).filter(function(c){return c.dataset&&c.dataset.lv;}).map(function(c,i){return [c,i];}).sort(function(a,b){return (RK[a[0].dataset.lv]-RK[b[0].dataset.lv])||a[1]-b[1];}).forEach(function(p){mn.appendChild(p[0]);});}document.querySelectorAll(".simbox[data-art]").forEach(function(el){el.innerHTML=(SC[el.dataset.k]||ART[AM[+el.dataset.art]])();});document.querySelectorAll(".simbox[data-s]").forEach(function(el){var t=TK.filter(function(x){return id(x)==el.dataset.s;})[0];SIMS[t[7][0]](el,t[7][1]);});
+var c=[0,0,0];TK.forEach(function(t){c[stat(t)]++;});
+$("#pt").textContent=u.pr;$("#pb").style.width=Math.round(c[2]/TK.length*100)+"%";
+$("#ps").innerHTML="✅ "+u.d+": "+c[2]+" · 🟡 "+u.p+": "+c[1]+" · ⚪ "+u.n+": "+c[0];
+$("#chips").innerHTML=TK.map(function(t){var s=stat(t);return '<button class="chip '+(s==2?"st-done":(s==1?"st-prog":""))+'" data-j="'+t[0]+"|"+(t[1][0]=="S"?"sen":"main")+"|"+id(t)+'" title="'+t[2]+'">'+TP[t[0]].em+"</button>";}).join("");
+$("#xp").textContent="⭐ "+u.xp+": "+st.xp+(c[2]==TK.length?" 🏆":(c[2]>=Math.round(TK.length*.6)?" 🥇":(c[2]>=Math.round(TK.length*.3)?" 🥈":"")));
+save();}
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var u=UI[st.lang];if(b.dataset.erun){var ea=st.ans[b.dataset.erun]||(st.ans[b.dataset.erun]={});ea.run=1;render();return;}if(b.dataset.g){GA(b);return;}if(b.dataset.gc){GC(b.dataset.gc);return;}
+if(b.dataset.l){st.lang=b.dataset.l;updateStudentLabels();render();}
+else if(b.dataset.i){st.topic=+b.dataset.i;st.tab="main";$("#side").classList.remove("open");render();window.scrollTo(0,0);}
+else if(b.dataset.tab){st.tab=b.dataset.tab;render();}
+else if(b.dataset.t){var a=st.ans[b.dataset.t]||(st.ans[b.dataset.t]={});if(!a.chk){a.sel=+b.dataset.o;render();}}
+else if(b.dataset.c){var t=TK.filter(function(x){return id(x)==b.dataset.c;})[0],a=st.ans[b.dataset.c],d=t[st.lang=="kk"?4:(st.lang=="ru"?5:6)];a.chk=1;a.ok=d[1]?a.sel==d[2]:Math.abs(parseFloat(String(a.sel).replace(",","."))-d[2])<=d[4];if(a.ok){st.xp+=t[1]=="C"?30:(t[1]=="B"?20:10);boom();}render();say(a.ok?u.ok:u.no);}
+else if(b.dataset.r){st.ans[b.dataset.r]={};render();}
+else if(b.dataset.j){var p=b.dataset.j.split("|");st.topic=+p[0];st.tab=p[1];render();var el=document.getElementById("c"+p[2]);if(el)el.scrollIntoView({behavior:"smooth"});$("#side").classList.remove("open");}
+else if(b.dataset.xa){XA(b.dataset.xa);}else if(b.id=="menu")$("#side").classList.toggle("open");
+else if(b.id=="bTheme"){var d=root.dataset.theme!="dark";root.dataset.theme=d?"dark":"light";b.textContent=d?"☀️":"🌙";}
+else if(b.id=="bHc"){root.dataset.hc=root.dataset.hc=="1"?"0":"1";}
+else if(b.id=="bFs"){var f=parseInt(getComputedStyle(root).getPropertyValue("--fs"))||16;root.style.setProperty("--fs",(f>=22?16:f+3)+"px");}
+else if(b.id=="bPr")window.print();});
+document.addEventListener("input",function(e){var n=e.target.dataset.n;if(!n)return;var a=st.ans[n]||(st.ans[n]={});a.sel=e.target.value.trim()===""?null:e.target.value;var b=document.querySelector('[data-c="'+n+'"]');if(b)b.disabled=a.sel==null;save();});
+$("#rb").onclick=function(){var l=["kk","ru","en"].indexOf(st.lang);say(["Алдымен шартты мұқият оқы, берілген және белгісіз шамаларды белгіле. Шешу жолын өзің таңда.","Сначала внимательно прочитай условие, выпиши известные и неизвестные величины. Выбери способ решения самостоятельно.","Read the problem carefully, identify the known and unknown quantities, and choose your own solution method."][l],9000);};$("#bub").onclick=function(){this.style.display="none";};
+updateStudentLabels();showLockIfNeeded();render();setTimeout(function(){say(UI[st.lang].hi[0]);},800);
+
+/* ===== Жетістіктер / Достижения / Achievements ===== */
+(function(){
+var el=document.getElementById("ach"),H=["🏅 Жетістіктер","🏅 Достижения","🏅 Achievements"];
+function m(d,n){return ["A","B","C"].every(function(l){return d.some(function(t){return t[0]==n&&t[1]==l;});});}
+var AC=[["🌟",["Алғашқы жеңіс","Первая победа","First win"],function(d){return d.length>=1;}],
+["🔟",["10 дұрыс жауап","10 верных ответов","10 correct answers"],function(d){return d.length>=10;}],
+["🏅",["Тақырып меңгерілді","Тема освоена","Topic mastered"],function(d){for(var n=0;n<TP.length;n++)if(m(d,n))return true;return false;}],
+["🧪",["Зертханашы","Лаборант","Lab expert"],function(d){return m(d,5)&&m(d,7);}],
+["🚀",["C деңгейінің 5 тапсырмасы","5 задач уровня C","5 level-C tasks"],function(d){return d.filter(function(t){return t[1]=="C";}).length>=5;}],
+["🏆",["Толық жеңіс","Полная победа","Total victory"],function(d){return d.length==TK.length;}]];
+function upd(first){var d=TK.filter(function(t){return stat(t)==2;}),li=["kk","ru","en"].indexOf(st.lang),old=st.ach||[],nw=[],h='<b style="width:100%">'+H[li]+"</b>";
+AC.forEach(function(a,i){var got=old.indexOf(i)>=0,now=a[2](d);if(now&&!got)nw.push(i);h+='<span class="ach'+(got||now?" on":"")+'" title="'+a[1][li]+'">'+a[0]+"</span>";});
+el.innerHTML=h;
+if(nw.length){st.ach=old.concat(nw);save();if(!first)setTimeout(function(){say("🏅 "+AC[nw[0]][1][li]+" "+AC[nw[0]][0],5000);},1800);}}
+var R0=render;render=function(){R0();upd();};upd(1);
+})();
+
+
+/* ===== Формула панелі (Word формула тақтасы сияқты) ===== */
+(function(){
+var T={kk:{open:"π Формула",title:"Шешу дәптері",ph:"Шешуін осында жаз… Формула батырмалары мәтінге енгізіледі.",clr:"Тазалау",cp:"Көшіру",mode:["Юникод","LaTeX","Мәтін"],sym:"Символдар",tp:"Үлгілер"},
+ru:{open:"π Формула",title:"Тетрадь решения",ph:"Пиши решение здесь… Кнопки формул вставляются в текст.",clr:"Очистить",cp:"Копировать",mode:["Юникод","LaTeX","Текст"],sym:"Символы",tp:"Шаблоны"},
+en:{open:"π Formula",title:"Solution notebook",ph:"Write your solution here… Formula buttons insert into the text.",clr:"Clear",cp:"Copy",mode:["Unicode","LaTeX","Text"],sym:"Symbols",tp:"Templates"}};
+var SY=["±","∞","=","≠","~","×","÷","!","∝","<","≪",">","≤","≥","≈","°","Δ","η","ρ","π","Ω","α","β","θ","→","·","√","²","³","₁","₂"];
+var TP=[["x⁄y","Бөлшек / Дробь / Fraction","(a)/(b)","\\frac{a}{b}","a/b"],["xⁿ","Дәреже / Степень / Power","²","^{2}","^2"],["xₙ","Индекс / Index","₂","_{2}","_2"],["√x","Түбір / Корень / Root","√(x)","\\sqrt{x}","sqrt(x)"],["∫","Интеграл / Integral","∫ₐᵇ f(x)dx","\\int_{a}^{b} f(x)\\,dx","int f(x)dx"],["Σ","Үлкен оператор / Sum","Σᵢ₌₀ⁿ","\\sum_{i=0}^{n}","sum(i=0..n)"],["( )","Жақша / Скобки / Brackets","( )","\\left( \\right)","( )"],["sinθ","Функция / Function","sin θ","\\sin\\theta","sin(theta)"],["F⃗","Диакритика / Vector","F⃗","\\vec{F}","vec F"],["lim","Шек / Предел / Limit","lim x→∞","\\lim_{x\\to\\infty}","lim x->inf"],["Δ","Оператор / Operator","Δ","\\Delta","Delta"],["[⋮]","Матрица / Matrix","[a b; c d]","\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}","[a b; c d]"]];
+var mode=0,last=null,css=document.createElement("style");
+css.textContent="#fxb{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:26;font-weight:700}#fxp{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--sf);border-top:2px solid var(--ac);padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));display:none;max-height:60vh;overflow:auto;box-shadow:0 -6px 20px rgba(0,0,0,.2)}#fxp.on{display:block}#fxp .rw{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0}#fxp .rw button{min-width:38px;padding:6px 8px}#fxp .rw .md.on{background:var(--ac);color:#fff;border-color:var(--ac)}#fxp textarea{width:100%;min-height:110px;font:inherit;background:var(--bg);color:var(--tx);border:2px solid var(--bd);border-radius:10px;padding:8px}#fxp small{color:var(--mu)}@media(max-width:700px){#fxp .sy{overflow-x:auto;flex-wrap:nowrap}}";
+document.head.appendChild(css);
+function L(){return T[(typeof st!=="undefined"&&st.lang)||"kk"]||T.kk;}
+var key=function(){return "fx_"+((typeof st!=="undefined"&&st.topic)||0);};
+function ins(t){var el=last&&document.contains(last)?last:document.getElementById("fxta");if(!el)return;el.focus();var a=el.selectionStart||0,b=el.selectionEnd||0,v=el.value;el.value=v.slice(0,a)+t+v.slice(b);el.selectionStart=el.selectionEnd=a+t.length;el.dispatchEvent(new Event("input",{bubbles:true}));}
+var btn=document.createElement("button"),pan=document.createElement("div");btn.id="fxb";pan.id="fxp";
+document.body.appendChild(btn);document.body.appendChild(pan);
+function build(){var l=L(),h='<div class="rw"><b>'+l.title+'</b><span style="flex:1"></span>';l.mode.forEach(function(m,i){h+='<button class="md'+(i===mode?" on":"")+'" data-m="'+i+'">'+m+'</button>';});h+='<button data-a="x">✕</button></div><div class="rw sy"><small>'+l.sym+'</small>';SY.forEach(function(c){h+='<button data-s="'+c+'">'+c+'</button>';});h+='</div><div class="rw"><small>'+l.tp+'</small>';TP.forEach(function(t,i){h+='<button data-t="'+i+'" title="'+t[1]+'">'+t[0]+'</button>';});h+='</div><textarea id="fxta" placeholder="'+l.ph+'"></textarea><div class="rw"><button data-a="cp">📋 '+l.cp+'</button><button data-a="cl">🗑 '+l.clr+'</button></div>';var old=document.getElementById("fxta"),val=old?old.value:"";pan.innerHTML=h;var ta=document.getElementById("fxta");ta.value=val;btn.textContent=l.open;}
+function load(){var ta=document.getElementById("fxta");if(!ta)return;try{ta.value=localStorage.getItem(key())||"";}catch(e){}}
+function sv(){try{localStorage.setItem(key(),document.getElementById("fxta").value);}catch(e){}}
+pan.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;var d=t.dataset;if(d.s!==undefined)ins(d.s);else if(d.t!==undefined)ins(TP[d.t][2+mode]);else if(d.m!==undefined){mode=+d.m;build();load();}else if(d.a==="x")pan.classList.remove("on");else if(d.a==="cl"){document.getElementById("fxta").value="";sv();}else if(d.a==="cp"){var v=document.getElementById("fxta").value;try{navigator.clipboard.writeText(v);}catch(e){}}});
+pan.addEventListener("input",sv);
+pan.addEventListener("mousedown",function(e){if(e.target.closest("button"))e.preventDefault();});
+document.addEventListener("focusin",function(e){var t=e.target;if(t&&(t.tagName==="TEXTAREA"||(t.tagName==="INPUT"&&t.type==="text"&&!t.classList.contains("num"))))last=t;});
+btn.addEventListener("click",function(){build();load();pan.classList.toggle("on");});
+build();
+var lg=0;setInterval(function(){if(typeof st==="undefined")return;var k=st.lang+"|"+st.topic;if(k!==lg){lg=k;var wasOn=pan.classList.contains("on");build();load();}},600);
+})();
+/* ===== v4: тень (подобные треугольники) + симулятор затмений ===== */
+(function(){
+var li=function(){return Math.max(0,["kk","ru","en"].indexOf(st.lang));};
+var T=function(a){return a[li()];};
+var NS='http://www.w3.org/2000/svg';
+function svgT(x,y,t,c,an,fs){return '<text x="'+x+'" y="'+y+'" font-size="'+(fs||11)+'" font-weight="700" text-anchor="'+(an||'middle')+'" fill="'+(c||'var(--tx)')+'">'+t+'</text>';}
+function svgL(a,b,c,d,col,w,da){return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+col+'" stroke-width="'+(w||1.5)+'"'+(da?' stroke-dasharray="'+da+'"':'')+'/>';}
+/* ---------- ТЕНЬ ---------- */
+var SHs={h:2,l:3,L:12,show:0};
+function fmt(x){return (Math.round(x*100)/100+"").replace(".",",");}
+function mountShadow(){
+ var el=document.querySelector('.shm');if(!el)return;
+ var m=T(["м","м","m"]);
+ el.innerHTML='<svg viewBox="0 0 340 210" role="img" aria-label="shadow model" id="shs"></svg>'+
+ '<label>'+T(["Бағана көлеңкесі l","Тень столба l","Pole shadow l"])+' = <b id="shlv"></b> '+m+'<input type="range" min="2" max="6" step="0.5" id="shl"></label>'+
+ '<label>'+T(["Ағаш көлеңкесі L","Тень дерева L","Tree shadow L"])+' = <b id="shLv"></b> '+m+'<input type="range" min="4" max="18" step="0.5" id="shL"></label>'+
+ '<div class="ecb"><button type="button" id="shr">↺ '+T(["Шартқа қайту (3 м және 12 м)","Вернуть условие (3 м и 12 м)","Back to the task (3 m and 12 m)"])+'</button></div>'+
+ '<div class="shf" id="shf">'+T(["Өлшемдерді өзгертіп, модельді бақыла.","Изменяй значения и наблюдай за моделью.","Change the values and observe the model."])+'</div>';
+ var l=document.getElementById('shl'),Lr=document.getElementById('shL');
+ l.value=SHs.l;Lr.value=SHs.L;
+ function upd(){
+  var h=SHs.h,ll=SHs.l,LL=SHs.L,H=h*LL/ll,s=10,G=185,x1=50,x2=120,c='var(--tx)';
+  var hp=h*s,Hp=H*s,sp=ll*s,Sp=LL*s,q='';
+  q+='<rect width="340" height="210" fill="none"/><circle cx="26" cy="24" r="13" fill="#f5c542" stroke="#e89b00" stroke-width="2"><animate attributeName="r" values="13;15;13" dur="1.8s" repeatCount="indefinite"/></circle>'+svgT(26,52,T(["Күн","Солнце","Sun"]),c,'middle',10);
+  q+='<rect x="0" y="'+G+'" width="340" height="25" fill="#7a8b6a" opacity=".35"/>'+svgL(0,G,340,G,c,2);
+  var nrm=Math.sqrt(sp*sp+hp*hp);
+  [[x1,G-hp,sp,hp],[x2,G-Hp,Sp,Hp]].forEach(function(r){var k=Math.min(70,r[1])/Math.max(1,Math.sqrt(r[2]*r[2]+r[3]*r[3]));var kk=Math.min(60/Math.sqrt(r[2]*r[2]+r[3]*r[3]),(r[0]-30)/r[2]);q+=svgL(r[0]-r[2]*kk,r[1]-r[3]*kk,r[0]+r[2],G,'#f2994a',2,'5 3');});
+  q+='<polygon points="'+x1+','+G+' '+x1+','+(G-hp)+' '+(x1+sp)+','+G+'" fill="#8e44ec" opacity=".28"/><polygon points="'+x2+','+G+' '+x2+','+(G-Hp)+' '+(x2+Sp)+','+G+'" fill="#1faa6b" opacity=".25"/>';
+  q+='<rect x="'+(x1-2)+'" y="'+(G-hp)+'" width="4" height="'+hp+'" fill="#8e44ec"/>';
+  q+='<rect x="'+(x2-3)+'" y="'+(G-Hp*0.45)+'" width="6" height="'+(Hp*0.45)+'" fill="#8a5a2b"/><ellipse cx="'+x2+'" cy="'+(G-Hp*0.72)+'" rx="'+Math.max(8,Hp*0.2)+'" ry="'+(Hp*0.3)+'" fill="#1faa6b" opacity=".85"/>';
+  q+=svgL(x1+sp,G+6,x1+sp,G+14,c,1)+svgL(x1,G+10,x1+sp,G+10,'#8e44ec',2)+svgT(x1+sp/2,G+23,'l = '+fmt(ll)+' '+m,'#8e44ec');
+  q+=svgL(x2,G+10,x2+Sp,G+10,'#1faa6b',2)+svgT(x2+Sp/2,G+23,'L = '+fmt(LL)+' '+m,'#1faa6b');
+  q+=svgT(x1-6,G-hp/2+4,'h = '+fmt(h)+' '+m,'#8e44ec','end');
+  q+=svgT(x2-Math.max(10,Hp*0.2)-4,G-Hp/2,'H = ?','#1faa6b','end',13);
+  q+=svgL(x2-Math.max(10,Hp*0.2)-2,G-Hp,x2-Math.max(10,Hp*0.2)-2,G,'#1faa6b',1);
+  document.getElementById('shs').innerHTML=q;
+  document.getElementById('shlv').textContent=fmt(ll);document.getElementById('shLv').textContent=fmt(LL);
+  document.getElementById('shf').textContent=T(["Өлшемдерді өзгертіп, модельді бақыла.","Изменяй значения и наблюдай за моделью.","Change the values and observe the model."]);
+ }
+ l.oninput=function(){SHs.l=+l.value;upd();};Lr.oninput=function(){SHs.L=+Lr.value;upd();};
+ document.getElementById('shr').onclick=function(){SHs.l=3;SHs.L=12;l.value=3;Lr.value=12;upd();};
+
+ upd();
+}
+/* ---------- ЗАТМЕНИЯ ---------- */
+var INC=50*Math.PI/180,SX=200,SY=125,RE=100,RM=26,rS=15,rE=8,rM=4.5;
+var E={th:1.2,ph:2.0,run:0,t0:0},EL=null,rafId=0;
+function pos(){var ex=RE*Math.cos(E.th),ey=RE*Math.sin(E.th);return {ex:ex,ey:ey,mx:ex+RM*Math.cos(E.ph),my:ey+RM*Math.sin(E.ph)*Math.cos(INC),mz:RM*Math.sin(E.ph)*Math.sin(INC)};}
+function classify(p){
+ var dM=Math.sqrt(p.mx*p.mx+p.my*p.my+p.mz*p.mz),ax=p.mx/dM,ay=p.my/dM,az=p.mz/dM,wx=p.ex-p.mx,wy=p.ey-p.my,wz=-p.mz,t=wx*ax+wy*ay+wz*az,r={k:"no",d:0,r:0,z:p.mz};
+ var cosA=((p.mx-p.ex)*(-p.ex)+(p.my-p.ey)*(-p.ey))/(RM*Math.cos(0)*RE+1e-9);
+ var u=[-p.ex,-p.ey],v=[p.mx-p.ex,p.my-p.ey],cs=(u[0]*v[0]+u[1]*v[1])/(Math.hypot(u[0],u[1])*Math.hypot(v[0],v[1])+1e-9);
+ r.al=Math.abs(cs)>0.96;
+ if(t>0){var px=wx-t*ax,py=wy-t*ay,pz=wz-t*az,dp=Math.sqrt(px*px+py*py+pz*pz),ru=rM-t*(rS-rM)/dM,rp=rM+t*(rS+rM)/dM;
+  if(dp<Math.abs(ru)+rE){r.k=ru>0?"st":"sa";r.d=dp;r.r=Math.abs(ru);return r;}
+  if(dp<rp+rE){r.k="sp";r.d=dp;r.r=rp;return r;}}
+ var dE=RE,ex=p.ex/dE,ey=p.ey/dE,mx=p.mx-p.ex,my=p.my-p.ey,mz=p.mz,t2=mx*ex+my*ey,qx=mx-t2*ex,qy=my-t2*ey,dq=Math.sqrt(qx*qx+qy*qy+mz*mz);
+ if(t2>0){var ru2=rE-t2*(rS-rE)/dE,rp2=rE+t2*(rS+rE)/dE;
+  if(dq+rM<=ru2){r.k="lt";r.d=dq;r.r=ru2;return r;}
+  if(dq-rM<ru2){r.k="lp";r.d=dq;r.r=ru2;return r;}
+  if(dq-rM<rp2){r.k="ln";r.d=dq;r.r=rp2;return r;}
+  r.d=dq;r.r=rp2;}
+ return r;}
+var NM={st:["🌑 Толық күн тұтылуы","🌑 Полное солнечное затмение","🌑 Total solar eclipse"],sa:["🌑 Сақиналы күн тұтылуы","🌑 Кольцеобразное солнечное затмение","🌑 Annular solar eclipse"],sp:["🌘 Жартылай күн тұтылуы","🌘 Частное солнечное затмение","🌘 Partial solar eclipse"],lt:["🌕 Толық ай тұтылуы","🌕 Полное лунное затмение","🌕 Total lunar eclipse"],lp:["🌖 Жартылай ай тұтылуы","🌖 Частное лунное затмение","🌖 Partial lunar eclipse"],ln:["🌕 Жартылай көлеңкелі ай тұтылуы","🌕 Полутеневое лунное затмение","🌕 Penumbral lunar eclipse"],no:["✅ Тұтылу жоқ","✅ Затмения нет","✅ No eclipse"]};
+function why(c){var k=c.k,d=fmt(c.d),r=fmt(c.r),z=fmt(Math.abs(c.z));
+ if(k[0]=="s")return T(["Ай Күн мен Жердің арасында. Айдың көлеңкесі Жерге түседі: көлеңке осінен Жерге дейін "+d+", көлеңке радиусы "+r+" (шартты бірлік). Қою көлеңке – толық, жартылай көлеңке – жартылай тұтылу.","Луна между Солнцем и Землёй, её тень падает на Землю: от оси тени до Земли "+d+", радиус тени "+r+" (усл. ед.). Полная тень даёт полное затмение, полутень — частное.","The Moon is between the Sun and Earth and its shadow falls on Earth: axis-to-Earth distance "+d+", shadow radius "+r+" (units). Umbra = total, penumbra = partial."]);
+ if(k[0]=="l")return T(["Жер Күн мен Айдың арасында. Ай Жердің көлеңкесіне кіреді: көлеңке осінен Айға дейін "+d+", көлеңке радиусы "+r+".","Земля между Солнцем и Луной. Луна входит в тень Земли: от оси тени до Луны "+d+", радиус тени "+r+".","Earth is between the Sun and the Moon. The Moon enters Earth’s shadow: axis-to-Moon distance "+d+", shadow radius "+r+"."]);
+ if(c.al)return T(["⚠️ Үш дене үстінен қарағанда бір түзуде, бірақ Ай орбитасы көлбеу: Ай жазықтықтан "+z+" жоғары/төмен тұр, көлеңке оған түспейді. Түзуде тұру әрқашан тұтылу емес!","⚠️ Сверху три тела на одной линии, но орбита Луны наклонена: Луна выше/ниже плоскости на "+z+", и тень мимо неё. Одной линии мало для затмения!","⚠️ From above the three bodies are in line, but the Moon’s orbit is tilted: the Moon is "+z+" above/below the plane, so the shadow misses it. Being in line is not always an eclipse!"]);
+ return T(["Ай Күн–Жер түзуінен алыс: көлеңке Айға да, Жерге де түспейді.","Луна далеко от линии Солнце–Земля: тень не падает ни на Луну, ни на Землю.","The Moon is far from the Sun–Earth line: no shadow reaches the Moon or Earth."]);}
+function cone(x,y,ax,ay,r,d,len,f){var nx=-ay,ny=ax,ku=(rS-r)/d,kp=(rS+r)/d,Lu=Math.min(len,r/ku);var P=function(t,w){return (x+ax*t*f+nx*w*f).toFixed(1)+','+(y+ay*t*f+ny*w*f).toFixed(1);};
+ return {pen:[P(0,r),P(len,r+len*kp),P(len,-(r+len*kp)),P(0,-r)].join(' '),um:[P(0,r),P(Lu,0),P(0,-r)].join(' ')};}
+function topSvg(p,c){
+ var q='',ex=SX+p.ex,ey=SY+p.ey,mx=SX+p.mx,my=SY+p.my,col=T(["Күн","Солнце","Sun"]);
+ q+='<circle cx="'+SX+'" cy="'+SY+'" r="'+RE+'" fill="none" stroke="var(--mu)" stroke-dasharray="5 4"/>';
+ q+='<ellipse cx="'+ex+'" cy="'+ey+'" rx="'+RM+'" ry="'+(RM*Math.cos(INC)).toFixed(1)+'" fill="none" stroke="var(--mu)" stroke-dasharray="3 3"/>';
+ var a=[p.ex/RE,p.ey/RE],ce=cone(ex,ey,a[0],a[1],rE,RE,150,1);
+ q+='<polygon points="'+ce.pen+'" fill="#555" opacity=".16"/><polygon points="'+ce.um+'" fill="#222" opacity=".45"/>';
+ var dM=Math.hypot(p.mx,p.my),cm=cone(mx,my,p.mx/dM,p.my/dM,rM,Math.hypot(dM,p.mz),90,1);
+ q+='<polygon points="'+cm.pen+'" fill="#555" opacity=".16"/><polygon points="'+cm.um+'" fill="#222" opacity=".5"/>';
+ [-1,0,1].forEach(function(o){[[ex,ey,a[0],a[1],rE],[mx,my,p.mx/dM,p.my/dM,rM]].forEach(function(b){q+=svgL(SX-b[3]*o*rS*0.6,SY+b[2]*o*rS*0.6,b[0]-b[3]*o*b[4]+0,b[1]+b[2]*o*b[4],'#f5c542',1);});});
+ q+='<circle cx="'+SX+'" cy="'+SY+'" r="'+rS+'" fill="#ffc928" stroke="#e89b00" stroke-width="3"><animate attributeName="r" values="'+rS+';'+(rS+2)+';'+rS+'" dur="1.8s" repeatCount="indefinite"/></circle>'+svgT(SX,SY+rS+14,col,'var(--tx)');
+ q+='<circle cx="'+ex+'" cy="'+ey+'" r="'+rE+'" fill="#2685db" stroke="#15549b" stroke-width="2"/><circle cx="'+ex+'" cy="'+ey+'" r="'+(rE+6)+'" fill="none" stroke="var(--ac)" stroke-dasharray="2 2"/>'+svgT(ex,ey-rE-9,T(["Жер","Земля","Earth"]));
+ q+='<circle cx="'+mx+'" cy="'+my+'" r="'+rM+'" fill="#aeb7c4" stroke="#697386" stroke-width="2"/><circle cx="'+mx+'" cy="'+my+'" r="'+(rM+6)+'" fill="none" stroke="var(--ac)" stroke-dasharray="2 2"/>'+svgT(mx,my+rM+14,T(["Ай","Луна","Moon"]));
+ q+=svgT(6,14,T(["Үстінен көрініс","Вид сверху","Top view"]),'var(--mu)','start',10);return q;}
+function sideSvg(p,c){
+ var e=[Math.cos(E.th),Math.sin(E.th)],um=p.mx*e[0]+p.my*e[1],zv=p.mz,f=2.4,ox=20,oy=50,q='';
+ var X=function(u){return ox+u*f;},Y=function(z){return oy-z*f;};
+ var ce=cone(X(RE),oy,1,0,rE*f/f,RE,150,f);
+ q+='<polygon points="'+ce.pen+'" fill="#555" opacity=".16"/><polygon points="'+ce.um+'" fill="#222" opacity=".45"/>';
+ var n=Math.hypot(um,zv),cm=cone(X(um),Y(zv),um/n,-zv/n,rM,n,60,f);
+ q+='<polygon points="'+cm.pen+'" fill="#555" opacity=".16"/><polygon points="'+cm.um+'" fill="#222" opacity=".5"/>';
+ q+=svgL(0,oy,400,oy,'var(--mu)',1,'4 3');
+ q+='<circle cx="'+ox+'" cy="'+oy+'" r="'+(rS*1.2)+'" fill="#ffc928"/><circle cx="'+X(RE)+'" cy="'+oy+'" r="'+(rE*f)+'" fill="#2685db"/><circle cx="'+X(um)+'" cy="'+Y(zv)+'" r="'+(rM*f)+'" fill="#aeb7c4" stroke="#697386" stroke-width="2"/>';
+ q+=svgT(6,12,T(["Бүйірден көрініс: Ай орбитасы көлбеу","Вид сбоку: орбита Луны наклонена","Side view: the Moon’s orbit is tilted"]),'var(--mu)','start',10);
+ q+=svgT(X(RE),oy+rE*f+12,T(["Жер","Земля","Earth"]));return q;}
+function mountEcl(){
+ var el=document.querySelector('.ecm');cancelAnimationFrame(rafId);if(!el){EL=null;return;}EL=el;
+ var k=el.dataset.ek,B=function(a,t){return '<button type="button" class="go" data-ea="'+a+'">'+t+'</button>';};
+ el.innerHTML='<svg class="ect" id="ect" viewBox="0 0 400 250" role="img" aria-label="eclipse model"></svg><svg id="ecs" viewBox="0 0 400 100"></svg>'+
+ '<div class="ecb">'+B('run','▶ '+T(["Іске қосу","Запустить","Run"]))+B('pause','⏸ '+T(["Үзіліс","Пауза","Pause"]))+B('reset','↺ '+T(["Қалпына келтіру","Сбросить","Reset"]))+'</div><div class="ecb">'+
+ B('solar','🌑 '+T(["Күн: Күн–Ай–Жер","Солнечное: Солнце–Луна–Земля","Solar: Sun–Moon–Earth"]))+B('lunar','🌕 '+T(["Ай: Күн–Жер–Ай","Лунное: Солнце–Земля–Луна","Lunar: Sun–Earth–Moon"]))+B('trap','⚠️ '+T(["Бір түзуде, бірақ тұтылу жоқ","На одной линии, но затмения нет","In line, but no eclipse"]))+'</div>'+
+ '<div class="ecr" id="ecr"></div><div class="ecn">👆 '+T(["Жерді орбита бойымен, Айды өз орбитасымен сүйреп жылжыт.","Перетаскивай Землю по её орбите и Луну по орбите вокруг Земли.","Drag the Earth along its orbit and the Moon along its orbit."])+'<br>⚠️ '+T(["Модель нақты масштабта емес: денелердің өлшемі мен қашықтық, Ай орбитасының көлбеуі (50°, шын мәнінде ≈5°) үлкейтілген.","Модель не в реальном масштабе: размеры тел, расстояния и наклон орбиты Луны (50°, в жизни ≈5°) условно увеличены.","The model is not to scale: sizes, distances and the Moon’s orbit tilt (50°, in reality ≈5°) are exaggerated."])+'</div>';
+ var sv=document.getElementById('ect'),last=null,drag=0;
+ function ptr(e){var r=sv.getBoundingClientRect();return [(e.clientX-r.left)*400/r.width,(e.clientY-r.top)*250/r.height];}
+ function upd(){var p=pos(),c=classify(p);document.getElementById('ect').innerHTML=topSvg(p,c);document.getElementById('ecs').innerHTML=sideSvg(p,c);
+  var kk=c.k+(c.k=="no"&&c.al?"1":""),rr=document.getElementById('ecr');if(last!==kk+fmt(c.d)){last=kk+fmt(c.d);rr.innerHTML='<b>'+T(NM[c.k])+'</b><br>'+why(c);}
+  var a=st.ans[k]||(st.ans[k]={}),ch=false;if(c.k[0]=="s"&&!a.es){a.es=1;ch=true;}if(c.k[0]=="l"&&!a.el){a.el=1;ch=true;}
+  if(ch){save();var b=document.querySelector('[data-gc="'+k+'"]');if(b&&a.es&&a.el)b.disabled=false;say(T(["Тамаша! Тұтылу тап болды.","Отлично! Затмение найдено.","Great! You found an eclipse."]));}
+  var s2=(a.es?'✅':'⬜')+' '+T(["күн тұтылуы","солнечное","solar"])+'  '+(a.el?'✅':'⬜')+' '+T(["ай тұтылуы","лунное","lunar"]);rr.setAttribute('data-p',s2);if(!rr.querySelector('.pg')){rr.insertAdjacentHTML('beforeend','<div class="pg"></div>');}rr.querySelector('.pg').textContent=s2;}
+ function setDrag(e){var q=ptr(e),p=pos(),dm=Math.hypot(q[0]-(SX+p.mx),q[1]-(SY+p.my)),de=Math.hypot(q[0]-(SX+p.ex),q[1]-(SY+p.ey));drag=dm<20?2:(de<20?1:0);if(drag){E.run=0;sv.setPointerCapture(e.pointerId);e.preventDefault();}}
+ sv.addEventListener('pointerdown',setDrag);
+ sv.addEventListener('pointermove',function(e){if(!drag)return;var q=ptr(e);if(drag==1){E.th=Math.atan2(q[1]-SY,q[0]-SX);}else{var p=pos();E.ph=Math.atan2((q[1]-(SY+p.ey))/Math.cos(INC),q[0]-(SX+p.ex));}upd();e.preventDefault();});
+ sv.addEventListener('pointerup',function(){drag=0;});sv.addEventListener('pointercancel',function(){drag=0;});
+ el.addEventListener('click',function(e){var b=e.target.closest('[data-ea]');if(!b)return;var a=b.dataset.ea;
+  if(a=="run")E.run=1;else if(a=="pause")E.run=0;else{E.run=0;if(a=="reset"){E.th=1.2;E.ph=2.0;}else if(a=="solar"){E.th=0;E.ph=Math.PI;}else if(a=="lunar"){E.th=0;E.ph=0;}else{E.th=Math.PI/2;E.ph=-Math.PI/2;}}upd();});
+ var tp=0;function loop(t){if(!document.contains(el))return;var dt=tp?Math.min(0.05,(t-tp)/1000):0;tp=t;if(E.run){E.ph+=dt*1.1;E.th+=dt*1.1/13;upd();}rafId=requestAnimationFrame(loop);}
+ rafId=requestAnimationFrame(loop);upd();}
+/* ===== A деңгейі: оқушы өзі орындайтын симуляциялар (№10 З/Ж, №11 З/Ж, перископ) ===== */
+function LTx(a){return a[Math.max(0,["kk","ru","en"].indexOf(st.lang))];}
+function labA(k){return st.ans[k]||(st.ans[k]={});}
+function labMsg(el,t,ok){var r=el.querySelector('.ecr');if(!r)return;r.textContent=t;r.style.borderColor=ok?'#2e9e5b':'#d64545';}
+function labFin(k){var a=labA(k);if(!a.done){a.done=1;save();}var b=document.querySelector('[data-gc="'+k+'"]');if(b)b.disabled=false;}
+function labBtn(id,t,dis,cls){return '<button type="button" class="go'+(cls?' '+cls:'')+'" data-lsa="'+id+'"'+(dis?' disabled':'')+'>'+t+'</button>';}
+function lsT(x,y,t,sz,c,w){return '<text x="'+x+'" y="'+y+'" font-size="'+(sz||11)+'" fill="'+(c||'#333')+'" font-weight="'+(w||700)+'">'+t+'</text>';}
+function lsL(x1,y1,x2,y2,c,w,d){return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+c+'" stroke-width="'+w+'"'+(d?' stroke-dasharray="'+d+'"':'')+' fill="none" stroke-linecap="round"/>';}
+function lsGrid(){var s='<rect width="400" height="250" fill="#fffef6"/>',i;for(i=20;i<400;i+=20)s+='<path d="M'+i+' 0V250" stroke="#ece8d6"/>';for(i=20;i<250;i+=20)s+='<path d="M0 '+i+'H400" stroke="#ece8d6"/>';return s;}
+function lsNum(v){return parseFloat(String(v).replace(",","."));}
+function labTbl(head,rows,hl){var h='<div class="lscr"><table class="ltb"><tr>'+head.map(function(x,i){return '<th'+(i===hl?' class="hl"':'')+'>'+x+'</th>';}).join('')+'</tr>';rows.forEach(function(r){h+='<tr>'+r.map(function(x,i){return '<td'+(i===hl?' class="hl"':'')+'>'+x+'</td>';}).join('')+'</tr>';});return h+'</table></div>';}
+/* ---- №10 З/Ж: шынының сыну көрсеткішін тәжірибеден өзің тап (формула берілмейді) ---- */
+function mountLab10(el,k){
+ var a=labA(k),lock=!!a.chk,N=1.5,rad=Math.PI/180;if(a.al==null)a.al=40;if(a.s==null)a.s=0;if(!a.rows)a.rows=[];
+ var LB=[LTx(["Пластинаны қағазға қойып, контурын сыз","Положи пластину на бумагу и обведи контур","Put the plate on paper and draw its outline"]),LTx(["Түсу нүктесінде нормаль сыз","Проведи нормаль в точке падения","Draw the normal at the point of incidence"]),LTx(["Сәулені түсір, нүктелерді белгіле","Направь луч и отметь точки","Shine the ray and mark the points"]),LTx(["α және β бұрыштарын өлше","Измерь углы α и β","Measure the angles α and β"]),LTx(["Кестедегі заңдылықты тап","Найди закономерность в таблице","Find the pattern in the table"])];
+ var COLS=[{n:'α : β',f:function(r){return r[0]/r[1];},dg:2},{n:'α − β',f:function(r){return r[0]-r[1];},dg:0},{n:'sin α : sin β',f:function(r){return Math.sin(r[0]*rad)/Math.sin(r[1]*rad);},dg:2},{n:'tg α : tg β',f:function(r){return Math.tan(r[0]*rad)/Math.tan(r[1]*rad);},dg:2}],OKC=2;
+ function bt(al){return Math.round(Math.asin(Math.sin(al*rad)/N)/rad);}
+ function paint(){
+  var al=a.al,sa=Math.sin(al*rad),be=Math.asin(sa/N)/rad,br=Math.round(be),s=lsGrid();
+  if(a.s<1)s+='<rect x="288" y="150" width="100" height="60" rx="3" fill="#8ecae6" fill-opacity=".5" stroke="#2f80ed" stroke-width="2"/>'+lsT(296,185,LTx(["шыны пластина","стекло","glass plate"]),11);
+  else s+='<rect x="100" y="120" width="200" height="90" fill="none" stroke="#222" stroke-width="2" stroke-dasharray="7 4"/><rect x="100" y="120" width="200" height="90" fill="#8ecae6" fill-opacity=".45" stroke="#2f80ed" stroke-width="1"/>'+lsT(108,203,LTx(["шыны","стекло","glass"]),11)+lsT(108,112,LTx(["ауа","воздух","air"]),11);
+  if(a.s>=2)s+=lsL(200,22,200,228,'#555',1.5,'5 4')+lsT(206,32,LTx(["нормаль","нормаль","normal"]),10,'#555');
+  if(a.s>=3){var L=105,sx=200-L*sa,sy=120-L*Math.cos(al*rad),ex=200+90*Math.tan(be*rad),ox=ex+35*Math.tan(al*rad);
+   s+=lsL(sx,sy,200,120,'#e5484d',3)+lsL(200,120,ex,210,'#e5484d',3)+lsL(ex,210,ox,245,'#e5484d',3);
+   [[sx,sy],[(sx+200)/2,(sy+120)/2],[ex,210],[ox,245]].forEach(function(p){s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4.5" fill="#222"/>';});}
+  if(a.s>=4){var r1=44,r2=40,am=al/2*rad,bm=be/2*rad;
+   s+='<path d="M200 '+(120-r1)+' A'+r1+' '+r1+' 0 0 0 '+(200-r1*sa).toFixed(1)+' '+(120-r1*Math.cos(al*rad)).toFixed(1)+'" fill="none" stroke="#f2994a" stroke-width="3"/>'+
+   '<path d="M200 '+(120+r2)+' A'+r2+' '+r2+' 0 0 0 '+(200+r2*Math.sin(be*rad)).toFixed(1)+' '+(120+r2*Math.cos(be*rad)).toFixed(1)+'" fill="none" stroke="#2f80ed" stroke-width="3"/>'+
+   lsT((200-62*Math.sin(am)-6).toFixed(1),(120-62*Math.cos(am)+4).toFixed(1),'α',16,'#d97706')+lsT((200+50*Math.sin(bm)+4).toFixed(1),(120+58*Math.cos(bm)).toFixed(1),'β',16,'#1d63c9')+
+   lsT(10,22,'α = '+al+'°',15,'#d97706')+lsT(10,42,'β = '+br+'°',15,'#1d63c9');}
+  el.querySelector('svg').innerHTML=s;var b=el.querySelector('.l10v');if(b)b.textContent=al;}
+ function build(){
+  var h='<svg viewBox="0 0 400 250" role="img" aria-label="refraction experiment"></svg><div class="ecb">',i,n=a.rows.length;
+  for(i=1;i<=4;i++)h+=labBtn(i,(a.s>=i?'✅ ':i+'. ')+LB[i-1],lock||a.s>=i,a.s>=i?'lsd':'');
+  h+='</div><label class="l10l">'+LTx(["Түсу бұрышы","Угол падения","Angle of incidence"])+' α = <b class="l10v">'+a.al+'</b>° <input type="range" min="20" max="70" step="5" value="'+a.al+'"'+((lock||n>=3||a.s<3)?' disabled':'')+'></label>';
+  if(a.s>=4){h+='<div class="ecb">'+labBtn('rec','📝 '+LTx(["Өлшемді кестеге жаз","Записать измерение в таблицу","Record the measurement in the table"]),lock||n>=3)+'</div>';}
+  if(n){var hd=['№','α','β'],rw=a.rows.map(function(r,j){return [j+1,r[0]+'°',r[1]+'°'];});
+   h+=labTbl(hd,rw,-1);}
+  if(a.s==4&&n<3)h+='<div class="ecn">📝 '+LTx(["3 түрлі α үшін өлшемді кестеге жаз (қазір: "+n+" / 3).","Запиши измерения для 3 разных α (сейчас: "+n+" / 3).","Record measurements for 3 different α (now: "+n+" / 3)."])+'</div>';
+  if(n>=3){h+='<div class="lcalc">'+LTx(["Кестедегі өлшемдер бойынша шынының <b>сыну көрсеткішін n</b> өзің есепте:","По измерениям из таблицы сам вычисли <b>показатель преломления n</b> стекла:","Using the measurements in the table, calculate the <b>refractive index n</b> of the glass yourself:"])+'<br>n = <input type="number" step="0.01" inputmode="decimal" class="ln" value="'+(a.nv!=null?a.nv:'')+'"'+(lock?' disabled':'')+'> '+labBtn('ok','✔ OK',lock)+'</div>';}
+  h+='<div class="ecr"></div><div class="ecn">👆 '+LTx(["Қадамдарды ретімен бас. 3 түрлі α үшін β-ны өлшеп, кестеге жаз да, n-ді өзің есепте.","Нажимай шаги по порядку. Измерь β для 3 разных α, запиши в таблицу и вычисли n сам.","Press the steps in order. Measure β for 3 different α, record them and calculate n yourself."])+'</div>';
+  el.innerHTML=h;paint();if(a.done)labMsg(el,LTx(["✅ Тамаша! Шынының сыну көрсеткіші n ≈ 1,5. Енді «Тексеру» батырмасын бас.","✅ Отлично! Показатель преломления стекла n ≈ 1,5. Теперь нажми «Тексеру».","✅ Great! The refractive index of glass is n ≈ 1.5. Now press Check."]),1);}
+ build();
+ el.onclick=function(e){var b=e.target.closest('[data-lsa]');if(!b||lock)return;var w=b.dataset.lsa;
+  if(w=='rec'){if(a.rows.some(function(r){return r[0]==a.al;})){labMsg(el,LTx(["Бұл α кестеде бар. Басқа түсу бұрышын таңда.","Этот α уже есть в таблице. Выбери другой угол падения.","This α is already in the table. Choose another angle."]),0);return;}
+   a.rows.push([a.al,bt(a.al)]);save();build();labMsg(el,LTx(a.rows.length>=3?["Үш өлшем жазылды! Енді n-ді өзің есепте.","Три измерения записаны! Теперь вычисли n сам.","Three measurements saved! Now calculate n yourself."]:["Жазылды! Жүгірткімен α-ны өзгертіп, келесі өлшемді жаз.","Записано! Измени α ползунком и запиши следующее измерение.","Saved! Change α with the slider and record the next measurement."]),1);return;}
+  if(w=='ok'){var inp=el.querySelector('.ln'),v=lsNum(inp.value);if(isNaN(v)){labMsg(el,LTx(["Алдымен n мәнін жаз.","Сначала впиши значение n.","First type the value of n."]),0);return;}
+   var mean=a.rows.reduce(function(s,r){return s+COLS[OKC].f(r);},0)/a.rows.length;a.nv=inp.value;save();
+   if(Math.abs(v-mean)<=0.07){labFin(k);labMsg(el,LTx(["✅ Дұрыс! n ≈ 1,5 — бұл шыныға тән мән.","✅ Верно! n ≈ 1,5 — типичное значение для стекла.","✅ Correct! n ≈ 1.5 is typical for glass."]),1);}
+   else labMsg(el,LTx(["Қайта есепте. Үш өлшемнің әрқайсысынан бірдей шығатын сан табу керек, содан орташа мәнін ал.","Пересчитай. Для каждого из трёх измерений должно получаться одно и то же число — возьми среднее.","Recalculate. Each of the three measurements should give the same number — take the average."]),0);return;}
+  var i=+w;if(i==a.s+1){a.s=i;save();build();labMsg(el,[LTx(["Керемет! Пластина қағазда, контуры сызылды.","Отлично! Пластина на бумаге, контур обведён.","Great! The plate is on the paper and its outline is drawn."]),LTx(["Нормаль — шекараға перпендикуляр сызық. Бұрыштар содан өлшенеді.","Нормаль — перпендикуляр к границе. Углы меряют от неё.","The normal is perpendicular to the boundary. Angles are measured from it."]),LTx(["Қызыл сызық — сәуле. Жүгірткімен түсу бұрышын өзгертіп көр.","Красная линия — луч. Попробуй менять угол падения ползунком.","The red line is the ray. Try changing the angle of incidence with the slider."]),LTx(["Енді β бұрышы көрінеді. Әр түрлі α үшін өлшеп, кестеге жаз.","Теперь виден угол β. Измерь для разных α и запиши в таблицу.","Now you can see the angle β. Measure for different α and record in the table."])][i-1],1);}
+  else if(i>a.s+1)labMsg(el,LTx(["Асықпа! Алдымен «"+LB[a.s]+"» қадамын орында.","Не спеши! Сначала выполни шаг «"+LB[a.s]+"».","Not so fast! First do the step “"+LB[a.s]+"”."]),0);};
+ el.oninput=function(e){if(lock||!e.target.matches('input[type=range]'))return;a.al=+e.target.value;save();paint();};
+}
+/* ---- №11 З/Ж: оптикалық скамья, линза заңдылығын өзің тап (формула берілмейді) ---- */
+function benchMath(d,s){var F=16,f=d>F?d*F/(d-F):null;return {f:f,s:s,sharp:f!=null&&Math.abs(f-s)<=1.2};}
+function mountBench(el,k){
+ var a=labA(k),lock=!!a.chk,S=3.4,X0=40;if(a.p==null)a.p=0;if(a.d==null)a.d=50;if(a.sc==null)a.sc=90;if(!a.rows)a.rows=[];
+ var NM=[LTx(["💡 Шам","💡 Лампа","💡 Lamp"]),LTx(["📄 Зат (тесігі бар қағаз)","📄 Предмет (бумага с отверстием)","📄 Object (paper with a hole)"]),LTx(["🔍 Линза","🔍 Линза","🔍 Lens"]),LTx(["🖥️ Экран","🖥️ Экран","🖥️ Screen"])];
+ var COLS=[{n:'d + f',f:function(r){return r[0]+r[1];},dg:0},{n:'d − f',f:function(r){return r[0]-r[1];},dg:0},{n:'d · f',f:function(r){return r[0]*r[1];},dg:0},{n:'d : f',f:function(r){return r[0]/r[1];},dg:2},{n:'1/d + 1/f',f:function(r){return 1/r[0]+1/r[1];},dg:3}],OKC=4;
+ function paint(){
+  var d=+a.d,sc=+a.sc,fs=sc-d,m=benchMath(d,fs),s='<defs><filter id="lbf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur id="lbg" stdDeviation="0"/></filter></defs>'+lsGrid();
+  s+='<rect x="30" y="196" width="360" height="10" fill="#c9a66b" stroke="#8a6d3b"/>';for(var i=0;i<=100;i+=10){var x=X0+i*S;s+=lsL(x,196,x,206,'#5a4520',1)+lsT(x-(i>=100?8:(i>0?6:2)),219,i,9,'#5a4520',600);}
+  s+=lsT(300,238,LTx(["см","см","cm"]),10,'#5a4520')+lsL(30,125,392,125,'#999',1,'4 3');
+  if(a.p>=1)s+='<circle cx="18" cy="125" r="10" fill="#ffd34d" stroke="#e0a800" stroke-width="2"/>'+lsL(18,108,18,100,'#e0a800',2)+lsL(6,112,0,106,'#e0a800',2)+lsL(30,112,36,106,'#e0a800',2);
+  if(a.p>=2)s+=lsL(X0,125,X0,103,'#e5484d',4)+'<path d="M'+(X0-5)+' 108L'+X0+' 98L'+(X0+5)+' 108z" fill="#e5484d"/>';
+  var xs=X0+sc*S,xl=X0+d*S;
+  if(a.p>=4)s+='<rect x="'+xs+'" y="55" width="8" height="140" rx="2" fill="#dfe6ee" stroke="#6b7a8c" stroke-width="2"/>';
+  if(a.p>=3){s+='<ellipse cx="'+xl+'" cy="125" rx="6" ry="46" fill="#8ecae6" fill-opacity=".6" stroke="#2f80ed" stroke-width="2"/>';
+   if(m.f!=null&&a.p>=2){var xi=xl+m.f*S,yi=125+22*m.f/d,ep=a.p>=4?xs:Math.min(xi,392);
+    [-40,40].forEach(function(h){var t=Math.min(1,(ep-xl)/(xi-xl));s+=lsL(X0,103,xl,125+h,'#f2994a',1.5)+lsL(xl,125+h,(xl+(xi-xl)*t).toFixed(1),(125+h+(yi-125-h)*t).toFixed(1),'#f2994a',1.5);});}
+   else if(a.p>=2)s+=lsT(Math.max(60,xl-20),70,LTx(["d < F: кескін жоқ","d < F: изображения нет","d < F: no image"]),11,'#d64545');}
+  if(a.p>=4&&m.f!=null){var hi=Math.min(60,22*m.f/d),bl=Math.abs(m.f-fs);s+='<g filter="url(#lbf)" opacity="'+(Math.max(.35,1-bl/60)).toFixed(2)+'">'+lsL(xs,125,xs,125+hi,'#e5484d',4)+'<path d="M'+(xs-5)+' '+(125+hi-8)+'L'+xs+' '+(125+hi+2)+'L'+(xs+5)+' '+(125+hi-8)+'z" fill="#e5484d"/></g>';}
+  if(a.p>=3)s+=lsL(X0,160,xl,160,'#2f80ed',2)+lsT((X0+xl)/2-4,154,'d',13,'#1d63c9');
+  if(a.p>=4)s+=lsL(xl,176,xs,176,'#d97706',2)+lsT((xl+xs)/2-4,190,'f',13,'#b45309');
+  el.querySelector('svg').innerHTML=s;var g=el.querySelector('#lbg');if(g)g.setAttribute('stdDeviation',Math.min(7,Math.abs((m.f==null?60:m.f)-fs)*0.3).toFixed(2));
+  var r=el.querySelector('.lrd');if(r)r.innerHTML='d = <b>'+d+'</b> '+LTx(["см","см","cm"])+' · f = <b>'+fs+'</b> '+LTx(["см","см","cm"])+(m.sharp?' ✅ '+LTx(["кескін анық!","изображение чёткое!","the image is sharp!"]):'');}
+ function build(){
+  var h='<svg viewBox="0 0 400 250" role="img" aria-label="optical bench"></svg>',n=a.rows.length,U=LTx(["см","см","cm"]);
+  if(a.p<4){h+='<div class="ecn">👆 '+LTx(["Жарық көзінен экранға қарай ретімен қой:","Ставь по порядку от источника света к экрану:","Place in order from the light source to the screen:"])+'</div><div class="ecb">';
+   [2,3,0,1].forEach(function(i){if(i>=a.p)h+=labBtn('p'+i,NM[i],lock,'');});h+='</div>';}
+  else{var off=(lock||n>=3);
+   h+='<label class="l10l">'+LTx(["Линзаның орны","Положение линзы","Lens position"])+' <input type="range" data-bs="d" min="10" max="90" step="1" value="'+a.d+'"'+(off?' disabled':'')+'></label><label class="l10l">'+LTx(["Экранның орны","Положение экрана","Screen position"])+' <input type="range" data-bs="s" min="20" max="100" step="1" value="'+a.sc+'"'+(off?' disabled':'')+'></label><div class="lrd"></div><div class="ecb">'+labBtn('rec','📸 '+LTx(["Кескін анық — кестеге жаз","Изображение чёткое — записать","Image is sharp — record"]),off)+'</div>';
+   if(n){var hd=['№','d, '+U,'f, '+U],rw=a.rows.map(function(r,j){return [j+1,r[0],r[1]];});
+    h+=labTbl(hd,rw,-1);}
+   if(n<3)h+='<div class="ecn">📝 '+LTx(["Линза мен экранды әр түрлі орынға қойып, 3 анық кескінді кестеге жаз (қазір: "+n+" / 3).","Ставь линзу и экран в разные места и запиши 3 чётких изображения (сейчас: "+n+" / 3).","Place the lens and screen at different positions and record 3 sharp images (now: "+n+" / 3)."])+'</div>';
+   else h+='<div class="lcalc">'+LTx(["Кестедегі өлшемдер бойынша линзаның фокус аралығын (F) және оптикалық күшін (D) өзің есепте:","По измерениям из таблицы сам вычисли фокусное расстояние (F) и оптическую силу (D) линзы:","Using the measurements in the table, calculate the focal length (F) and optical power (D) of the lens yourself:"])+'<br>F = <input type="number" step="0.1" inputmode="decimal" class="lf" value="'+(a.fv!=null?a.fv:'')+'"'+(lock?' disabled':'')+'> '+U+' &nbsp; D = <input type="number" step="0.1" inputmode="decimal" class="ld" value="'+(a.dv!=null?a.dv:'')+'"'+(lock?' disabled':'')+'> '+LTx(["дптр (1 дптр = 1/м)","дптр (1 дптр = 1/м)","D (1 D = 1/m)"])+' '+labBtn('ok','✔ OK',lock)+'</div>';}
+  h+='<div class="ecr"></div><div class="ecn">'+LTx(["Кескін бұлыңғыр болса — линза мен экранды ақырын жылжыта бер. 3 анық кескінді өлшеп, кестеге жаз да, F пен D-ны өзің есепте.","Если изображение размыто — понемногу двигай линзу и экран. Запиши 3 чётких изображения в таблицу и вычисли F и D сам.","If the image is blurry, slowly move the lens and the screen. Record 3 sharp images in the table and calculate F and D yourself."])+'</div>';
+  el.innerHTML=h;if(a.p>=4)paint();else paint();if(a.done)labMsg(el,LTx(["✅ Тамаша! F = 16 см, D ≈ 6,25 дптр. Енді «Тексеру» батырмасын бас.","✅ Отлично! F = 16 см, D ≈ 6,25 дптр. Теперь нажми «Тексеру».","✅ Great! F = 16 cm, D ≈ 6.25 D. Now press Check."]),1);}
+ build();
+ el.onclick=function(e){var b=e.target.closest('[data-lsa]');if(!b||lock)return;var w=b.dataset.lsa;
+  if(w[0]=='p'){var i=+w.slice(1);if(i==a.p){a.p++;save();build();labMsg(el,a.p<4?LTx(["Дұрыс! Келесіні қой.","Верно! Ставь следующее.","Right! Place the next one."]):LTx(["Скамья дайын! Линза мен экранды жылжытып, анық кескін ал.","Скамья готова! Двигай линзу и экран и получи чёткое изображение.","The bench is ready! Move the lens and screen to get a sharp image."]),1);}
+   else labMsg(el,LTx(["Бұл орын емес. Жарық шамнан шығады, зат арқылы өтіп, линзаға, содан соң экранға түседі.","Не то место. Свет идёт от лампы через предмет к линзе и потом на экран.","Not this one. Light goes from the lamp through the object to the lens and then to the screen."]),0);return;}
+  if(w=='rec'){var d=+a.d,fs=a.sc-d,m=benchMath(d,fs);
+   if(!m.sharp){labMsg(el,LTx(["Кескін әлі анық емес. Линза мен экранды баяу жылжыт.","Изображение ещё не чёткое. Двигай линзу и экран медленнее.","The image is not sharp yet. Move the lens and screen more slowly."]),0);return;}
+   if(a.rows.some(function(r){return Math.abs(r[0]-d)<4;})){labMsg(el,LTx(["Бұл орынға жақын өлшем бар. Линзаны басқа жерге қой.","Рядом уже есть такое измерение. Поставь линзу в другое место.","A similar measurement exists. Put the lens somewhere else."]),0);return;}
+   a.rows.push([d,fs]);save();build();labMsg(el,a.rows.length>=3?LTx(["Үш өлшем жазылды! Енді F пен D-ны өзің есепте.","Три измерения записаны! Теперь вычисли F и D сам.","Three measurements saved! Now calculate F and D yourself."]):LTx(["Жазылды! Линзаны басқа орынға қойып, келесі анық кескінді тап.","Записано! Поставь линзу в другое место и найди следующее чёткое изображение.","Saved! Move the lens elsewhere and find the next sharp image."]),1);return;}
+  if(w=='ok'){var f=lsNum(el.querySelector('.lf').value),dd=lsNum(el.querySelector('.ld').value);a.fv=el.querySelector('.lf').value;a.dv=el.querySelector('.ld').value;save();
+   if(isNaN(f)||isNaN(dd)){labMsg(el,LTx(["F мен D екеуін де жаз.","Впиши и F, и D.","Enter both F and D."]),0);return;}
+   var Fx=1/(a.rows.reduce(function(t,r){return t+1/r[0]+1/r[1];},0)/a.rows.length);if(Math.abs(f-Fx)>1.2){labMsg(el,LTx(["F дұрыс емес. Үш өлшемнің әрқайсысынан бірдей шығатын шаманы тауып, оны фокус аралығымен байланыстыр.","F неверно. Найди величину, которая получается одинаковой во всех трёх измерениях, и свяжи её с фокусным расстоянием.","F is not right. Find the quantity that comes out the same in all three measurements and relate it to the focal length."]),0);return;}
+   if(Math.abs(dd-100/f)>0.3){labMsg(el,LTx(["D-ны қайта қара: бірлігі 1/м, сондықтан F-ті метрмен алу керек (см → м).","Проверь D: единица 1/м, значит F нужно взять в метрах (см → м).","Check D: the unit is 1/m, so F must be in metres (cm → m)."]),0);return;}
+   labFin(k);labMsg(el,LTx(["✅ Дұрыс! F = 16 см, D ≈ 6,25 дптр.","✅ Верно! F = 16 см, D ≈ 6,25 дптр.","✅ Correct! F = 16 cm, D ≈ 6.25 D."]),1);}};
+ el.oninput=function(e){if(lock||!e.target.matches('input[data-bs]'))return;var v=+e.target.value;
+  if(e.target.dataset.bs=='d'){a.d=v;if(a.sc<a.d+5)a.sc=a.d+5;}else{a.sc=Math.max(v,a.d+5);}
+  var rs=el.querySelectorAll('input[data-bs]');if(rs.length==2){rs[0].value=a.d;rs[1].value=a.sc;}save();paint();};
+}
+/* ---- Перископ: айналарды өзің қой ---- */
+function periTrace(a1,a2){
+ var M=[{c:[240,50],a:a1},{c:[240,200],a:a2}],p=[385,50],d=[-1,0],pts=[[385,50]],hit=0,i;
+ for(i=0;i<2;i++){var m=[Math.cos(M[i].a*Math.PI/180),-Math.sin(M[i].a*Math.PI/180)],c=M[i].c,den=d[0]*(-m[1])-d[1]*(-m[0]);
+  if(Math.abs(den)<1e-6)break;
+  var wx=c[0]-p[0],wy=c[1]-p[1],t=(wx*(-m[1])-wy*(-m[0]))/den;if(t<1e-6)break;
+  var q=[p[0]+d[0]*t,p[1]+d[1]*t];if(Math.abs((q[0]-c[0])*m[0]+(q[1]-c[1])*m[1])>24)break;
+  var dm=d[0]*m[0]+d[1]*m[1];d=[2*dm*m[0]-d[0],2*dm*m[1]-d[1]];p=q;pts.push(q);hit++;}
+ var tm=1e9;if(d[0]>1e-6)tm=Math.min(tm,(400-p[0])/d[0]);if(d[0]<-1e-6)tm=Math.min(tm,(0-p[0])/d[0]);if(d[1]>1e-6)tm=Math.min(tm,(250-p[1])/d[1]);if(d[1]<-1e-6)tm=Math.min(tm,(0-p[1])/d[1]);
+ pts.push([p[0]+d[0]*tm,p[1]+d[1]*tm]);
+ var ok=false;if(hit==2&&d[0]<-0.2){var y=p[1]+d[1]*((90-p[0])/d[0]);ok=Math.abs(y-200)<=9;}
+ return {pts:pts,ok:ok,hit:hit};}
+function mountPeri(el,k){
+ var a=labA(k),lock=!!a.chk;if(a.pc==null)a.pc=0;if(a.m1==null){a.m1=90;a.m2=90;}
+ function paint(){
+  var tr=periTrace(a.m1,a.m2),s=lsGrid();
+  s+='<rect x="212" y="30" width="56" height="190" rx="4" fill="#eef2ff" stroke="#667" stroke-width="3"/><rect x="264" y="38" width="8" height="24" fill="#fffef6"/><rect x="208" y="188" width="8" height="24" fill="#fffef6"/>';
+  s+='<text x="350" y="42" font-size="30">🌳</text><text x="40" y="215" font-size="30">👁️</text>'+lsT(300,24,LTx(["зат","предмет","object"]),11,'#333')+lsT(40,238,LTx(["көз","глаз","eye"]),11,'#333');
+  var pts=tr.pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1);});s+='<path d="M'+pts.join('L')+'" fill="none" stroke="#e5484d" stroke-width="3" stroke-linejoin="round"/>';
+  [[240,50,a.m1],[240,200,a.m2]].forEach(function(M){var dx=24*Math.cos(M[2]*Math.PI/180),dy=-24*Math.sin(M[2]*Math.PI/180);s+=lsL(M[0]-dx,M[1]-dy,M[0]+dx,M[1]+dy,'#2d3748',6)+lsL(M[0]-dx,M[1]-dy,M[0]+dx,M[1]+dy,'#9fd3f5',2.5);});
+  s+=lsT(246,42,'1',12,'#2d3748')+lsT(246,226,'2',12,'#2d3748');
+  el.querySelector('svg').innerHTML=s;
+  var v=el.querySelectorAll('.lpv');if(v.length){v[0].textContent=a.m1;v[1].textContent=a.m2;}
+  if(a.pc&&tr.ok){if(!a.done){labFin(k);}labMsg(el,LTx(["✅ Сәуле көзге жетті! Екі айна да 45° бұрышта тұр. Енді «Тексеру» батырмасын бас.","✅ Луч дошёл до глаза! Оба зеркала стоят под 45°. Теперь нажми «Тексеру».","✅ The ray reaches the eye! Both mirrors are at 45°. Now press Check."]),1);}
+  else if(a.pc&&!lock)labMsg(el,LTx(["Сәуле көзге жетпеді. Айналарды бұра беріп көр.","Луч не дошёл до глаза. Попробуй повернуть зеркала.","The ray does not reach the eye. Try turning the mirrors."]),0);}
+ function build(){
+  var h='<svg viewBox="0 0 400 250" role="img" aria-label="periscope"></svg>';
+  if(!a.pc){h+='<div class="ecn">👆 '+LTx(["Перископқа қандай бөлшектер керек?","Какие детали нужны перископу?","Which parts does a periscope need?"])+'</div><div class="ecb">'+labBtn('c1',LTx(["Екі жазық айна","Два плоских зеркала","Two flat mirrors"]),lock)+labBtn('c2',LTx(["Жинағыш линза","Собирающая линза","Converging lens"]),lock)+labBtn('c3',LTx(["Бір ойыс айна","Одно вогнутое зеркало","One concave mirror"]),lock)+'</div>';}
+  else h+='<div class="ecn">✅ '+LTx(["Екі жазық айна дұрыс. Енді әр айнаның еңкеюін өзгерт:","Два плоских зеркала — верно. Теперь меняй наклон каждого зеркала:","Two flat mirrors — correct. Now change the tilt of each mirror:"])+'</div>'+
+   '<label class="l10l">'+LTx(["Жоғарғы айна","Верхнее зеркало","Upper mirror"])+' <b class="lpv">'+a.m1+'</b>° <input type="range" min="0" max="180" step="5" data-pm="1" value="'+a.m1+'"'+(lock?' disabled':'')+'></label><label class="l10l">'+LTx(["Төменгі айна","Нижнее зеркало","Lower mirror"])+' <b class="lpv">'+a.m2+'</b>° <input type="range" min="0" max="180" step="5" data-pm="2" value="'+a.m2+'"'+(lock?' disabled':'')+'></label>';
+  h+='<div class="ecr"></div><div class="ecn">'+LTx(["Мақсат: ағаштан шыққан сәуле екі айнадан шағылып, көзге түсуі керек. Айнаның бұрышы көлбеу сызықтың көлденеңмен жасайтын бұрышы.","Цель: луч от дерева должен отразиться от двух зеркал и попасть в глаз. Угол зеркала — угол наклона линии к горизонтали.","Goal: the ray from the tree must reflect off two mirrors and reach the eye. The mirror angle is the tilt of its line from the horizontal."])+'</div>';
+  el.innerHTML=h;paint();if(a.done)labMsg(el,LTx(["✅ Сәуле көзге жетті! Енді «Тексеру» батырмасын бас.","✅ Луч дошёл до глаза! Теперь нажми «Тексеру».","✅ The ray reaches the eye! Now press Check."]),1);}
+ build();
+ el.onclick=function(e){var b=e.target.closest('[data-lsa]');if(!b||lock)return;var w=b.dataset.lsa;
+  if(w=='c1'){a.pc=1;save();build();labMsg(el,LTx(["Дұрыс! Жазық айна сәуленің бағытын ғана өзгертеді.","Верно! Плоское зеркало только меняет направление луча.","Right! A flat mirror only changes the direction of the ray."]),1);}
+  else labMsg(el,LTx(["Олай емес. Перископ сәулені бұру үшін жазық айналарды қолданады; линза мен ойыс айна кескінді өзгертер еді.","Не так. Перископ поворачивает луч плоскими зеркалами; линза и вогнутое зеркало изменили бы изображение.","Not quite. A periscope turns the ray with flat mirrors; a lens or concave mirror would change the image."]),0);};
+ el.oninput=function(e){if(lock||!e.target.matches('input[data-pm]'))return;a[e.target.dataset.pm=='1'?'m1':'m2']=+e.target.value;save();paint();};
+}
+function mountLabs(){document.querySelectorAll('.lsim').forEach(function(el){var k=el.dataset.lk,w=el.dataset.sim;try{if(w=='lab10')mountLab10(el,k);else if(w=='bench')mountBench(el,k);else if(w=='peri')mountPeri(el,k);}catch(e){console.error(e);}});}
+
+function mountAll(){try{mountShadow();}catch(e){console.error(e);}try{mountLabs();}catch(e){console.error(e);}try{mountEcl();}catch(e){console.error(e);}}
+var R1=render;render=function(){R1();mountAll();};mountAll();
+window.__ecl={classify:classify,pos:pos,E:E};
+})();
+
+/* ===== v5: иллюстрации, соответствующие условиям задач ===== */
+(function(){
+var C='var(--tx)',MU='var(--mu)',RD='#e5484d',OR='#f2994a',BL='#2f80ed',GR='#1faa6b',PU='#8e44ec';
+var I=function(){return Math.max(0,["kk","ru","en"].indexOf(st.lang));},T=function(a){return a[I()];};
+var rad=Math.PI/180;
+function n(x){return (Math.round(x*100)/100+"").replace(".",",");}
+function U(k){return T({m:["м","м","m"],cm:["см","см","cm"],mm:["мм","мм","mm"],s:["с","с","s"],ms:["м/с","м/с","m/s"],d:["дптр","дптр","D"]}[k]);}
+function W(b,h){return '<svg viewBox="0 0 300 '+(h||175)+'" width="100%" role="img">'+b+'</svg>';}
+function l(a,b,c,d,col,w,da){return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+col+'" stroke-width="'+(w||1.6)+'"'+(da?' stroke-dasharray="'+da+'"':'')+'/>';}
+function t(x,y,s,col,an,fs){return '<text x="'+x+'" y="'+y+'" font-size="'+(fs||10.5)+'" font-weight="700" text-anchor="'+(an||'middle')+'" fill="'+(col||C)+'">'+s+'</text>';}
+function ah(a,b,c,d,col,w){var g=Math.atan2(d-b,c-a),h=7;return l(a,b,c,d,col,w||1.8)+'<polygon points="'+c+','+d+' '+(c-h*Math.cos(g-.4))+','+(d-h*Math.sin(g-.4))+' '+(c-h*Math.cos(g+.4))+','+(d-h*Math.sin(g+.4))+'" fill="'+col+'"/>';}
+function arc(cx,cy,r,a0,a1,col){var X=function(a){return (cx+r*Math.cos(a*rad)).toFixed(1)+' '+(cy-r*Math.sin(a*rad)).toFixed(1);};return '<path d="M'+X(a0)+' A'+r+' '+r+' 0 0 '+(a1>a0?0:1)+' '+X(a1)+'" fill="none" stroke="'+col+'" stroke-width="2"/>';}
+function dm(x1,x2,y,s,col){return l(x1,y,x2,y,col,1.4)+l(x1,y-4,x1,y+4,col,1.4)+l(x2,y-4,x2,y+4,col,1.4)+t((x1+x2)/2,y+12,s,col);}
+function AR(x,y,h,c){return ar(x,y,h,c);}
+function note(s){return t(150,172,s,MU,'middle',8.5);}
+var NOTE=function(){return note(T(["Сурет масштабсыз","Рисунок не в масштабе","Not to scale"]));};
+/* лампа и человек */
+function S_0C(){var m=U('m'),g=150,s='';
+ s+=l(0,g,300,g,C,2)+l(30,g,30,30,C,4)+'<circle cx="30" cy="25" r="8" fill="#f5c542" stroke="#e89b00" stroke-width="2"/>';
+ s+=l(150,g,150,114,'#999',5)+'<circle cx="150" cy="108" r="6" fill="#999" opacity=".7"/>'+l(30,30,201.4,g,OR,1,'4 3')+l(150,g+4,201.4,g+4,'#999',2,'3 2');
+ s+='<g><animateTransform attributeName="transform" type="translate" values="0 0;120 0;120 0" keyTimes="0;.8;1" dur="5s" repeatCount="indefinite"/><rect x="27" y="114" width="6" height="36" rx="3" fill="'+PU+'"/><circle cx="30" cy="108" r="6" fill="'+PU+'"/>'+t(40,112,'1,8 '+m,PU,'start')+'</g>';
+ s+=l(30,30,150,114,OR,1.8)+'<line x1="30" y1="30" x2="30" y2="30" stroke="'+OR+'"><animate attributeName="x2" values="30;201.4;201.4" keyTimes="0;.8;1" dur="5s" repeatCount="indefinite"/><animate attributeName="y2" values="30;150;150" keyTimes="0;.8;1" dur="5s" repeatCount="indefinite"/></line>';
+ s+='<line x1="30" y1="154" x2="30" y2="154" stroke="'+RD+'" stroke-width="4"><animate attributeName="x1" values="30;150;150" keyTimes="0;.8;1" dur="5s" repeatCount="indefinite"/><animate attributeName="x2" values="30;201.4;201.4" keyTimes="0;.8;1" dur="5s" repeatCount="indefinite"/></line>';
+ s+=t(14,90,'6 '+m,C,'middle')+t(90,166,'v = 1,5 '+U('ms')+', t = 4 '+U('s'),BL)+t(226,166,'l = ?',RD)+t(150,22,T(["Шам","Фонарь","Lamp"]),C)+NOTE().replace('y="172"','y="12"').replace('x="150"','x="255"');
+ return W(s);}
+/* тень: статика (h, l, L) */
+function SHS(h,ll,L,Hs,sc,o){var m=U('m'),g=150,x1=40,x2=110,hp=h*sc,sp=ll*sc,Sp=L*sc,Hp=Hs*sc,s='';
+ s+=l(0,g,300,g,C,2)+'<circle cx="24" cy="22" r="10" fill="#f5c542" stroke="#e89b00" stroke-width="2"/>';
+ s+='<polygon points="'+x1+','+g+' '+x1+','+(g-hp)+' '+(x1+sp)+','+g+'" fill="'+PU+'" opacity=".28"/><polygon points="'+x2+','+g+' '+x2+','+(g-Hp)+' '+(x2+Sp)+','+g+'" fill="'+GR+'" opacity=".25"/>';
+ s+=l(x1,g-hp,x1+sp,g,OR,1.6,'5 3')+l(x2,g-Hp,x2+Sp,g,OR,1.6,'5 3')+l(x1,g,x1,g-hp,PU,4)+l(x2,g,x2,g-Hp,'#8a5a2b',5)+'<ellipse cx="'+x2+'" cy="'+(g-Hp)+'" rx="'+(Hp*.2+4)+'" ry="'+(Hp*.22+3)+'" fill="'+GR+'" opacity=".8"/>';
+ s+=dm(x1,x1+sp,g+10,'l = '+n(ll)+' '+m,PU)+dm(x2,x2+Sp,g+10,'L = '+n(L)+' '+m,GR);
+ s+=t(x1-5,g-hp/2,'h = '+n(h)+' '+m,PU,'end')+t(x2-Hp*.2-8,g-Hp/2,'H = ?',GR,'end',12);
+ return W(s+t(150,12,T(["Күн сәулелері параллель","Лучи Солнца параллельны","Sun rays are parallel"]),MU,'middle',9));}
+function S_0S2(){return SHS(1,2,10,5,10);}
+function S_0S1(){var s='',m=T(["Таңертең","Утром","Morning"]),d=T(["Түсте","В полдень","Noon"]);
+ s+=l(0,150,300,150,C,2)+'<circle cx="30" cy="30" r="10" fill="#f5c542"/><circle cx="170" cy="22" r="10" fill="#f5c542"/>';
+ s+=l(60,150,60,90,'#8a5a2b',5)+'<ellipse cx="60" cy="85" rx="14" ry="18" fill="'+GR+'" opacity=".8"/>'+l(60,150,152,150,'#555',5)+l(30,40,152,150,OR,1.2,'5 3');
+ s+=l(200,150,200,90,'#8a5a2b',5)+'<ellipse cx="200" cy="85" rx="14" ry="18" fill="'+GR+'" opacity=".8"/>'+l(200,150,224,150,'#555',5)+l(170,32,224,150,OR,1.2,'5 3');
+ return W(s+t(60,168,m+': '+T(["көлеңке ұзын","тень длинная","long shadow"]),C)+t(215,168,d+': '+T(["көлеңке қысқа","тень короткая","short shadow"]),C));}
+/* плоское зеркало 1B */
+function S_1B(){var s='',ox=150,oy=125,a=60,L=100,sx=ox-L*Math.sin(a*rad),sy=oy-L*Math.cos(a*rad);
+ s+=l(30,oy,270,oy,C,5)+l(ox,25,ox,oy,MU,1.2,'4 3')+t(ox+8,32,'N',MU,'start')+ah(sx,sy,ox,oy,RD)+ah(ox,oy,2*ox-sx,sy,GR);
+ s+=arc(ox,oy,38,150,180,BL)+t(ox-62,oy-12,'30°',BL)+arc(ox,oy,56,30,150,PU)+t(ox,oy-62,T(["γ = ?","γ = ?","γ = ?"]),PU);
+ return W(s+t(70,60,T(["түскен","падающий","incident"]),RD)+t(232,60,T(["шағылған","отражённый","reflected"]),GR)+t(150,150,T(["Айна жазықтығы мен сәуле – 30°","Угол луча с плоскостью зеркала 30°","30° between ray and mirror"]),MU,'middle',9));}
+/* два зеркала 1C */
+function S_1C(){var O=[50,150],am=70*rad,u=[Math.cos(am),-Math.sin(am)],r=85,P=[O[0]+r*u[0],O[1]+r*u[1]],d=[-1,0],k=2*(d[0]*u[0]+d[1]*u[1]),d2=[k*u[0]-d[0],k*u[1]-d[1]],tt=(150-P[1])/d2[1],Q=[P[0]+tt*d2[0],150],s='';
+ s+=l(O[0],O[1],270,150,C,5)+l(O[0],O[1],O[0]+130*u[0],O[1]+130*u[1],C,5)+ah(250,P[1],P[0],P[1],RD)+ah(P[0],P[1],Q[0],Q[1],GR);
+ s+=arc(O[0],O[1],30,0,70,BL)+t(O[0]+44,O[1]-22,'70°',BL)+l(Q[0],Q[1],Q[0],Q[1]-50,MU,1.2,'4 3')+t(Q[0]+10,Q[1]-38,'N',MU,'start')+t(Q[0]-22,Q[1]-18,'α = ?',RD);
+ return W(s+t(255,P[1]-8,T(["1-айнаға параллель","∥ 1-му зеркалу","∥ mirror 1"]),RD,'end',9)+t(265,168,T(["1-айна","зеркало 1","mirror 1"]),C,'end',9)+t(O[0]+60,45,T(["2-айна","зеркало 2","mirror 2"]),C,'start',9));}
+/* вогнутое зеркало */
+function MIR(F,d,sc,o){var xe=275,y0=100,f=1/(1/F-1/d),xo=xe-d*sc,xi=xe-f*sc,xf=xe-F*sc,ho=o.h||14,hi=ho*f/d,s='';
+ s+=l(8,y0,xe,y0,MU,1,'4 3')+'<path d="M'+(xe-9)+' 28 Q'+(xe+10)+' '+y0+' '+(xe-9)+' 172" fill="none" stroke="'+BL+'" stroke-width="5"/>';
+ s+=l(xe,y0-ho,xi,y0+hi,OR,1.5)+l(xo,y0-ho,xe,y0-ho,OR,1.5)+l(xo,y0-ho,xe,y0,OR,1.5)+l(xe,y0,xi,y0+hi,OR,1.5);
+ s+=AR(xo,y0,ho,RD)+AR(xi,y0,-hi,GR);
+ if(o.F)s+=l(xf,y0-4,xf,y0+4,C,2)+t(xf,y0+15,o.F,C);
+ s+=t(xe,22,T(["Ойыс айна","Вогнутое зеркало","Concave mirror"]),BL,'end',9)+t(xo,y0-ho-6,T(["зат","предмет","object"]),RD);
+ if(o.d)s+=dm(xo,xe,134,o.d,RD);if(o.f)s+=dm(xi,xe,152,o.f,GR);if(o.g)s+=dm(xi,xo,134,o.g,PU);
+ return W(s+(o.n||''));}
+function S_2B(){return MIR(12,20,4,{F:'F = 12 '+U('cm'),d:'d = 20 '+U('cm'),f:'f = ?'});}
+function S_2C(){return MIR(30,45,2,{h:12,g:'45 '+U('cm'),n:t(150,168,'Γ = 2,   F = ?',PU)});}
+function S_2S2(){var xe=275,y0=100,s='',R=20,sc=7;s+=l(8,y0,xe,y0,MU,1,'4 3')+'<path d="M'+(xe-9)+' 28 Q'+(xe+10)+' '+y0+' '+(xe-9)+' 172" fill="none" stroke="'+BL+'" stroke-width="5"/>';
+ s+='<circle cx="'+(xe-R*sc)+'" cy="'+y0+'" r="3" fill="'+PU+'"/>'+t(xe-R*sc,y0-8,'C',PU)+t(xe-R*sc/2,y0-8,'F = ?',RD)+l(xe-R*sc/2,y0-3,xe-R*sc/2,y0+3,RD,2)+dm(xe-R*sc,xe,134,'R = 20 '+U('cm'),PU);return W(s);}
+/* линза */
+function LENS(F,d,sc,o){var y0=o.y0||100,xl=o.xl||20+d*sc,f=1/(1/F-1/d),xo=xl-d*sc,xi=xl+f*sc,ho=o.h||14,hi=ho*f/d,hh=o.hh||60,s='';
+ s+=l(5,y0,295,y0,MU,1,'4 3')+ah(xl,y0+hh,xl,y0-hh,BL,3)+ah(xl,y0-hh,xl,y0+hh,BL,3);
+ s+=l(xo,y0-ho,xl,y0-ho,OR,1.5)+l(xl,y0-ho,xi,y0+hi,OR,1.5)+l(xo,y0-ho,xi,y0+hi,OR,1.5);
+ s+=AR(xo,y0,ho,RD)+AR(xi,y0,-hi,GR);
+ if(o.F){s+=l(xl-F*sc,y0-3,xl-F*sc,y0+3,C,2)+l(xl+F*sc,y0-3,xl+F*sc,y0+3,C,2)+t(xl-F*sc,y0+14,'F',C)+t(xl+F*sc,y0+14,'F',C);}
+ if(o.G)s+=t(xi+(o.gx||0),y0+hi+14,o.G,GR);
+ if(o.d)s+=dm(xo,xl,y0+o.dy,o.d,RD);if(o.f)s+=dm(xl,xi,y0+o.dy+(o.dy2||0),o.f,GR);
+ return s;}
+function S_6B(){return W(LENS(10,15,4,{F:1,d:'d = 15 '+U('cm'),f:'f = ?',dy:44,dy2:0}).replace('</svg>','')+t(150,22,'F = 10 '+U('cm'),C));}
+function S_6C(){var p=function(d,f,y,G,dd){return LENS(30,d,1.25,{xl:80,y0:y,h:5,hh:32,F:0,G:G}).replace(/<line[^>]*stroke-dasharray="4 3"\/>/,'');};
+ var a=LENS(30,45,1.25,{xl:80,y0:45,h:5,hh:34,G:'Γ₁ = 2'}),b=LENS(30,40,1.25,{xl:80,y0:130,h:5,hh:34,G:'Γ₂ = 3'});
+ return W(a+b+t(285,92,T(["1-жағдай","Случай 1","Case 1"]),C,'end',9)+t(285,170,T(["2-жағдай: зат 5 см жақын","Случай 2: предмет на 5 см ближе","Case 2: object 5 cm closer"]),C,'end',9)+t(285,18,'F = ?',RD,'end',11));}
+function S_7B(){return W(LENS(25,50,1.6,{xl:100,h:16,F:1,d:'d = f',dy:40}).replace(/$/,'')+dm(20,180,160,T(["Зат – экран: 100 см","Предмет – экран: 100 см","Object–screen: 100 cm"]),PU)+l(180,60,180,140,C,3)+t(180,52,T(["экран","экран","screen"]),C)+t(100,28,'F = ?',RD),175);}
+function S_7C(){var x0=30,x1=270,sc=2.4,la=x0+20*sc,lb=x0+80*sc,s='',y0=90;
+ s+=l(10,y0,290,y0,MU,1,'4 3')+AR(x0,y0,18,RD)+l(x1,40,x1,140,C,3)+t(x1,34,T(["экран","экран","screen"]),C)+t(x0,y0+14,T(["зат","предмет","object"]),RD);
+ s+=l(la,y0-40,la,y0+40,BL,3,'5 3')+l(lb,y0-40,lb,y0+40,BL,3)+t(la,y0-46,T(["1-орын","положение 1","position 1"]),BL,'middle',9)+t(lb,y0-46,T(["2-орын","положение 2","position 2"]),BL,'middle',9);
+ s+=dm(la,lb,y0+34,'l = 60 '+U('cm'),PU)+dm(x0,x1,y0+54,'L = 100 '+U('cm'),GR)+t(150,170,T(["Екі орында да кескін айқын: D = ?","В обоих положениях изображение чёткое: D = ?","Sharp image in both positions: D = ?"]),RD,'middle',9.5);
+ return W(s);}
+/* преломление */
+function S_4B(){var s='',oy=95,ox=150,a=30;
+ s+='<rect x="0" y="'+oy+'" width="300" height="80" fill="'+BL+'" opacity=".2"/>'+l(0,oy,300,oy,C,2)+l(ox,10,ox,170,MU,1.2,'4 3')+t(ox+8,20,'N',MU,'start');
+ s+=ah(ox-85*Math.sin(a*rad),oy+85*Math.cos(a*rad),ox,oy,RD)+l(ox,oy,ox+70*Math.sin(a*rad),oy+70*Math.cos(a*rad),RD,1.2,'3 3');
+ s+=ah(ox,oy,ox+90,oy,GR)+arc(ox,oy,30,-60,-90,PU)+t(ox-34,oy+38,'α₀ = ?',RD)+t(ox+70,oy-8,'β = 90°',GR)+t(230,40,T(["ауа n = 1","воздух n = 1","air n = 1"]),C)+t(230,130,'n = 2',BL,'middle',12);
+ return W(s+t(150,168,T(["Шектік бұрышта сыну бұрышы 90°","При предельном угле луч идёт вдоль границы","At the limiting angle the ray runs along the boundary"]),MU,'middle',8.5));}
+function S_3C(){var s='',ox=150,y1=70,y2=105,A=30*rad,g=Math.asin(.5/1.5),b=Math.asin(.5/1.33);
+ s+='<rect x="0" y="'+y1+'" width="300" height="'+(y2-y1)+'" fill="#7fc8e8" opacity=".5"/><rect x="0" y="'+y2+'" width="300" height="70" fill="'+BL+'" opacity=".25"/>'+l(0,y1,300,y1,C,1.5)+l(0,y2,300,y2,C,1.5);
+ var p0=[ox-50-(y1-10)*Math.tan(A),10],p1=[ox-50,y1],p2=[p1[0]+(y2-y1)*Math.tan(g),y2],p3=[p2[0]+60*Math.tan(b),y2+60];
+ s+=ah(p0[0],p0[1],p1[0],p1[1],RD)+l(p1[0],p1[1],p2[0],p2[1],OR,2)+ah(p2[0],p2[1],p3[0],p3[1],GR)+l(p1[0],y1-30,p1[0],y1+10,MU,1,'3 3');
+ return W(s+t(p1[0]-45,45,'α = 30°',RD)+t(p3[0]+10,150,'β = ?',GR,'start')+t(250,30,T(["ауа n = 1","воздух n = 1","air n = 1"]),C)+t(250,92,T(["шыны n = 1,5","стекло n = 1,5","glass n = 1.5"]),C)+t(250,130,T(["су n = 1,33","вода n = 1,33","water n = 1.33"]),C));}
+function S_3S2(){var s='';s+=l(0,100,300,100,MU,1,'4 3')+t(20,25,T(["Вакуум: c = 3·10⁸ м/с","Вакуум: c = 3·10⁸ м/с","Vacuum: c = 3·10⁸ m/s"]),C,'start')+ah(20,45,230,45,RD,3)+t(20,80,T(["Орта: v = 2·10⁸ м/с","Среда: v = 2·10⁸ м/с","Medium: v = 2·10⁸ m/s"]),C,'start')+ah(20,100,160,100,GR,3)+t(150,150,'n = c / v = ?',PU,'middle',14);return W(s);}
+function S_4C(){var s='',y1=55,y2=110,x0=75,x1=285,ym=(y1+y2)/2,th=36.87*rad,dx=(y2-y1)/Math.tan(th),A=64.2*rad;
+ s+='<rect x="'+x0+'" y="'+y1+'" width="'+(x1-x0)+'" height="'+(y2-y1)+'" fill="#f5c542" opacity=".3"/><rect x="'+x0+'" y="'+(y1-14)+'" width="'+(x1-x0)+'" height="14" fill="'+BL+'" opacity=".25"/><rect x="'+x0+'" y="'+y2+'" width="'+(x1-x0)+'" height="14" fill="'+BL+'" opacity=".25"/>'+l(x0,y1,x1,y1,C,1.2)+l(x0,y2,x1,y2,C,1.2)+l(x0,ym,x1,ym,MU,1,'4 3');
+ var pts=[[x0,ym]],x=x0,y=ym,dir=-1;y=y1;x=x0+(ym-y1)/Math.tan(th);pts.push([x,y1]);for(var i=0;i<3;i++){x+=dx;y=(i%2==0)?y2:y1;pts.push([x,y]);}
+ s+=ah(x0-65*Math.cos(A),ym+65*Math.sin(A),x0,ym,RD);for(var j=0;j<pts.length-1;j++)s+=l(pts[j][0],pts[j][1],pts[j+1][0],pts[j+1][1],GR,2);
+ return W(s+t(x0-30,ym-8,'α = ?',RD)+t(210,y1-20,T(["қабық n₂ = 1,2","оболочка n₂ = 1,2","cladding n₂ = 1.2"]),C)+t(215,142,T(["өзек n₁ = 1,5","сердцевина n₁ = 1,5","core n₁ = 1.5"]),C,'middle',9.5)+t(40,40,T(["ауа","воздух","air"]),MU)+t(150,168,T(["Жарық қабықтың шекарасында толық шағылады","На границе с оболочкой — полное отражение","Total reflection at the cladding boundary"]),MU,'middle',8.5));}
+function S_5C(){var s='',oy=85,ox=95,al=[39.8,50.4,60.5],cols=[RD,OR,PU];
+ s+='<rect x="0" y="'+oy+'" width="190" height="90" fill="'+BL+'" opacity=".2"/>'+l(0,oy,190,oy,C,2)+l(ox,15,ox,170,MU,1.2,'4 3');
+ al.forEach(function(a,i){var A=a*rad,B=Math.asin(Math.sin(A)/1.52);s+=l(ox-70*Math.sin(A),oy-70*Math.cos(A),ox,oy,cols[i],1.6)+l(ox,oy,ox+70*Math.sin(B),oy+70*Math.cos(B),cols[i],1.6)+t(ox-70*Math.sin(A)-4,oy-70*Math.cos(A)-3,String(i+1),cols[i]);});
+ var rows=[['0,64','0,43'],['0,77','0,50'],['0,87','0,56']];
+ s+=t(245,28,'sinα / sinβ',C,'middle',10);rows.forEach(function(r,i){s+=t(245,50+i*22,(i+1)+': '+r[0]+' / '+r[1],cols[i],'middle',10.5);});
+ return W(s+t(245,130,'n = ?, Δn = ?, ε = ?',RD,'middle',10)+t(40,20,T(["ауа","воздух","air"]),MU)+t(40,160,T(["шыны","стекло","glass"]),MU));}
+/* глаз */
+function S_8B(){var s='',y=88,ex=250,lx=222,fx=48;
+ s+='<ellipse cx="'+(ex+8)+'" cy="'+y+'" rx="30" ry="28" fill="#fff" stroke="'+C+'" stroke-width="2"/><circle cx="'+(ex+14)+'" cy="'+y+'" r="8" fill="'+BL+'"/>'+ah(lx,y-40,lx,y+40,PU,3)+ah(lx,y+40,lx,y-40,PU,3);
+ [-22,0,22].forEach(function(o){s+=l(5,y+o,lx,y+o,RD,1.4)+l(lx,y+o,ex+4,y+o*0.35,GR,1.4)+l(lx,y+o,fx,y,MU,1,'3 3');});
+ s+='<circle cx="'+fx+'" cy="'+y+'" r="4" fill="'+OR+'"/>'+dm(fx,lx,y+52,'50 '+U('cm'),OR)+t(fx,y-12,T(["дәл көру шегі","дальняя точка","far point"]),OR,'middle',9)+t(lx,60,'D = ?',PU,'end')+t(150,14,T(["алыстан келген параллель сәулелер","параллельные лучи издалека","parallel rays from far away"]),MU,'middle',9);
+ return W(s);}
+function S_8C(){var s='',y=70,lx=230,sc=3.3;
+ s+='<ellipse cx="262" cy="'+y+'" rx="25" ry="24" fill="#fff" stroke="'+C+'" stroke-width="2"/>'+ah(lx,y-34,lx,y+34,PU,3)+ah(lx,y+34,lx,y-34,PU,3)+l(5,y,lx,y,MU,1,'4 3');
+ var xf=lx-25*sc,xn=lx-10*sc;
+ s+=l(xf,y-6,xf,y+6,OR,2)+t(xf,y-12,T(["алыс","дальняя","far"]),OR,'middle',9)+l(xn,y-6,xn,y+6,GR,2)+t(xn,y-12,T(["жақын","ближняя","near"]),GR,'middle',9);
+ s+=dm(xf,lx,y+30,'25 '+U('cm'),OR)+dm(xn,lx,y+58,'10 '+U('cm'),GR)+AR(lx-60,y,14,RD)+t(lx-60,y+14,'d = ?',RD)+t(lx,16,T(["көзілдірік","очки","glasses"]),PU)+t(150,160,T(["Көзілдіріктегі кескін – жақын нүктеде (10 см)","Мнимое изображение — в ближней точке (10 см)","Virtual image at the near point (10 cm)"]),MU,'middle',9);
+ return W(s);}
+/* обскура и проектор */
+function S_9B(){var s='',y=88;
+ s+=AR(35,150,60,RD)+t(35,84,'H = 1,8 '+U('m'),RD)+'<rect x="170" y="45" width="110" height="85" fill="none" stroke="'+C+'" stroke-width="3"/>'+l(170,45,170,80,C,6)+l(170,96,170,130,C,6)+t(225,38,T(["камера-обскура","камера-обскура","pinhole camera"]),C);
+ s+=l(35,90,170,88,OR,1.4)+l(170,88,270,128,OR,1.4)+l(35,150,170,88,OR,1.4)+l(170,88,270,50,OR,1.4)+AR(270,128,-0,GR)+l(270,50,270,128,GR,4)+t(262,142,'h = ?',GR,'end')+dm(35,170,156,'6 '+U('m'),RD)+dm(170,270,150,'12 '+U('cm'),GR)+NOTE().replace('y="172"','y="14"').replace('x="150"','x="150"');
+ return W(s.replace('<line x1="270" y1="50" x2="270" y2="128"','<line x1="270" y1="50" x2="270" y2="128"'));}
+function S_9S2(){var s=S_9B();return s;}
+function S_9C(){var s='';
+ s+=l(5,88,295,88,MU,1,'4 3')+l(70,88,70,76,PU,5)+t(70,70,T(["слайд 36 мм","слайд 36 мм","slide 36 mm"]),PU)+ah(110,50,110,126,BL,3)+ah(110,126,110,50,BL,3)+t(110,44,T(["объектив F = ?","объектив F = ?","lens F = ?"]),BL)+l(250,18,250,158,C,4)+t(250,12,T(["экран","экран","screen"]),C);
+ s+=l(250,48,250,128,GR,5)+t(238,40,T(["1,2 м","1,2 м","1.2 m"]),GR,'end',10.5)+l(70,76,250,128,OR,1.3)+l(70,88,250,88,'none',0)+l(70,100,250,48,OR,1.3)+dm(110,250,150,'4 '+U('m'),GR);
+ return W(s+NOTE().replace('y="172"','y="12"'));}
+SC["0C"]=S_0C;SC["0S2"]=S_0S2;SC["0S1"]=S_0S1;SC["1B"]=S_1B;SC["1C"]=S_1C;SC["2B"]=S_2B;SC["2C"]=S_2C;SC["2S2"]=S_2S2;SC["3C"]=S_3C;SC["3S2"]=S_3S2;SC["4B"]=S_4B;SC["4C"]=S_4C;SC["5C"]=S_5C;SC["6B"]=S_6B;SC["6C"]=S_6C;SC["7B"]=S_7B;SC["7C"]=S_7C;SC["8B"]=S_8B;SC["8C"]=S_8C;SC["9B"]=S_9B;SC["9C"]=S_9C;SC["9S2"]=S_9B;
+window.__SC=SC;
+})();
+
+</script>
+</body>
+</html>
